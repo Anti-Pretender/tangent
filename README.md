@@ -38,7 +38,7 @@ AGENTS.md                 # 给 AI 的加稿 / 改版操作说明
 data/articles.json        # 文章清单（机器可读，与 index.html 中 ARTICLES 同步）
 articles/<slug>/index.html# 新文章的独立长图文（每个新文章一个目录）
 assets/<slug>/            # 可选：新文章自带的封面与配图
-.github/workflows/pages.yml # GitHub Pages 自动部署
+.github/workflows/publish.yml # GitHub Pages 自动部署
 ```
 
 ## 现有文章（第 01 期 · 2026-12-23）
