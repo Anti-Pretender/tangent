@@ -1,0 +1,77 @@
+name: TANGENT · Import and Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'protocol.html'
+      - 'articles/**'
+      - 'assets/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tangent-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Import TANGENT pages (first run only)
+        if: ${{ hashFiles('index.html') == '' }}
+        env:
+          IDX1_URL: https://paste.rs/abKuc
+          IDX2_URL: https://paste.rs/EMaSn
+          PROTOCOL_URL: https://paste.rs/lzMPx
+          README_URL: https://paste.rs/jbcKA
+          AGENTS_URL: https://paste.rs/HZKTM
+          PROTOCOL_MD_URL: https://paste.rs/VMaYh
+        run: |
+          set -euo pipefail
+          fetch() { curl -fsSL --connect-timeout 15 --max-time 90 --retry 2 "$1" -o "$2"; }
+          fetch "$IDX1_URL" /tmp/idx1.html
+          fetch "$IDX2_URL" /tmp/idx2.html
+          cat /tmp/idx1.html /tmp/idx2.html > index.html
+          fetch "$PROTOCOL_URL" protocol.html
+          fetch "$README_URL" README.md
+          fetch "$AGENTS_URL" AGENTS.md
+          fetch "$PROTOCOL_MD_URL" editorial-protocol.md
+          sha256sum -c <<'SUMS'
+          246568da0d840b8987a893bcb301e774bb496ab3beb2383913e487bbfb219083  index.html
+          a46f738ebf599df2bd21be75e6579422244a70d138fb61bb13672e646f670688  protocol.html
+          8cb0207a90d7ef22bcdb955797c2a847d83c446d566ecac374ddbe470884a27a  README.md
+          fd76ed1165695fc88c1a7f6424590b20579f7d1222e8d6bf658b737965b2ad52  AGENTS.md
+          81e6f5534216c1579789f061de9ce42d65e832f3ce785d5f6f1fd7a28e657b86  editorial-protocol.md
+          SUMS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html protocol.html README.md AGENTS.md editorial-protocol.md
+          git commit -m "Import TANGENT portal, protocol and AI instructions"
+          git push
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
