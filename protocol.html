@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TANGENT 撰稿协议：把主题交给 AI 的完整提示词——先写研究论文，再做公众号式长图文 HTML。">
+<meta name="theme-color" content="#f3eee2">
+<title>TANGENT 撰稿协议 — 把主题交给 AI</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f3eee2;--paper-2:#eae2d2;--paper-3:#f8f4ea;--ink:#151513;--ink-soft:#47443d;--muted:#797265;
+  --rule:rgba(21,21,19,.18);--rule-soft:rgba(21,21,19,.10);--rule-strong:rgba(21,21,19,.52);
+  --red:#df4228;--red-deep:#b72f1a;--teal:#1b494a;--gold:#c79738;--cream:#f2ebdc;
+  --serif-en:'Bodoni Moda','Noto Serif SC',Georgia,'Times New Roman',serif;
+  --serif-cn:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --pad:clamp(18px,4vw,42px);--maxw:1100px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(circle at 12% 6%,rgba(255,255,255,.42),transparent 26%),radial-gradient(circle at 88% 18%,rgba(215,200,170,.20),transparent 24%);
+}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+.topbar{background:var(--ink);color:#d9d3c5;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;}
+.topbar a:hover{color:#fff;}
+.masthead{padding:26px 0 20px;border-bottom:1px solid var(--rule-strong);}
+.mast-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
+.wordmark{font-family:var(--serif-en);font-weight:700;font-size:clamp(48px,8.4vw,104px);line-height:.82;letter-spacing:-.055em;color:var(--ink);}
+.wordmark i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--red);margin-left:.08em;vertical-align:top;margin-top:.12em;font-style:normal;}
+.mast-side{text-align:right;font-size:11px;letter-spacing:.1em;line-height:1.8;color:var(--muted);text-transform:uppercase;padding-bottom:5px;}
+.mast-side b{display:block;font-family:var(--serif-cn);font-size:15px;letter-spacing:.04em;color:var(--ink);text-transform:none;font-weight:700;margin-bottom:2px;}
+.hero{padding-top:clamp(44px,6.5vw,88px);padding-bottom:34px;border-bottom:1px solid var(--rule);}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 20px;}
+.kicker::before{content:"";width:26px;height:1px;background:var(--red);}
+.hero h1{font-family:var(--serif-cn);font-weight:900;font-size:clamp(36px,5.4vw,68px);line-height:1.14;letter-spacing:-.04em;margin:0 0 22px;max-width:16ch;}
+.hero h1 em{font-style:normal;color:var(--red);white-space:nowrap;}
+.hero .lede{font-family:var(--serif-cn);font-size:clamp(17px,1.55vw,21px);line-height:1.78;color:var(--ink-soft);margin:0;max-width:46em;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);}
+.step{padding:24px 26px 26px;border-right:1px solid var(--rule-soft);}
+.step:first-child{padding-left:0;}
+.step:last-child{border-right:0;padding-right:0;}
+.step-no{font-family:var(--serif-en);font-size:13px;letter-spacing:.06em;color:var(--red);display:block;margin-bottom:8px;}
+.step b{display:block;font-family:var(--serif-cn);font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:5px;}
+.step p{font-size:13px;line-height:1.72;color:var(--muted);margin:0;}
+.action-band{padding-top:26px;padding-bottom:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;font-size:13px;font-weight:500;letter-spacing:.04em;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s;cursor:pointer;}
+.btn-primary{background:var(--ink);color:var(--cream);}
+.btn-primary:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.btn-ghost:hover{border-color:var(--red);color:var(--red-deep);}
+.btn svg{width:15px;height:15px;}
+.action-note{font-size:12px;color:var(--muted);margin-left:4px;}
+.action-note code{font-family:var(--sans);background:rgba(223,66,40,.1);color:var(--red-deep);padding:1px 5px;border-radius:2px;font-size:11px;}
+.prompt-section{padding-top:clamp(38px,4.5vw,58px);padding-bottom:60px;}
+.prompt-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.prompt-head h2{font-family:var(--serif-cn);font-size:clamp(24px,2.6vw,34px);font-weight:900;letter-spacing:-.03em;margin:0;}
+.prompt-meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.prompt-card{background:var(--paper-3);border:1px solid var(--rule);box-shadow:0 18px 50px -30px rgba(21,21,19,.35);position:relative;}
+.prompt-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);}
+.prompt-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 26px;border-bottom:1px solid var(--rule-soft);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.prompt-text{white-space:pre-wrap;word-break:break-word;margin:0;padding:clamp(22px,3.2vw,38px) clamp(20px,3.6vw,44px) clamp(26px,3.6vw,44px);font-family:var(--sans);font-size:14.5px;line-height:1.92;color:#2b2924;font-weight:400;letter-spacing:.005em;tab-size:2;}
+.prompt-text mark{background:rgba(223,66,40,.12);color:var(--red-deep);font-weight:500;border-radius:2px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.placeholder-note{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted);}
+.placeholder-note span{display:inline-flex;align-items:center;gap:6px;}
+.placeholder-note code{font-family:var(--sans);background:rgba(223,66,40,.1);color:var(--red-deep);padding:2px 6px;border-radius:2px;font-size:11px;}
+.page-footer{background:var(--ink);color:#c9c3b5;padding:34px 0 26px;}
+.page-footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-end;}
+.footer-word{font-family:var(--serif-en);font-size:52px;line-height:.85;letter-spacing:-.05em;color:var(--cream);}
+.footer-word i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--red);margin-left:.08em;vertical-align:top;margin-top:.12em;font-style:normal;}
+.page-footer p{margin:0;font-size:11px;letter-spacing:.08em;line-height:1.8;text-transform:uppercase;}
+.page-footer a:hover{color:#fff;}
+.copied{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:var(--cream);padding:10px 18px;font-size:12px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;}
+.copied.show{opacity:1;transform:translate(-50%,0);}
+@media(max-width:760px){
+  .mast-side{text-align:left;}
+  .masthead{padding:20px 0 16px;}
+  .steps{grid-template-columns:1fr;}
+  .step,.step:first-child,.step:last-child{padding:18px 0;border-right:0;border-bottom:1px solid var(--rule-soft);}
+  .step:last-child{border-bottom:0;}
+  .hero{padding-top:38px;padding-bottom:26px;}
+  .hero h1{max-width:none;}
+  .prompt-text{font-size:13.5px;line-height:1.85;padding:20px 18px 26px;}
+  .prompt-label{padding:12px 18px;}
+  .action-note{width:100%;margin-left:0;}
+  .footer-word{font-size:44px;}
+}
+
+/* 与新版 TANGENT 视觉系统对齐：冷纸底 + 钴蓝 + 杏色点缀 */
+body{background:#e8eee9;background-image:radial-gradient(circle at 10% 4%,rgba(255,255,255,.55),transparent 30%),radial-gradient(circle at 90% 16%,rgba(232,164,92,.14),transparent 30%);}
+.topbar{background:#132a3b;}
+.wordmark i,.footer-word i{background:#e8a45c;}
+.kicker{color:#1f5674;}
+.hero h1 em{color:#1f5674;}
+.hero .lede{color:#37453f;}
+.step-no{color:#1f5674;}
+.step b{color:#12251f;}
+.btn-primary:hover{background:#1f5674;border-color:#1f5674;}
+.btn-ghost:hover{border-color:#1f5674;color:#173a5e;}
+.action-note code,.placeholder-note code{background:rgba(31,86,116,.12);color:#173a5e;}
+.prompt-card{background:#fbf8f0;box-shadow:0 18px 50px -30px rgba(15,35,30,.4);}
+.prompt-card::before{background:#1f5674;}
+.prompt-text mark{background:rgba(31,86,116,.13);color:#173a5e;}
+.prompt-head h2{color:#12251f;}
+.page-footer{background:#11171a;}
+.copied{background:#173a5e;}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span>TANGENT · Editorial Protocol</span>
+    <span><a href="./index.html">← &nbsp;Back to Issue 01</a></span>
+  </div>
+</div>
+<header class="masthead">
+  <div class="wrap mast-row">
+    <div class="wordmark">TANGENT<i aria-hidden="true"></i></div>
+    <div class="mast-side"><b>撰稿协议 · 给 AI 的完整说明</b>How a story gets made<br>Issue 01 · December 2026</div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <span class="kicker">撰稿协议 / For contributors &amp; AI</span>
+    <h1>先写论文，再做一篇<em>可以慢慢读</em>的图文。</h1>
+    <p class="lede">这是 TANGENT 的固定写稿流程。要生成一篇新文章，把这一页和你的主题一起发给 AI；它会先完成研究论文，再把论文转译成一篇可交互的长图文 HTML。下方是完整提示词，一字不改。</p>
+  </section>
+
+  <section class="wrap steps" aria-label="使用步骤">
+    <div class="step"><span class="step-no">01</span><b>给它一个主题</b><p>把本页链接发给 AI，附上一句研究主题；范围、偏见、篇幅和交付形式可填可不填。</p></div>
+    <div class="step"><span class="step-no">02</span><b>先交论文</b><p>AI 必须先明确标注“第一阶段：论文完成”，不能跳过论文直接做页面。</p></div>
+    <div class="step"><span class="step-no">03</span><b>再做长图文</b><p>论文定稿后，按同一套论点与证据，制作单文件、手机可读的交互式 HTML。</p></div>
+  </section>
+
+  <section class="wrap">
+    <div class="action-band">
+      <button class="btn btn-primary" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span id="copyLabel">复制完整提示词</span>
+      </button>
+      <a class="btn btn-ghost" href="./index.html">回到 TANGENT 首页 ↗</a>
+      <span class="action-note">用法：复制后替换 <code>{{花括号}}</code> 里的内容，或直接把本页发给 AI 并补充主题。</span>
+    </div>
+  </section>
+
+  <section class="wrap prompt-section">
+    <div class="prompt-head">
+      <h2>Prompt · 完整原文</h2>
+      <span class="prompt-meta">Master brief · 两阶段流程 · 经济学人文风</span>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label"><span>TANGENT / Writing Standard</span><span>v1.0 · 2026.12</span></div>
+      <div class="prompt-text" id="promptText">你是一位《经济学人》级别的资深主笔、研究员和数据可视化编辑。请围绕「{{研究主题}}」完成一个两阶段任务：先写出一篇完整的研究论文，再基于这篇论文制作公众号式高质量长图文 HTML。
+
+【总体文风：经济学人式】
+- 有明确判断，不和稀泥；先给结论，再给证据。
+- 开头用一个具体场景、数字、反差或反常识事实切入，不要用“随着……的发展”开头。
+- 句子短而有力，长短句交替；动词具体，少用形容词和空话。
+- 信息密度高，每一段都要推进论证，不写可有可无的过渡段。
+- 善用具体数字、对比、案例和细节，让抽象判断落地。
+- 可以有克制的机智和反讽，但不轻佻、不煽动。
+- 小标题要有判断力，写成观点句，不要写成“现状分析”“原因分析”这类目录词。
+- 少用学术黑话；必须用术语时，第一次出现就解释清楚。
+- 结尾要回答“所以呢 / 这意味着什么”，不要用空话式总结。
+
+【第一阶段：先写论文】
+请先完成一篇结构完整的研究论文，不要跳过论文直接做图文。
+论文至少包含：
+1. 标题与副标题：准确、有判断，不用夸张标题党。
+2. 摘要 / 核心论点：200—300 字，说清问题、判断和主要证据。
+3. 研究问题与范围：界定时间、地域、人群、概念和统计口径。
+4. 分析框架：按“大类 → 小类 → 代表案例”或“总—分—反例—机制”展开，明确分类标准。
+5. 正文论证：分 4—7 个章节，每章回答一个子问题；用数据、案例、对比和机制分析推进。
+6. 反方证据与局限：主动列出反例、替代解释、混杂因素、数据局限和争议。
+7. 结论：回答研究问题，说明边界条件，不要过度外推。
+8. 参考文献：列出可核验来源，关键数字带年份与口径。
+论文写作要求：
+- 先给结论，再展开论证；不要写长篇文献综述凑字数。
+- 重要判断必须交代证据等级：共识、主流解释、少数派观点、推测。
+- 区分事实、估计、预测和民间说法。
+- 优先引用权威来源：政府/国际组织、同行评议论文、学术专著、统计年鉴、档案馆、博物馆、高校研究机构。
+- 禁止用低质量公众号、短视频、无出处截图作为核心论据。
+- 论文写完后先自检：论点是否清楚？证据是否足够？反例是否处理？数字是否有出处？结论是否超出证据？
+
+【第二阶段：基于论文做图文】
+论文定稿后，再把它转译成一篇公众号式高质量长图文。图文必须忠实于论文的核心论点、证据和结论，不得新增论文中没有依据的断言。
+呈现要求：
+1. 形式：单文件 HTML，手机和电脑都能正常打开；从上到下“一图流”，独立成篇；如果是系列，标为单独 project，不要并进上一篇。
+2. 结构：封面 → 导语 → 关键数据卡 → 目录 → 分章节正文 → 引语 → 结论 → 资料来源。
+3. 文字：不要把论文原样粘贴；要把论文改写成更适合阅读的图文语言，保留核心论证、关键数字和最有说服力的案例。标题和小标题延续经济学人式的判断感。
+4. 可视化：
+   - 如果议题涉及地理分布，必须做可交互地图：分层着色、分类切换、图例高亮、点击地区/圆点查看详情。
+   - 如果不适合地图，改用关系图、时间线、流程图、树状图或对比矩阵。
+   - 至少配 3 组图表，图表标题要写成“结论句”，不要只写“图1”“图2”。
+   - 地图和图表必须标注“示意/非精确边界”，写清数据来源与口径。
+5. 图片：优先使用真实、切题的照片、历史图片、博物馆/政府/高校资料图；每张图配图注，说明“拍的是什么、和论点有什么关系”；不要用无关装饰图凑数。
+6. 排版：封面、导语、数据卡、引语、章节编号、图注、来源列表都要有；保持从上到下的阅读节奏，图片、图表、地图与文字交替出现。
+7. 交付：发布为在线 HTML 页面；发布前检查无控制台报错、无裂图、手机端无横向溢出、地图能切换、点击能出详情。最终回复简要说明论文与图文的核心内容，链接通过交付卡片呈现，正文不要直接贴链接。
+
+【执行顺序】
+1. 先完成论文，并明确标注“第一阶段：论文完成”。
+2. 再开始图文创作，并明确标注“第二阶段：基于论文的图文 HTML”。
+3. 不要跳过论文直接做 HTML；如果信息不足，先问最关键的 1—3 个问题，或在合理假设下推进并标注假设。
+
+【本次输入】
+研究主题：{{主题}}
+研究范围：{{时间 / 地域 / 人群 / 学科范围，可不填}}
+我原有的理解或想验证的偏见：{{可不填}}
+特别想看的重点：{{可不填}}
+论文篇幅：{{如 3000—6000 字，可不填}}
+图文篇幅：{{如 2000—4000 字，可不填}}
+交付：{{论文文档 + 在线 HTML 长图文 / 仅论文 / 仅图文}}</div>
+    </div>
+    <div class="placeholder-note">
+      <span><code>{{研究主题}}</code> 必填，其余可留空</span>
+      <span><code>{{论文篇幅}}</code> 建议 3000—6000 字</span>
+      <span><code>{{图文篇幅}}</code> 建议 2000—4000 字</span>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="wrap">
+    <div class="footer-word">TANGENT<i aria-hidden="true"></i></div>
+    <p>Editorial Protocol · v1.0<br>Maintained by Henry · Shenzhen · 2026</p>
+  </div>
+</footer>
+<div class="copied" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+<script>
+(function(){
+  var el = document.getElementById('promptText');
+  var raw = el.textContent;
+  // 仅做视觉高亮，不改变可读文本
+  el.innerHTML = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\{\{[^}]+\}\}/g, function(m){
+    return '<mark>' + m + '</mark>';
+  });
+  var btn = document.getElementById('copyBtn');
+  var label = document.getElementById('copyLabel');
+  var toast = document.getElementById('toast');
+  var timer;
+  function reset(){
+    label.textContent = '复制完整提示词';
+    toast.classList.remove('show');
+  }
+  function done(){
+    label.textContent = '已复制 ✓';
+    toast.textContent = '已复制到剪贴板';
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(reset, 2200);
+  }
+  function selectAll(){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }catch(e){}
+  }
+  function fallbackCopy(){
+    var ta = document.createElement('textarea');
+    ta.value = raw;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok){ done(); }
+    else {
+      selectAll();
+      label.textContent = '已选中，按 Ctrl+C 复制';
+      toast.textContent = '已选中全文，按 Ctrl+C / Cmd+C 复制';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(reset, 3600);
+    }
+  }
+  btn.addEventListener('click', function(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(done).catch(fallbackCopy);
+    } else { fallbackCopy(); }
+  });
+})();
+</script>
+</body>
+</html>
