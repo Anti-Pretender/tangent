@@ -184,7 +184,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 .legend-btn.dim{opacity:.4}
 .legend-btn i{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
 .legend-btn span{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums} .legend-note{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;line-height:1.6;color:var(--muted)} .legend-note .dash{display:inline-block;width:22px;border-top:2px dashed #1F1D1A;flex:0 0 auto} .mix-pill{display:inline-block;margin-left:6px;padding:1px 7px;border:1px dashed #1F1D1A;border-radius:2px;font-size:10px;letter-spacing:.04em;color:#1F1D1A;vertical-align:1px}
-.panel{margin-top:12px;background:var(--paper-2);border:1px solid var(--rule);padding:18px 20px;min-height:148px}
+.panel{margin-top:12px;background:var(--paper-2);border:1px solid var(--rule);padding:18px 20px;min-height:148px;position:relative} .unlock-btn{position:absolute;right:14px;top:12px;border:1px solid var(--rule);background:#FBF8F1;font-family:var(--sans);font-size:11px;line-height:1.2;padding:5px 8px;border-radius:2px;color:var(--muted);cursor:pointer} .unlock-btn:hover{border-color:var(--ink);color:var(--ink)} .map-zoom{position:absolute;right:10px;top:10px;z-index:8;display:flex;flex-direction:column;gap:5px} .map-zoom button{width:38px;height:38px;border:1px solid rgba(31,29,26,.22);background:rgba(251,248,241,.94);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1;cursor:pointer;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:0} .map-zoom button.reset{font-size:10.5px;letter-spacing:.02em} .map-zoom button:hover{background:#fff;border-color:var(--ink)} .map-zoom button:active{transform:translateY(1px)}
 .panel-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .panel h3{font-family:var(--serif);font-size:23px;font-weight:900;margin:4px 0 8px}
 .panel-tag{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#403B32;flex-wrap:wrap}
@@ -355,6 +355,11 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
     <div class="map-wrap">
       <div id="map"></div>
+      <div class="map-zoom" id="mapZoom" aria-label="地图缩放">
+        <button id="zoomIn" type="button" aria-label="放大地图">＋</button>
+        <button id="zoomOut" type="button" aria-label="缩小地图">－</button>
+        <button id="zoomReset" class="reset" type="button" aria-label="复位地图">复位</button>
+      </div>
       <div class="map-loading" id="mapLoading">地图加载中…</div>
     </div>
 
@@ -366,7 +371,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
     <div class="map-tip">
       <div>💡</div>
-      <div><b>地图读法：</b>颜色是主色，不是全部。广东很多县是双方言区，甚至三方言区——备注里写着另一层。打开「显示混居县」，虚线边界表示县内两三种话日常并行；这和「方言岛」（被包围的一小块飞地，菱形标记）不是一回事。</div>
+      <div><b>地图读法：</b>颜色是主色，不是全部。广东很多县是双方言区，甚至三方言区——备注里写着另一层。点击县区可锁定下方信息，再点别处切换，或点「取消锁定」回到总览。手机端已关闭双指缩放，用右上角＋/－控制比例，避免误触。打开「显示混居县」，虚线边界表示县内两三种话日常并行；这和「方言岛」（被包围的一小块飞地，菱形标记）不是一回事。</div>
     </div>
   </div>
 
@@ -745,8 +750,10 @@ const MAP_DATA = (GEO ? GEO.features : []).map(f => {
 });
 const MIXED_COUNT = MAP_DATA.filter(d=>d.mixed).length;
 
-const state = {mode:'family', active:null, showPoints:true, mixOnly:false};
+const state = {mode:'family', active:null, showPoints:true, mixOnly:false, locked:null};
 const isMobile = window.innerWidth < 640;
+const BASE_ZOOM = 1.14;
+const BASE_CENTER = [113.35, 23.25];
 const MOBILE_ANCHORS = ['广州','台山','阳江','梅州','惠州','廉江','汕头','雷州'];
 const COUNTS = {};
 MAP_DATA.forEach(d => { COUNTS[d.sub] = (COUNTS[d.sub]||0)+1; });
@@ -809,22 +816,34 @@ function showOverview(){
     <div class="panel-kicker">点击任意县区</div>
     <div class="overview-big">124 个县级单元：<span>粤语 ${yue}</span> · <span style="color:#2F6690">客家 ${ke}</span> · <span style="color:#6A4C93">闽语 ${min}</span></div>
     <p>这是按「主要方言」统计的县区数，不是人口比例。广东很多县是双方言区；其中 <b>${MIXED_COUNT} 个县区</b>在资料中明确存在两种以上方言并存/混居，打开「显示混居县」可看虚线边界。</p>
-    <p style="color:#8E887C;font-size:12px">提示：地图可缩放、拖动；切换「分片」查看 13 个方言片。</p>`;
+    <p style="color:#8E887C;font-size:12px">提示：点击县区可锁定信息；地图可拖动，右上角＋/－控制缩放；切换「分片」查看 13 个方言片。</p>`;
 }
-function showCounty(d){
+function bindUnlock(){
+  const btn = document.getElementById('unlockBtn');
+  if(btn) btn.addEventListener('click', unlockPanel);
+}
+function unlockPanel(){
+  state.locked = null;
+  showOverview();
+}
+function showCounty(d, locked){
   const sub = SUB[d.sub];
   panelEl.innerHTML = `
-    <div class="panel-kicker">${escapeHtml(d.city)}</div>
+    <div class="panel-kicker">${escapeHtml(d.city)}${locked?' · 已锁定':''}</div>
+    ${locked?'<button class="unlock-btn" id="unlockBtn" type="button">取消锁定 ×</button>':''}
     <h3>${escapeHtml(d.name)}</h3>
     <div class="panel-tag"><i style="background:${sub.color}"></i>${sub.name} <em>· ${FAM[sub.fam].name}</em>${d.mixed?'<span class="mix-pill">多方言并存</span>':''}</div>
     ${d.mixed?'<p style="font-size:11.5px;color:#8E887C;margin-top:4px">虚线标记：县内两种以上方言并存 / 混居，不等于方言岛。</p>':''}
     <p>${escapeHtml(d.note)}</p>`;
+  bindUnlock();
 }
-function showPoint(name, color, desc){
+function showPoint(name, color, desc, locked){
   panelEl.innerHTML = `
-    <div class="panel-kicker">方言点 / 方言岛</div>
+    <div class="panel-kicker">方言点 / 方言岛${locked?' · 已锁定':''}</div>
+    ${locked?'<button class="unlock-btn" id="unlockBtn" type="button">取消锁定 ×</button>':''}
     <h3>${escapeHtml(name)}</h3>
     <div class="panel-tag"><i style="background:${color}"></i>${escapeHtml(desc)}</div>`;
+  bindUnlock();
 }
 
 /* ================== 地图 ================== */
@@ -910,10 +929,10 @@ function initMap(){
     },
     geo:{
       map:'gd',
-      roam:true,
-      zoom:1.14,
-      center:[113.35,23.25],
-      scaleLimit:{min:0.85,max:8},
+      roam: isMobile ? 'move' : true,
+      zoom:BASE_ZOOM,
+      center:BASE_CENTER,
+      scaleLimit:{min:0.85,max:isMobile ? 3.2 : 8},
       aspectScale:0.86,
       itemStyle:{areaColor:'#E6DFD2', borderColor:'#F7F3EA', borderWidth:0.8},
       emphasis:{itemStyle:{borderColor:'#1F1D1A', borderWidth:1.6}, label:{show:false}},
@@ -974,20 +993,50 @@ function initMap(){
   chart.on('click', function(params){
     if(params.componentType === 'geo' && params.name){
       const d = MAP_DATA.find(x=>x.name===params.name);
-      if(d) showCounty(d);
+      if(d){ state.locked = {type:'county', name:d.name}; showCounty(d, true); }
     } else if(params.data && params.data.desc){
       const d = params.data;
-      showPoint(d.name, d.itemStyle ? (d.itemStyle.borderColor || d.itemStyle.color) : '#333', d.desc);
+      state.locked = {type:'point', name:d.name};
+      showPoint(d.name, d.itemStyle ? (d.itemStyle.borderColor || d.itemStyle.color) : '#333', d.desc, true);
+    } else if(params.componentType === 'geo' && !params.name){
+      unlockPanel();
     }
   });
+  chart.getZr().on('click', function(e){
+    if(!e.target) unlockPanel();
+  });
   chart.on('mouseover', function(params){
+    if(state.locked) return;
     if(params.componentType === 'geo' && params.name){
       const d = MAP_DATA.find(x=>x.name===params.name);
-      if(d) showCounty(d);
+      if(d) showCounty(d, false);
     }
   });
   chart.on('globalout', function(){
+    if(state.locked) return;
     if(state.active === null) showOverview();
+  });
+
+  // 缩放按钮：手机端禁用双指缩放，改用固定步长，避免一捏就飞
+  function currentZoom(){
+    if(!chart) return BASE_ZOOM;
+    const opt = chart.getOption();
+    return (opt.geo && opt.geo[0] && opt.geo[0].zoom) || BASE_ZOOM;
+  }
+  function stepZoom(delta){
+    if(!chart) return;
+    const max = isMobile ? 3.2 : 8;
+    const next = Math.max(0.85, Math.min(max, +(currentZoom() + delta).toFixed(2)));
+    chart.setOption({geo:{zoom:next}});
+  }
+  const zi = document.getElementById('zoomIn');
+  const zo = document.getElementById('zoomOut');
+  const zr = document.getElementById('zoomReset');
+  if(zi) zi.addEventListener('click', ()=>stepZoom(isMobile ? 0.3 : 0.5));
+  if(zo) zo.addEventListener('click', ()=>stepZoom(isMobile ? -0.3 : -0.5));
+  if(zr) zr.addEventListener('click', ()=>{
+    if(!chart) return;
+    chart.setOption({geo:{zoom:BASE_ZOOM, center:BASE_CENTER}});
   });
 
   window.addEventListener('resize', function(){ chart && chart.resize(); });
@@ -997,9 +1046,11 @@ function initMap(){
 function setMode(mode){
   state.mode = mode;
   state.active = null;
+  state.locked = null;
   document.getElementById('modeFamily').classList.toggle('active', mode==='family');
   document.getElementById('modeSub').classList.toggle('active', mode==='sub');
   refresh();
+  showOverview();
 }
 document.getElementById('modeFamily').addEventListener('click', ()=>setMode('family'));
 document.getElementById('modeSub').addEventListener('click', ()=>setMode('sub'));
