@@ -45,7 +45,7 @@
    - **计数与文案**：更新 `filterCount`（例如“7 篇文章”）、`The Index · N Stories`、搜索面板里的 `N 篇文章`；如果新文章取代了封面故事或专题，按需要调整首屏 / 专题区，否则不要动。
 5. **同步 `data/articles.json`**：把同一篇文章按相同字段加入 `articles` 数组（保持与 `ARTICLES` 一致），更新 `updated` 日期。
 6. **自检**：无控制台报错、无裂图、手机端无横向溢出；卡片链接、目录、搜索、阅读单都指向正确的 `articles/<slug>/index.html`；不要删除或改写已有文章，除非用户明确要求。
-7. **提交**：直接提交到 `main`（commit message 例：`Add article: <主标题>`）。GitHub Pages 工作流会自动发布；不需要改 `.github/workflows/pages.yml`。
+7. **提交**：直接提交到 `main`（commit message 例：`Add article: <主标题>`）。GitHub Pages 工作流会自动发布；不需要改 `.github/workflows/publish.yml`。
 
 ## 视觉约束（很重要）
 
