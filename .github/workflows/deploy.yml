@@ -45,13 +45,13 @@ jobs:
           curl -fsSL --retry 3 "$README_URL" -o README.md
           curl -fsSL --retry 3 "$AGENTS_URL" -o AGENTS.md
           curl -fsSL --retry 3 "$PROTOCOL_MD_URL" -o editorial-protocol.md
-          printf '%s  %s\n' \
-            '246568da0d840b8987a893bcb301e774bb496ab3beb2383913e487bbfb219083  index.html' \
-            'a46f738ebf599df2bd21be75e6579422244a70d138fb61bb13672e646f670688  protocol.html' \
-            '8cb0207a90d7ef22bcdb955797c2a847d83c446d566ecac374ddbe470884a27a  README.md' \
-            'fd76ed1165695fc88c1a7f6424590b20579f7d1222e8d6bf658b737965b2ad52  AGENTS.md' \
-            '81e6f5534216c1579789f061de9ce42d65e832f3ce785d5f6f1fd7a28e657b86  editorial-protocol.md' \
-            | sha256sum -c -
+          sha256sum -c <<'SUMS'
+          246568da0d840b8987a893bcb301e774bb496ab3beb2383913e487bbfb219083  index.html
+          a46f738ebf599df2bd21be75e6579422244a70d138fb61bb13672e646f670688  protocol.html
+          8cb0207a90d7ef22bcdb955797c2a847d83c446d566ecac374ddbe470884a27a  README.md
+          fd76ed1165695fc88c1a7f6424590b20579f7d1222e8d6bf658b737965b2ad52  AGENTS.md
+          81e6f5534216c1579789f061de9ce42d65e832f3ce785d5f6f1fd7a28e657b86  editorial-protocol.md
+          SUMS
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html protocol.html README.md AGENTS.md editorial-protocol.md
