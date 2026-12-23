@@ -441,30 +441,39 @@ nextBtn.addEventListener('click', () => step(1));
 rail.addEventListener('scroll', updateArrows, { passive:true });
 window.addEventListener('resize', updateArrows);
 
-// 鼠标拖拽横向滚动
-let dragging = false, startX = 0, startLeft = 0, moved = 0;
+// 鼠标拖拽横向滚动：只有真正拖动超过阈值才接管指针，普通点击直接打开文章
+let dragState = null;
+let suppressClick = false;
 rail.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch') return;
-  dragging = true; moved = 0; startX = e.clientX; startLeft = rail.scrollLeft;
-  rail.classList.add('is-dragging');
-  rail.setPointerCapture(e.pointerId);
+  if (e.pointerType === 'touch' || e.button !== 0) return;
+  dragState = { x:e.clientX, left:rail.scrollLeft, moved:0, active:false, id:e.pointerId };
 });
 rail.addEventListener('pointermove', e => {
-  if (!dragging) return;
-  const dx = e.clientX - startX;
-  moved = Math.max(moved, Math.abs(dx));
-  rail.scrollLeft = startLeft - dx;
+  if (!dragState) return;
+  const dx = e.clientX - dragState.x;
+  dragState.moved = Math.max(dragState.moved, Math.abs(dx));
+  if (!dragState.active && Math.abs(dx) > 6) {
+    dragState.active = true;
+    rail.classList.add('is-dragging');
+    try { rail.setPointerCapture(e.pointerId); } catch(_){}
+  }
+  if (dragState.active) rail.scrollLeft = dragState.left - dx;
 });
 function endDrag(e){
-  if (!dragging) return;
-  dragging = false; rail.classList.remove('is-dragging');
-  if (e && e.pointerId != null) { try { rail.releasePointerCapture(e.pointerId); } catch(_){} }
+  if (!dragState) return;
+  const active = dragState.active;
+  dragState = null;
+  if (!active) return;
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+  rail.classList.remove('is-dragging');
+  try { if (e && e.pointerId != null) rail.releasePointerCapture(e.pointerId); } catch(_){}
   updateArrows();
 }
 rail.addEventListener('pointerup', endDrag);
 rail.addEventListener('pointercancel', endDrag);
 rail.addEventListener('click', e => {
-  if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+  if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
 }, true);
 
 rail.addEventListener('keydown', e => {
