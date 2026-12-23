@@ -1,0 +1,59 @@
+name: Deploy TANGENT to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'protocol.html'
+      - 'articles/**'
+      - 'assets/**'
+      - 'site-parts/READY'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble portal and protocol from parts (bootstrap only)
+        if: ${{ hashFiles('index.html') == '' }}
+        run: |
+          set -euo pipefail
+          ls -1 site-parts
+          cat site-parts/index.part01.txt site-parts/index.part02.txt site-parts/index.part03.txt site-parts/index.part04.txt site-parts/index.part05.txt site-parts/index.part06.txt > index.html
+          cat site-parts/protocol.part01.txt site-parts/protocol.part02.txt > protocol.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --ignore-unmatch site-parts
+          git add index.html protocol.html
+          git commit -m "Assemble TANGENT portal and protocol pages"
+          git push
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
