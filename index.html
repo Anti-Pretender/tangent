@@ -194,6 +194,26 @@ button{font:inherit;color:inherit;}
 .footer a{text-decoration:none;border-bottom:1px solid rgba(232,223,206,.35);}
 .footer a:hover{border-color:#e8dfce;}
 
+
+/* ===== 纯文字排版封面（无 AI 生图） ===== */
+.type-bg{
+  position:absolute;inset:0;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 82% 8%, rgba(245,240,230,.20), transparent 56%),
+    linear-gradient(155deg,var(--cover-a,#2c5f4f) 0%,var(--cover-b,#14120e) 82%);
+}
+.type-bg::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(245,240,230,.14) 1px, transparent 1px);
+  background-size:5px 5px;
+}
+.type-bg span{
+  position:absolute;right:-.07em;top:-.12em;z-index:1;
+  font-family:var(--serif-cn);font-weight:900;line-height:1;letter-spacing:-.06em;
+  font-size:clamp(170px,21vw,270px);color:rgba(245,240,230,.11);pointer-events:none;
+}
+.mag-cover .type-bg span{font-size:clamp(260px,30vw,430px);right:-.06em;top:-.1em;}
+
 @media(max-width:860px){
   .masthead{grid-template-columns:1fr auto;align-items:center;gap:10px;}
   .masthead-mid{display:none;}
@@ -244,25 +264,25 @@ button{font:inherit;color:inherit;}
   <section class="cover-page" aria-label="本期杂志封面">
     <div class="cover-copy">
       <div class="eyebrow">第 01 期 · 本期封面 · 2026.12.23</div>
-      <h1>广东方言<br><em>分析</em></h1>
-      <p class="sub">粤语、客家话、潮汕话，与 124 个县级方言区</p>
-      <p class="dek">广东不止“三大民系”。从汕尾话、雷州话、涯话到韶州土话，一张覆盖 124 个县级单元的语言地图，重新划开方言与地域的边界。</p>
+      <h1>中国奇异<br><em>食物分析</em></h1>
+      <p class="sub">怪味的边界：26 个案例、13 个省级行政区</p>
+      <p class="dek">从东阳童子蛋、榕江牛瘪到玉林狗肉，再到查无实据的“三吱儿”。决定一种食物“怪不怪”的，不是味道，而是三道可食性边界。</p>
       <div class="cover-actions">
-        <a class="read-btn" href="articles/guangdong/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
-        <span class="issue-note">Vol. I · No. 01<br>7 篇文章 · 持续更新</span>
+        <a class="read-btn" href="articles/weird-food/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
+        <span class="issue-note">Vol. I · No. 01<br>8 篇文章 · 持续更新</span>
       </div>
     </div>
 
-    <a class="mag-cover" href="articles/guangdong/index.html" aria-label="打开本期封面故事：广东方言分析">
-      <img src="assets/covers/guangdong.jpg" alt="封面插画：由不同颜色和纹理的色块拼成的广东语言地图，周围伸出对话气泡与声波线">
+    <a class="mag-cover" href="articles/weird-food/index.html" aria-label="打开本期封面故事：中国奇异食物分析">
+      <div class="type-bg" aria-hidden="true" style="--cover-a:#2c5f4f;--cover-b:#12100d"><span>味</span></div>
       <div class="mag-top">
         <span>TANGENT</span>
         <small>VOL. I · NO. 01<br>DEC 2026</small>
       </div>
       <div class="mag-bottom">
-        <span class="mag-kicker">封面故事 · 地理与语言</span>
-        <strong>广东方言分析</strong>
-        <span>124 个县级单元 · 不止三种话</span>
+        <span class="mag-kicker">封面故事 · 社会人文</span>
+        <strong>中国奇异食物分析</strong>
+        <span>26 个案例 · 13 个省级行政区</span>
       </div>
     </a>
   </section>
@@ -275,7 +295,7 @@ button{font:inherit;color:inherit;}
         <h2 id="sectionTitle">全部文章</h2>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
-        <span class="library-count" id="libraryCount">07 篇</span>
+        <span class="library-count" id="libraryCount">08 篇</span>
         <div class="rail-controls" aria-label="横向滚动控制">
           <button class="rail-arrow" id="railPrev" type="button" aria-label="向左滑动">←</button>
           <button class="rail-arrow" id="railNext" type="button" aria-label="向右滑动">→</button>
@@ -302,6 +322,15 @@ button{font:inherit;color:inherit;}
 
 <script>
 const ARTICLES = [
+  {
+    id:'weird-food', no:'08', cat:'社会人文', catKey:'society', accent:'#8a3b2a',
+    main:'中国奇异食物分析', sub:'怪味的边界：26 个案例、13 个省级行政区',
+    title:'中国奇异食物分析｜怪味的边界：26 个案例、13 个省级行政区',
+    dek:'从东阳童子蛋、榕江牛瘪到玉林狗肉：决定一种食物“怪不怪”的，不是味道，而是三道可食性边界。',
+    date:'2026.12.23', href:'articles/weird-food/index.html', cover:'',
+    typeGlyph:'味', coverFrom:'#2c5f4f', coverTo:'#14120e',
+    tags:'奇异食物 怪味 牛瘪 童子蛋 臭鳜鱼 土坑酸菜 玉林狗肉 三吱儿 发酵 饮食地理 食物 非遗'
+  },
   {
     id:'guangdong', no:'01', cat:'地理与语言', catKey:'geo', accent:'#1f4d73',
     main:'广东方言分析', sub:'粤语、客家话、潮汕话，与 124 个县级方言区',
@@ -398,7 +427,7 @@ function cardHtml(a){
   return `<article class="cover-card" style="--accent:${a.accent}" data-id="${a.id}">
     <a href="${a.href}" aria-label="打开文章：${esc(a.title)}">
       <div class="card-cover">
-        <img src="${a.cover}" alt="封面插画：${esc(a.title)}" loading="lazy">
+        ${a.cover ? `<img src="${a.cover}" alt="封面插画：${esc(a.title)}" loading="lazy">` : `<div class="type-bg" aria-hidden="true" style="--cover-a:${a.coverFrom||'#2c5f4f'};--cover-b:${a.coverTo||'#14120e'}"><span>${esc(a.typeGlyph||'文')}</span></div>`}
         <div class="card-shade"></div>
         <span class="card-issue">NO. ${a.no}</span>
         <span class="card-brand">TANGENT.</span>
