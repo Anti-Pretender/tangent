@@ -54,6 +54,7 @@ assets/covers/<slug>-wide.jpg  # 16:9 文章头图
 | 05 | 社会人文 | 中国重男轻女现象分析：出生性别比为何降了二十年又停在半路 | [打开](articles/birth/index.html) |
 | 06 | 医学健康 | 产妇年龄的影响分析：对母亲、孩子与生育机会意味着什么 | [打开](articles/maternal-age/index.html) |
 | 07 | 科学证据 | 人种与短跑表现分析：基因、血统与训练的证据审查 | [打开](articles/race-sprint/index.html) |
+| 08 | 社会人文 | 中国奇异食物分析：复核后 355 种地方奇食、188 个地市 | [打开](articles/weird-food/index.html) |
 
 ## 本地预览
 
