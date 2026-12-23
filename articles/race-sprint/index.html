@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>人种与短跑表现分析｜基因、血统与训练的证据审查</title>
+<meta name="description" content="从柏林9秒58到芝加哥2:00:35：人种、血统与体育表现的证据审查。一份长图文数据读物。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --red:#e3120b;
+  --red-deep:#b40d07;
+  --ink:#141414;
+  --ink-2:#3a3833;
+  --muted:#6b665c;
+  --paper:#f5f1e7;
+  --card:#fffdf8;
+  --line:#dcd4c2;
+  --line-2:#bcb29b;
+  --teal:#0c6e6e;
+  --gold:#b57a05;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.9;
+  font-weight:400;overflow-x:hidden;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+button{font-family:inherit;}
+
+/* ===== 阅读进度条 ===== */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--red);z-index:99;transition:width .08s linear;}
+
+/* ===== 封面 ===== */
+.cover{position:relative;background:#101010;color:#fff;overflow:hidden;min-height:640px;display:flex;flex-direction:column;}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.62;filter:grayscale(.15) contrast(1.05);}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.18) 34%,rgba(10,10,10,.78) 74%,#0d0d0d 100%);}
+.cover-top{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.16);margin:0 auto;width:100%;max-width:820px;}
+.cover-top .brand{background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:.14em;padding:4px 9px;line-height:1.4;}
+.cover-top .series{font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.78);}
+.cover-inner{position:relative;z-index:2;margin:auto auto 0;width:100%;max-width:820px;padding:24px 24px 46px;}
+.cover .kicker{display:inline-block;font-size:12.5px;letter-spacing:.2em;color:#ff5b52;font-weight:700;margin-bottom:14px;}
+.cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,7.6vw,68px);line-height:1.14;letter-spacing:-.01em;margin:0 0 18px;color:#fff;}
+.cover .deck{font-size:clamp(16px,2.2vw,20px);line-height:1.75;color:#efe7d6;max-width:640px;margin:0 0 24px;font-weight:300;}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;color:rgba(255,255,255,.7);letter-spacing:.04em;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;}
+.cover .meta i{display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin-right:6px;vertical-align:1px;}
+.cover-credit{position:relative;z-index:2;max-width:820px;width:100%;margin:0 auto;padding:0 24px 16px;font-size:11px;color:rgba(255,255,255,.5);}
+
+/* ===== 主体 ===== */
+.wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+.lede{padding:42px 0 8px;}
+.lede p{margin:0 0 20px;font-size:18px;line-height:1.95;color:var(--ink-2);font-weight:400;}
+.lede p.first::first-letter{font-family:var(--serif);font-weight:900;font-size:4.1em;float:left;line-height:.92;margin:6px 10px 0 0;color:var(--red);}
+.lede .byline{font-size:12.5px;color:var(--muted);letter-spacing:.08em;border-top:1px solid var(--line);padding-top:14px;margin-top:26px;}
+
+/* ===== 数据卡 ===== */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin:26px 0 8px;}
+.stat{background:var(--card);padding:20px 16px 18px;}
+.stat .num{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.4vw,42px);line-height:1.05;color:var(--red);letter-spacing:-.01em;}
+.stat .num small{font-size:.46em;font-weight:700;margin-left:2px;letter-spacing:0;}
+.stat .lab{font-size:12.5px;line-height:1.65;color:var(--ink-2);margin-top:8px;}
+.stat .src{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em;}
+
+/* ===== 目录 ===== */
+.toc{margin:34px 0 10px;background:var(--card);border-top:4px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 20px 14px;}
+.toc h4{margin:0 0 12px;font-size:12px;letter-spacing:.24em;color:var(--muted);font-weight:700;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc;}
+.toc li{counter-increment:toc;border-bottom:1px dotted var(--line);}
+.toc li:last-child{border-bottom:0;}
+.toc a{display:flex;gap:14px;align-items:baseline;text-decoration:none;padding:10px 0;font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.5;color:var(--ink);}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--sans);font-weight:700;font-size:12px;color:var(--red);letter-spacing:.06em;flex:0 0 24px;}
+.toc a:hover{color:var(--red);}
+
+/* ===== 章节 ===== */
+.chapter{padding:46px 0 8px;scroll-margin-top:16px;}
+.chap-head{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:6px;}
+.chap-no{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.14em;color:var(--red);}
+.chap-tag{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-left:10px;font-weight:700;}
+.chapter h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,32px);line-height:1.35;margin:8px 0 18px;letter-spacing:-.005em;}
+.chapter p{margin:0 0 18px;}
+.chapter p.lead-in{font-size:18px;line-height:1.9;color:var(--ink-2);}
+.chapter strong{font-weight:700;}
+.chapter .hl{background:linear-gradient(transparent 62%, rgba(227,18,11,.16) 62%);padding:0 2px;}
+.small{font-size:13.5px;color:var(--muted);line-height:1.75;}
+ul.plain{margin:0 0 18px;padding-left:1.1em;}
+ul.plain li{margin-bottom:10px;}
+
+/* 分级标签 */
+.grade{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border:1px solid var(--line-2);color:var(--ink-2);background:#fbf8ef;border-radius:2px;vertical-align:2px;white-space:nowrap;}
+.grade.g1{border-color:#1f7a4d;color:#17613c;}
+.grade.g2{border-color:#8a6a12;color:#7a5d0d;}
+.grade.g3{border-color:#b0452f;color:#9a3926;}
+
+/* 图 */
+figure{margin:28px 0 30px;}
+figure img{width:100%;height:auto;border-radius:2px;}
+figcaption{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:9px;padding-left:12px;border-left:3px solid var(--red);}
+figcaption b{color:var(--ink-2);font-weight:700;}
+
+/* 图表卡 */
+.chart{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);padding:20px 18px 16px;margin:30px 0;}
+.chart .ck{font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:700;margin-bottom:6px;}
+.chart h3{font-family:var(--serif);font-weight:900;font-size:clamp(17.5px,2.4vw,21px);line-height:1.5;margin:0 0 16px;color:var(--ink);}
+.chart-note{font-size:11.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:10px;}
+.chart-note b{color:var(--ink-2);}
+.hbars{display:flex;flex-direction:column;gap:12px;}
+.hbar{display:flex;align-items:center;gap:12px;}
+.hbar .hl{flex:0 0 76px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.4;}
+.hbar .track{flex:1 1 auto;min-width:0;height:22px;background:#eee8d8;position:relative;overflow:hidden;}
+.hbar .track i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--red);transform-origin:left;animation:growX 1s cubic-bezier(.2,.7,.2,1) both;}
+.hbar.alt .track i{background:var(--teal);}
+.hbar.gold .track i{background:var(--gold);}
+.hbar .hv{flex:0 0 58px;text-align:right;font-family:var(--serif);font-weight:900;font-size:17px;color:var(--ink);white-space:nowrap;}
+.hbar-group{margin-bottom:18px;}
+.hbar-group .gh{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;}
+
+/* 堆叠条：玛雅 */
+.stack{position:relative;height:44px;background:#eee8d8;display:flex;overflow:hidden;}
+.stack .seg{height:100%;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;transform-origin:left;animation:growX 1.05s cubic-bezier(.2,.7,.2,1) both;overflow:hidden;}
+.stack .seg.leg{width:59.2%;background:var(--red);}
+.stack .seg.rest{width:40.8%;background:#8f8877;animation-delay:.15s;}
+.stack-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:12.5px;color:var(--ink-2);}
+.stack-legend span{display:inline-flex;align-items:center;gap:6px;}
+.stack-legend i{display:inline-block;width:10px;height:10px;}
+.stack-legend .a{background:var(--red);}
+.stack-legend .b{background:#8f8877;}
+
+/* NFL 图：两组小多图 */
+.nfl{display:grid;grid-template-columns:1fr;gap:22px;}
+.nfl .panel .pt{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px;}
+.nfl .row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.nfl .row .yr{flex:0 0 62px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.nfl .row .tr{flex:1 1 auto;min-width:0;height:18px;background:#eee8d8;position:relative;overflow:hidden;}
+.nfl .row .tr i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#3a3833;transform-origin:left;animation:growX 1s cubic-bezier(.2,.7,.2,1) both;}
+.nfl .row.qb .tr i{background:var(--red);}
+.nfl .row .va{flex:0 0 50px;text-align:right;font-family:var(--serif);font-weight:900;font-size:15px;}
+
+/* 地图 */
+.mapbox{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:18px 16px 14px;margin:30px 0;}
+.mapbox .ck{font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:700;margin-bottom:6px;}
+.mapbox h3{font-family:var(--serif);font-weight:900;font-size:clamp(17.5px,2.4vw,21px);line-height:1.5;margin:0 0 12px;}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.lg{appearance:none;border:1px solid var(--line-2);background:#faf6ec;color:var(--ink-2);font-size:12.5px;font-weight:700;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border-radius:2px;line-height:1.4;}
+.lg i{width:10px;height:10px;display:inline-block;}
+.lg[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;}
+.lg:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+#worldmap{width:100%;height:auto;display:block;background:#f8f4e9;border:1px solid var(--line);touch-action:manipulation;}
+#worldmap path.country{stroke:#fbf8ef;stroke-width:.6;cursor:pointer;transition:fill .25s ease,opacity .2s;}
+#worldmap path.country.hover{opacity:.72;}
+#worldmap .dot{cursor:pointer;stroke:#fff;stroke-width:1.6 r:4.2px;}
+#worldmap .dotlabel{font-size:9.5px;fill:#3a3833;font-family:var(--sans);pointer-events:none;}
+#worldmap .mk-label{font-size:10.5px;fill:#26241f;font-family:var(--sans);font-weight:700;paint-order:stroke;stroke:#f8f4e9;stroke-width:3px;stroke-linejoin:round;pointer-events:none;user-select:none;}
+.map-info{min-height:78px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:13.5px;line-height:1.65;}
+.mi-head{font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:16px;}
+.mi-head .mi-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px;}
+.mi-row{display:flex;flex-wrap:wrap;gap:4px 10px;padding:4px 0;border-bottom:1px dotted var(--line);}
+.mi-row:last-of-type{border-bottom:0;}
+.mi-ev{color:var(--muted);flex:0 0 92px;}
+.mi-mark{font-family:var(--serif);font-weight:900;color:var(--red);flex:0 0 84px;}
+.mi-name{font-weight:700;flex:0 0 108px;}
+.mi-meta{color:var(--muted);font-size:12.5px;}
+.mi-note{color:var(--muted);font-size:12.5px;margin-top:6px;}
+.mi-empty{color:var(--muted);}
+.map-note{font-size:11.5px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);margin-top:10px;padding-top:9px;}
+
+/* 引语 */
+.pull{margin:44px 0;padding:30px 22px 26px;border-top:2px solid var(--red);border-bottom:2px solid var(--red);text-align:center;}
+.pull blockquote{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(21px,3.2vw,28px);line-height:1.6;color:var(--ink);}
+.pull .qmark{font-family:var(--serif);font-weight:900;font-size:54px;line-height:.6;color:var(--red);display:block;margin-bottom:14px;}
+.pull cite{display:block;margin-top:14px;font-style:normal;font-size:12.5px;letter-spacing:.1em;color:var(--muted);font-family:var(--sans);}
+
+/* 结论块 */
+.bottomline{background:var(--ink);color:#f3eede;padding:30px 24px;margin:26px 0 10px;}
+.bottomline h3{font-family:var(--serif);font-weight:900;font-size:24px;margin:0 0 14px;color:#fff;}
+.bottomline p{margin:0 0 14px;color:#e2dccb;font-size:15.5px;line-height:1.9;}
+.bottomline p:last-child{margin-bottom:0;}
+.bottomline b{color:#fff;}
+
+/* 来源 */
+.sources{margin:40px 0 0;padding-top:18px;border-top:3px solid var(--ink);}
+.sources h4{font-size:12px;letter-spacing:.24em;color:var(--muted);margin:0 0 14px;font-weight:700;}
+.sources ol{margin:0;padding-left:1.3em;font-size:12px;line-height:1.75;color:var(--ink-2);}
+.sources li{margin-bottom:7px;word-break:break-word;}
+.sources a{color:#1f4e79;text-decoration:none;border-bottom:1px solid rgba(31,78,121,.25);}
+.sources a:hover{border-bottom-color:#1f4e79;}
+.foot{margin:34px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.8;color:var(--muted);}
+.foot .flag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:2px 8px;font-size:10.5px;letter-spacing:.1em;margin-right:8px;}
+
+.noscript{background:#fff3cd;border:1px solid #e0c56b;padding:12px 14px;font-size:13px;margin:20px 0;}
+
+/* ===== 响应式 ===== */
+@media (min-width:640px){
+  .stats{grid-template-columns:repeat(4,1fr);}
+}
+@media (max-width:520px){
+  body{font-size:16px;line-height:1.85;}
+  .wrap{padding:0 18px;}
+  .lede{padding:32px 0 4px;}
+  .lede p{font-size:17px;}
+  .cover{min-height:560px;}
+  .cover-top{padding:14px 18px;}
+  .cover-inner{padding:20px 18px 36px;}
+  .chapter{padding:38px 0 6px;}
+  .chart{padding:16px 13px 13px;}
+  .hbar .hl{flex:0 0 58px;font-size:13px;}
+  .hbar .hv{flex:0 0 46px;font-size:15px;}
+  .hbar{gap:9px;}
+  .mi-ev{flex:0 0 100%;}
+  .mi-mark{flex:0 0 auto;}
+  .mi-name{flex:0 0 auto;}
+  .stat{padding:15px 12px 13px;}
+  .toc{padding:18px 14px 10px;}
+  .nfl .row .yr{flex:0 0 56px;}
+  .pull{padding:24px 8px 20px;}
+  .bottomline{padding:24px 18px;}
+}
+@keyframes growX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ===== 封面 ===== -->
+<header class="cover">
+  <img class="cover-bg" src="../../assets/covers/race-sprint-wide.jpg" alt="封面插画：短跑运动员冲过终点线，身后五色跑道弯成 DNA 双螺旋">
+  <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-top">
+    <span class="brand">数据长读</span>
+    <span class="series">运动 · 遗传 · 证据</span>
+  </div>
+  <div class="cover-inner">
+    <span class="kicker">THE EVIDENCE REVIEW</span>
+    <h1>人种与短跑<br>表现分析</h1>
+    <p class="deck">基因、血统与训练，究竟能解释多少？从柏林 9 秒 58 到芝加哥 2:00:35 的证据审查。</p>
+    <div class="meta">
+      <span><i></i>2026 年 12 月</span>
+      <span><i></i>约 12 分钟阅读</span>
+      <span><i></i>数据截至 2026-12</span>
+    </div>
+  </div>
+  <div class="cover-credit">封面插画：短跑运动员、五色跑道与 DNA 双螺旋。插画 / TANGENT</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 导语 ===== -->
+  <section class="lede" id="top">
+    <p class="first">2009年8月16日，柏林奥林匹克体育场。牙买加人尤塞恩·博尔特冲过男子100米终点线时，电子计时牌跳出9秒58。十七年过去，这个数字仍无人撼动；男子100米到马拉松的世界纪录，几乎全部属于非洲裔或东非血统的运动员。</p>
+    <p>数字是真的。由此推出的结论——“黑人基因更会跑”“亚洲人体型不适合短跑”——并不是。把统计相关当成因果判决，是人类讨论体育时最常犯、也最昂贵的一个错误。</p>
+    <p>这篇文章把证据拆成五层，逐层称重：文化、地理、发育、遗传，以及那个早已被遗传学否定的“种族本质”。</p>
+    <div class="byline">文｜数据编辑室　·　全部数据与论文出处见文末「资料来源」</div>
+  </section>
+
+  <!-- ===== 关键数据卡 ===== -->
+  <section class="stats" aria-label="关键数据">
+    <div class="stat"><div class="num">9.58<small>秒</small></div><div class="lab">男子100米世界纪录，博尔特，柏林，2009年。</div><div class="src">World Athletics / 国际奥委会</div></div>
+    <div class="stat"><div class="num">87<small>/100</small></div><div class="lab">史上最快100个男子马拉松成绩中，东非裔选手的数量。</div><div class="src">BJSM, 2013（历史成绩口径）</div></div>
+    <div class="stat"><div class="num">75<small>%</small></div><div class="lab">肯尼亚田径金牌中，约占全国人口12%的卡伦金族贡献的份额。</div><div class="src">BJSM, 2013</div></div>
+    <div class="stat"><div class="num">0.09</div><div class="lab">非洲人群 ACTN3 “X”等位基因频率；欧洲为0.55，亚洲为0.52。</div><div class="src">Physiology, 2010</div></div>
+  </section>
+
+  <!-- ===== 目录 ===== -->
+  <nav class="toc" aria-label="目录">
+    <h4>目 录</h4>
+    <ol>
+      <li><a href="#s1">数据是真的，但它按项目分裂</a></li>
+      <li><a href="#s2">“黑人”不是一个群体</a></li>
+      <li><a href="#s3">“速度基因”，在非洲几乎人人都有</a></li>
+      <li><a href="#s4">肌肉与骨骼的线索：有，但站不稳</a></li>
+      <li><a href="#s5">真正拉开差距的，是谁被鼓励去跑</a></li>
+      <li><a href="#s6">气候写进身体，湿度与发育又改掉它</a></li>
+      <li><a href="#s7">反方证据与边界</a></li>
+      <li><a href="#s8">所以呢：跑道上的肤色，是历史的投影</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 01 ===== -->
+  <section class="chapter" id="s1">
+    <div class="chap-head"><span class="chap-no">01</span><span class="chap-tag">比例 · 项目 · 年代</span></div>
+    <h2>数据是真的，<br>但它按项目分裂</h2>
+
+    <p class="lead-in">先看纪录。截至2026年12月，男子100米世界纪录是博尔特的9秒58（牙买加，2009）；200米19秒19（博尔特，2009）；400米43秒03（范尼凯克，南非，2016）；800米1分40秒91（鲁迪沙，肯尼亚，2012）；1500米3分26秒00（奎罗伊，摩洛哥，1998）；5000米12分35秒36、10000米26分11秒00（切普特盖，乌干达，2020）；马拉松2小时00分35秒（基普图姆，肯尼亚，2023）。</p>
+
+    <p>2005年《柳叶刀》的统计更直白：当时男子从100米到马拉松的所有世界纪录保持者，全部是黑人非洲裔；而且内部分工清楚——西非裔主宰100至400米，东非与北非裔主宰800米以上。</p>
+
+    <p>东非长跑的集中度到了“村落级”。研究统计，历史最快的100个男子马拉松成绩里，<span class="hl">87个来自东非裔</span>；2003年以来的年度第一几乎全部是东非人。肯尼亚的卡伦金族约350万人，拿下肯尼亚<span class="hl">75%的田径金牌</span>；仅约3%人口的 Nandi 亚族，占肯尼亚国际级选手的44%。80%以上的顶尖肯尼亚长跑选手来自裂谷省，而该省人口不到全国的25%。</p>
+
+    <figure>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YVIRbpHZLoVQzgxMMrpc5Fu9nfh" alt="2023年芝加哥马拉松，肯尼亚选手基普图姆在打破男子马拉松世界纪录后，与显示2小时00分35秒的计时牌合影">
+      <figcaption><b>2023年10月8日，芝加哥。</b>肯尼亚人基普图姆以2小时00分35秒刷新男子马拉松世界纪录。东非选手对长距离的统治，是“人群 × 项目”的集中，而不是“种族”的一般属性。图：Michael Reaves / Getty Images</figcaption>
+    </figure>
+
+    <p>美国团队项目同样如此：NBA 黑人球员占70.4%（2022–23赛季），NFL 占53.5%（2023年），而黑人约占美国人口的13%–14%。</p>
+
+    <p>但“黑人＝运动强”在这里立刻漏气。女子100米、200米世界纪录属于美国人格里菲斯-乔伊娜（1988年，10秒49、21秒34），400米属于东德人科赫（1985年，47秒60），800米属于捷克斯洛伐克人克拉托赫维洛娃（1983年）。2021年东京奥运会男子400米栏，挪威人瓦尔霍姆跑出45秒94夺金。同年，中国选手苏炳添在东京跑出9秒83的亚洲纪录。</p>
+
+    <p>游泳、冰雪、赛艇、马术里黑人选手极少；奥运奖牌榜前列长期是欧美与东亚国家。所谓“黑人运动天赋”，很大程度上是<b>可见性偏差</b>：被看见的只有篮球、短跑和橄榄球。</p>
+
+    <p class="small"><span class="grade g1">共识</span>　过度代表存在，但它属于“具体项目 × 具体人群 × 具体年代”，不是“种族”的一般属性。</p>
+
+    <!-- 地图 -->
+    <div class="mapbox" id="mapbox">
+      <div class="ck">交互地图 · 点击查看</div>
+      <h3>世界纪录的版图：短跑在加勒比与南非，长跑在东非与北非——而非洲100米纪录，已经不在西非</h3>
+      <div class="map-legend" role="tablist" aria-label="地图图层">
+        <button class="lg" role="tab" data-layer="sprint" aria-selected="true"><i style="background:#c8102e"></i>短跑世界纪录</button>
+        <button class="lg" role="tab" data-layer="endurance" aria-selected="false"><i style="background:#0c6e6e"></i>长跑世界纪录</button>
+        <button class="lg" role="tab" data-layer="africa100" aria-selected="false"><i style="background:#b57a05"></i>非洲男子100米纪录</button>
+      </div>
+      <svg id="worldmap" viewBox="0 0 720 380" role="img" aria-label="世界地图：按图层高亮男子田径世界纪录保持者所属国家"></svg>
+      <div id="mapInfo" class="map-info" aria-live="polite">点击地图上的高亮国家或圆点，查看纪录与说明。</div>
+      <div class="map-note"><b>读图说明：</b>地图为示意，采用 Natural Earth 1:110m 简化边界，<b>非精确边界</b>，仅用于标示国家位置。短跑/长跑图层为世界纪录（男子，截至2026年12月，口径：World Athletics / 巴黎奥运纪录册）；非洲100米图层为世界田联非洲区历史最好成绩前五（截至2026年12月）。圆点为相关城市标注，不代表精确坐标。</div>
+    </div>
+  </section>
+
+  <!-- ===== 02 ===== -->
+  <section class="chapter" id="s2">
+    <div class="chap-head"><span class="chap-no">02</span><span class="chap-tag">分类 · 血统 · 变异</span></div>
+    <h2>把“黑人”当成一个群体，<br>统计上就已经输了</h2>
+
+    <p class="lead-in">《柳叶刀》那篇综述的核心提醒只有一句：<b>种族不是遗传学的有效替代指标。</b>人类遗传变异主要存在于人群内部，人群之间只占很小一部分；仅东非一个小区域的线粒体多样性，就超过整个欧洲。</p>
+
+    <p>现实中的“黑人”至少包括：西非人（短跑强）、东非人（长跑强）、尼罗特人（如丁卡人，身材极高、四肢细长）、中非雨林的俾格米人（身高常不足150厘米）。把这些人放进同一个“种族”再和“亚洲人”比，统计上没有意义。同样，“亚洲人”内部的差别也不小：北京汉族儿童与锡林浩特蒙古族儿童的腿长/身高比，相差1.6%至2.1%。</p>
+
+    <figure>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qz3SbONdyoOQtkxBCs2cwSdXn2Q" alt="2021年东京奥运会男子100米半决赛后，中国选手苏炳添握拳庆祝，他以9秒83创造亚洲纪录">
+      <figcaption><b>2021年8月1日，东京。</b>中国选手苏炳添在男子100米半决赛跑出9秒83，创造亚洲纪录，成为首位闯入奥运百米决赛的中国人。它不能证明“亚洲人更适合/不适合短跑”，只能说明：把人群均值套到个体身上，错得很具体。图：Xinhua / South China Morning Post</figcaption>
+    </figure>
+
+    <p>所以本文的统计单位是“血统/祖源人群”，不是“种族”。</p>
+    <p class="small"><span class="grade g1">共识</span>　人群内部变异远大于人群之间；“种族”分类不能作为遗传学代理变量。</p>
+  </section>
+
+  <!-- ===== 03 ===== -->
+  <section class="chapter" id="s3">
+    <div class="chap-head"><span class="chap-no">03</span><span class="chap-tag">ACTN3 · 基因频率</span></div>
+    <h2>最出名的“速度基因”，<br>在非洲几乎人人都有</h2>
+
+    <p class="lead-in">ACTN3 被称为“速度基因”。它的 R577X 多态性决定 α-actinin-3 蛋白是否有功能，R 等位基因与快肌纤维的爆发力有关。</p>
+
+    <p>关键在分布：编码“功能缺失”的 X 等位基因，频率在欧洲约0.55、亚洲约0.52、非洲仅约0.09。也就是说，非洲人群几乎人人携带 R 等位基因；XX 纯合子在肯尼亚和尼日利亚约1%，在埃塞俄比亚约8%。元分析显示，在欧洲人群中 RR 基因型与短跑/力量型运动员相关；在非欧洲人群中未发现关联。</p>
+
+    <figure class="chart" id="chart-actn3">
+      <div class="ck">图 1 · 基因频率</div>
+      <h3>被叫作“速度基因”的 ACTN3，在非洲几乎人人都是“爆发型”——它解释不了非洲裔的短跑统治</h3>
+      <div class="hbars">
+        <div class="hbar"><span class="hl">欧洲</span><div class="track"><i style="--w:55%"></i></div><span class="hv">0.55</span></div>
+        <div class="hbar"><span class="hl">亚洲</span><div class="track"><i style="--w:52%"></i></div><span class="hv">0.52</span></div>
+        <div class="hbar alt"><span class="hl">非洲</span><div class="track"><i style="--w:9%"></i></div><span class="hv">0.09</span></div>
+      </div>
+      <div class="chart-note"><b>口径：</b>ACTN3 R577X 的 X 等位基因频率（0–1）。X 等位基因使 α-actinin-3 蛋白失去功能；数值越低，携带“爆发型”R 等位基因的人越多。在非洲，几乎人人都有 R 等位基因，这个位点内部没有差异空间，因而不能解释非洲裔在短跑上的优势。<b>来源：</b>Physiology (APS), 2010；Frontiers in Physiology, 2017（Yang et al., 2007 数据）；Alfred et al. 元分析（PMC3174315）。</div>
+    </figure>
+
+    <p>逻辑上这意味着：ACTN3 也许能部分解释“为什么欧亚人群里顶尖短跑选手相对少”，却解释不了“为什么非洲裔统治短跑”——在这个位点上，非洲人群内部根本没有差异空间。</p>
+    <p class="small"><span class="grade g2">初步证据</span>　单个“运动基因”的效应小，且不能在人群间复制。</p>
+  </section>
+
+  <!-- ===== 04 ===== -->
+  <section class="chapter" id="s4">
+    <div class="chap-head"><span class="chap-no">04</span><span class="chap-tag">生理 · 形态 · 选择信号</span></div>
+    <h2>肌肉与骨骼的线索：<br>有，但都还站不稳</h2>
+
+    <ul class="plain">
+      <li><b>肌纤维：</b>1986年《应用生理学杂志》对比23名久坐的黑人非洲男性与23名白人男性，发现黑人 I 型（慢肌）纤维更少（32.6% 对 40.9%），IIa 型更多，糖酵解酶活性高约30%至40%。但1997年一项大学年龄段、未训练人群的研究没有发现显著差异；2001年另一项研究显示，差异主要由肥胖驱动，瘦的非洲裔美国人并无不同。</li>
+      <li><b>形态：</b>《科学》2004年的报道称，一些研究显示西非裔平均骨密度更高、体脂更低、骨盆更窄、腿更长、小腿更细；同一篇报道也承认“对西非人的研究很少”，这些只是间接证据。</li>
+      <li><b>群体遗传：</b>2022年 PLOS One 在卡伦金人与奥罗莫人中，找到与体测、心肺、能量代谢等耐力相关性状邻近的遗传分化峰富集（P=0.048 与 1.6×10⁻⁵），作者将其定位为候选基因、等待验证。</li>
+    </ul>
+
+    <p class="small"><span class="grade g3">初步证据至推测</span>　可能存在的群体遗传效应很小、机制不清，远不足以支撑“种族决定论”。</p>
+  </section>
+
+  <!-- ===== 05 ===== -->
+  <section class="chapter" id="s5">
+    <div class="chap-head"><span class="chap-no">05</span><span class="chap-tag">通道 · 选材 · 训练 · 激励</span></div>
+    <h2>真正拉开差距的，<br>是谁被鼓励去跑</h2>
+
+    <p class="lead-in">这是目前解释力最强的一层。体育是社会流动的少数低门槛通道之一：篮球、美式足球对装备与私教依赖低，社区、学校、偶像与教练网络因此高度密集。人才池有多大、通道有多宽，决定天花板有多高。</p>
+
+    <p><b>先看美国橄榄球。</b>NFL 内部甚至按种族分位置：黑人球员成为防守后卫的概率是白人的4倍、跑卫的3.4倍，成为四分卫的概率低99%。进攻锋线的黑人占比从1960–69年的15%升到2014–20年的44%；黑人四分卫占首发场次的比例，则从1971年的接近0升到2000年和2020年的26%，中间还出现过回落。</p>
+
+    <figure class="chart" id="chart-nfl">
+      <div class="ck">图 2 · 位置的种族版图</div>
+      <h3>同一项运动，位置的种族版图在几十年里被反复重画——如果位置由基因决定，它不该这样动</h3>
+      <div class="nfl">
+        <div class="panel">
+          <div class="pt">黑人四分卫占首发场次比例（%）</div>
+          <div class="row qb"><span class="yr">1971</span><div class="tr"><i style="--w:1%"></i></div><span class="va">≈0</span></div>
+          <div class="row qb"><span class="yr">1980</span><div class="tr"><i style="--w:5%"></i></div><span class="va">5</span></div>
+          <div class="row qb"><span class="yr">1995</span><div class="tr"><i style="--w:10%"></i></div><span class="va">&gt;10</span></div>
+          <div class="row qb"><span class="yr">2000</span><div class="tr"><i style="--w:26%"></i></div><span class="va">26</span></div>
+          <div class="row qb"><span class="yr">2020</span><div class="tr"><i style="--w:26%"></i></div><span class="va">26</span></div>
+        </div>
+        <div class="panel">
+          <div class="pt">进攻锋线：黑人球员占比（%），按首秀年代</div>
+          <div class="row"><span class="yr">1960–69</span><div class="tr"><i style="--w:15%"></i></div><span class="va">15.0</span></div>
+          <div class="row"><span class="yr">1993–02</span><div class="tr"><i style="--w:39.2%"></i></div><span class="va">39.2</span></div>
+          <div class="row"><span class="yr">2014–20</span><div class="tr"><i style="--w:44%"></i></div><span class="va">44.0</span></div>
+        </div>
+      </div>
+      <div class="chart-note"><b>口径：</b>四分卫为黑人球员首发场次占比（1971年据原文图示接近0；1995年原文表述为“超过10%”）；进攻锋线为按首秀年代划分的黑人球员占比。<b>来源：</b>Berri, 2023（Managerial and Decision Economics）；Marquez-Velarde et al., 2023（NFL 1960–2020，20,357名球员）。</div>
+    </figure>
+
+    <p>更早的分流发生在高中升大学：黑人四分卫与白人跑卫更可能被要求改位置。球探报告里，黑人球员更多被用“身体/天赋”描述，白人更多被用“头脑/领导力”描述。踢球手与弃踢手几乎全白人——这个位置靠腿力与协调，不是“头脑”，用能力分选解释不了，用青训路径与文化渠道（足球式踢球传统）解释更顺。</p>
+
+    <figure>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K7zHbJ5t8oyOazxSqwIcmLzLnxb" alt="堪萨斯城酋长队四分卫帕特里克·马霍姆斯在比赛中">
+      <figcaption><b>四分卫帕特里克·马霍姆斯。</b>黑人四分卫从“不足9%”走到常规赛MVP与超级碗冠军，说明所谓的“能力瓶颈”在几十年尺度上并非不可逾越。图：CFP / CGTN</figcaption>
+    </figure>
+
+    <p><b>再看牙买加。</b>全国高中田径锦标赛（Champs）在金斯敦国家体育场连办五天，是全世界最大的中学田径赛事之一。一个不足300万人口的国家，靠完整的校园联赛、俱乐部教练与全民关注，形成巨大的、层层淘汰的人才池。</p>
+
+    <figure>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HVjmbEW4OoZrU1xmBMac6eMTnrb" alt="牙买加金斯敦国家体育场，全国高中田径锦标赛上的女子短跑选手">
+      <figcaption><b>牙买加金斯敦，Champs。</b>五天的全国高中田径锦标赛，超过20项赛会纪录被刷新。短跑强国首先是“选拔强国”：人才池大、比赛密度高、淘汰残酷。图：Anthony Foster / World Athletics</figcaption>
+    </figure>
+
+    <p><b>最后看东非。</b>海拔2000米以上、从小跑步上学、高原训练营（如伊滕的“冠军之家”）、跑步是脱贫最现实的职业路径；卡伦金人内部的高度集中，是遗传、文化、地理与训练传统的全部叠加。</p>
+
+    <figure>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WlyubxFbwo3tJ7xaISZc1Isknfd" alt="肯尼亚伊滕的红土跑道上，一群长跑运动员正在训练">
+      <figcaption><b>肯尼亚伊滕，红土跑道。</b>这座约4000人的高原小镇，常年聚集数百名精英跑者。把“东非长跑”归给基因之前，先看看这里的海拔、训练文化与职业激励。图：kimkim travel</figcaption>
+    </figure>
+
+    <p>还有一层心理机制：同一项测试，只要被描述为“测天赋”或“测运动智力”，黑人与白人的成绩对比就会翻转——刻板印象会自我实现。</p>
+    <p class="small"><span class="grade g1">主流解释</span>　文化、制度与机会结构是主线；标签与期望会反过来塑造“能力”。</p>
+  </section>
+
+  <!-- ===== 06 ===== -->
+  <section class="chapter" id="s6">
+    <div class="chap-head"><span class="chap-no">06</span><span class="chap-tag">气候 · 湿度 · 可塑性</span></div>
+    <h2>气候写进身体，<br>湿度与发育又把它改掉</h2>
+
+    <p class="lead-in">如果“热带＝四肢长”能解释一切，印尼、菲律宾都该出短跑名将；事实并非如此。</p>
+
+    <ul class="plain">
+      <li>Allen 法则在人类身上是粗糙的纬向趋势，不是定律。全球数据显示亚洲组坐高比最高（腿相对最短）、非洲组最低。但《自然·科学报告》对571名男性的分析发现：最高气温与肢体长度正相关，<b>湿度则与相对腿长负相关</b>；“人群历史”解释的方差比气候变量更大。</li>
+      <li>湿热热带的适应路线是“变矮”而非“变长”：雨林里的俾格米人、尼格利陀人身材小、四肢短，因为高湿下出汗散热效率低，小体型更划算；在密林里，矮个子行走的能耗也更低。</li>
+      <li>不是所有纬度差异都是气候选择：PNAS 2016 发现肱骨在高纬反而更长，与生态地理预期相反。</li>
+    </ul>
+
+    <p><b>腿是发育环境的“指示器”。</b>腿是生长最快、对营养与感染最敏感的部位。玛雅移民儿童比留在危地马拉的同龄人高11.54厘米，其中6.83厘米来自腿长，坐高比显著更低。日韩50年身高增长主要来自婴儿期长骨增长；但可塑性有上限，日本近年出现“腿停长、躯干继续长”。遗传仍有作用：Eveleth 与 Tanner 在坐高相同时发现非裔美国人与澳大利亚原住民腿最长，尽管当时他们的环境更差。</p>
+
+    <figure class="chart" id="chart-maya">
+      <div class="ck">图 3 · 环境的“刻度”</div>
+      <h3>换一个环境长大，玛雅移民儿童高 11.5 厘米——其中近六成来自腿长</h3>
+      <div class="stack" aria-label="玛雅移民儿童比危地马拉同龄人高11.54厘米，其中腿长贡献6.83厘米，约占59%"><div class="seg leg">腿长 +6.83 cm（59%）</div><div class="seg rest">躯干等 +4.71 cm</div></div>
+      <div class="stack-legend"><span><i class="a"></i>腿长增量 6.83 cm</span><span><i class="b"></i>其余身高增量 4.71 cm</span><span style="color:var(--muted)">总身高差 11.54 cm</span></div>
+      <div class="chart-note"><b>口径：</b>美国玛雅移民家庭儿童 对比 危地马拉玛雅儿童，5–12岁（n=431 与 n=1,347），1999–2000年测量。<b>来源：</b>Bogin et al., 2002, American Journal of Human Biology；Bogin &amp; Varela-Silva, 2010（PMC2872302）。</div>
+    </figure>
+
+    <p class="small"><span class="grade g1">共识</span>　可塑性成立；气候型趋势为主流解释，但例外极多，不能套在个体或单一族群上。</p>
+  </section>
+
+  <!-- ===== 引语 ===== -->
+  <section class="pull" aria-label="引语">
+    <span class="qmark" aria-hidden="true">“</span>
+    <blockquote>种族不是遗传学的有效替代指标。<br>人类遗传变异主要存在于人群内部，<br>而不是人群之间。</blockquote>
+    <cite>——《柳叶刀》，2005，Pitsiladis &amp; Scott</cite>
+  </section>
+
+  <!-- ===== 07 ===== -->
+  <section class="chapter" id="s7">
+    <div class="chap-head"><span class="chap-no">07</span><span class="chap-tag">反方 · 局限 · 边界</span></div>
+    <h2>反方证据与边界：<br>哪些话还不能说死</h2>
+
+    <ul class="plain">
+      <li><b>群体平均差异可能部分参与。</b>不能排除平均体型、速度差异对个别项目有一点点贡献。但群体内差异远大于群体间均值差；选材测的是个人的40码冲刺、体重、臂展，不是种族；且模式在几十年内剧变。承认其可能，否认其为主因。</li>
+      <li><b>“没有证据”不等于“没有效应”。</b>候选基因时代样本小，全基因组关联研究对精英运动员的统计功效低；群体层面的基因组差异研究仍在早期。</li>
+      <li><b>文化解释也不万能。</b>牙买加人口不到300万却持续产出顶级短跑选手，说明文化也需要地理、选拔体系与教练网络的支持。</li>
+      <li><b>数据口径。</b>种族/族裔多为自报或记录；“东非裔”的归类（如历史前100马拉松）存在口径误差；NFL 数据跨60年、类别只有 Black/White/Latino；TIDES 与各联盟统计年份不同。世界纪录为截至2026年12月的快照，不代表全体运动员。</li>
+      <li><b>边界。</b>本文只讨论体育表现，不涉及智力、健康等其他领域；也不能由群体统计推导任何个体的能力。</li>
+    </ul>
+  </section>
+
+  <!-- ===== 08 ===== -->
+  <section class="chapter" id="s8">
+    <div class="chap-head"><span class="chap-no">08</span><span class="chap-tag">结论 · 所以呢</span></div>
+    <h2>所以呢：跑道上的肤色，<br>是历史的投影</h2>
+
+    <div class="bottomline">
+      <h3>三句话，带走</h3>
+      <p><b>对解释：</b>把“种族”换成“血统 + 环境 + 机会结构”。任何把群体统计当基因判决的说法，都是生态谬误。</p>
+      <p><b>对个体：</b>群体均值不能预测任何一个孩子。选材应测个体指标，而不是看肤色。</p>
+      <p><b>对政策：</b>顶尖产出来自人才池大小与通道宽度。谁能跑出来，取决于谁能被看见、被训练、被保留。</p>
+      <p style="color:#b9b19d;font-size:13.5px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;margin-top:18px;">边界条件：结论适用于体育领域，证据截至2026年12月。若未来出现大样本、可重复的群体遗传学证据，应相应修正“遗传贡献很小”的判断——但“种族决定论”已被现有遗传学否定。</p>
+    </div>
+  </section>
+
+  <!-- ===== 资料来源 ===== -->
+  <section class="sources" id="sources">
+    <h4>资 料 来 源</h4>
+    <ol>
+      <li>Pitsiladis YP, Scott R. The makings of the perfect athlete. <i>The Lancet</i>, 2005, 366: S16–S17. <a href="https://www.thelancet.com/pdfs/journals/lancet/PIIS0140-6736(05)67828-2.pdf" target="_blank" rel="noopener">thelancet.com</a></li>
+      <li>The genetic basis for elite running performance. <i>British Journal of Sports Medicine</i>, 2013, 47(9): 545–549. <a href="https://bjsm.bmj.com/content/bjsports/47/9/545.full.pdf" target="_blank" rel="noopener">bjsm.bmj.com</a></li>
+      <li>Peering Under the Hood of Africa's Runners. <i>Science</i>, 2004, 305(5684): 637–639. <a href="https://www.science.org/doi/full/10.1126/science.305.5684.637?doi=10.1126%2Fscience.305.5684.637" target="_blank" rel="noopener">science.org</a></li>
+      <li>Olympic Records: Athletics（巴黎2024）. <a href="https://stacy.olympics.com/OG2024/pdf/OG2024/ATH/OG2024_ATH_C24B_ATH-------------------------------.pdf" target="_blank" rel="noopener">olympics.com (PDF)</a></li>
+      <li>World Athletics. 100 Metres men / women, all-time top lists; Africa all-time list. <a href="https://worldathletics.org/records/all-time-toplists/sprints/100-metres/outdoor/men/senior?bestResultsOnly=false&firstDay=1899-12-30&regionType=world&timing=electronic&windReading=all" target="_blank" rel="noopener">worldathletics.org</a></li>
+      <li>World Athletics. Warholm smashes world 400m hurdles record with incredible 45.94 run in Tokyo. 2021. <a href="https://worldathletics.org/competitions/olympic-games/news/tokyo-olympic-games-men-400m-hurdles-report" target="_blank" rel="noopener">worldathletics.org</a></li>
+      <li>Olympics.com. Su Bingtian announces retirement（9.83 亚洲纪录）. 2025. <a href="https://www.olympics.com/en/news/chinese-sprinting-icon-su-bingtian-announces-retirement" target="_blank" rel="noopener">olympics.com</a></li>
+      <li>World Athletics. Taylor and Davis delight at Jamaica's Boys and Girls Champs. 2018. <a href="https://worldathletics.org/news/report/boys-girls-champs-jamaica-2018?__nextLocale=en" target="_blank" rel="noopener">worldathletics.org</a></li>
+      <li>TIDES. Racial and Gender Report Card. <a href="https://www.tidesport.org/racial-gender-report-card" target="_blank" rel="noopener">tidesport.org</a></li>
+      <li>Associated Press / TribLIVE. NFL 黑人球员占 53.5%（2023，TIDES 数据）. 2025. <a href="https://triblive.com/sports/more-than-a-third-of-black-nfl-players-surveyed-by-the-ap-are-discouraged-by-a-lack-of-black-coaches/" target="_blank" rel="noopener">triblive.com</a></li>
+      <li>Marquez-Velarde G, et al. The Paradox of Integration: Racial Composition of NFL Positions from 1960 to 2020. 2023. <a href="https://footballplayershealth.harvard.edu/wp-content/uploads/2023/07/marquez-velarde-et-al-2023-the-paradox-of-integration-racial-composition-of-nfl-positions-from-1960-to-2020.pdf" target="_blank" rel="noopener">Harvard Football Players Health Study (PDF)</a></li>
+      <li>Berri DJ. The determinants of Black quarterback pay in the National Football League. <i>Managerial and Decision Economics</i>, 2023. <a href="https://onlinelibrary.wiley.com/doi/10.1002/mde.3760" target="_blank" rel="noopener">wiley.com</a></li>
+      <li>Ama PFM, et al. Skeletal muscle characteristics in sedentary black and Caucasian males. <i>Journal of Applied Physiology</i>, 1986, 61(5): 1758–1761. <a href="https://journals.physiology.org/doi/citedby/10.1152/jappl.1986.61.5.1758" target="_blank" rel="noopener">physiology.org</a></li>
+      <li>Skeletal muscle fibre type and capillary density in college-aged blacks and whites. 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/9239438/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov</a></li>
+      <li>Muscle fiber type is associated with obesity and weight loss. <i>Am J Physiol Endocrinol Metab</i>, 2001. <a href="https://journals.physiology.org/doi/full/10.1152/ajpendo.00416.2001" target="_blank" rel="noopener">physiology.org</a></li>
+      <li>The ACTN3 R577X Polymorphism in East and West African Athletes (2007)，转引自 <i>Frontiers in Physiology</i>, 2017, 8: 1080. <a href="https://www.frontiersin.org/articles/10.3389/fphys.2017.01080/full" target="_blank" rel="noopener">frontiersin.org</a></li>
+      <li>A Gene for Speed: The Emerging Role of α-Actinin-3 in Muscle Metabolism. <i>Physiology</i>, 2010. <a href="https://journals.physiology.org/doi/full/10.1152/physiol.00008.2010" target="_blank" rel="noopener">physiology.org</a></li>
+      <li>Alfred T, et al. ACTN3 Genotype, Athletic Status, and Life Course Physical Capability: Meta-Analysis. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3174315/" target="_blank" rel="noopener">PMC3174315</a></li>
+      <li>Genetic differentiation in East African ethnicities and its relationship with endurance running success. <i>PLOS One</i>, 2022. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265625" target="_blank" rel="noopener">journals.plos.org</a></li>
+      <li>Bogin B, Varela-Silva MI. Leg Length, Body Proportion, and Health: A Review with a Note on Beauty. 2010. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2872302/" target="_blank" rel="noopener">PMC2872302</a></li>
+      <li>Bogin B, et al. Rapid Change in Height and Body Proportions of Maya American Children. <i>American Journal of Human Biology</i>, 2002, 14: 753–761. <a href="http://deepblue.lib.umich.edu/bitstream/2027.42/35099/1/10092_ftp.pdf" target="_blank" rel="noopener">University of Michigan (PDF)</a></li>
+      <li>Cole T, et al. Fifty years of child height and weight in Japan and South Korea. <i>American Journal of Human Biology</i>, 2018. <a href="https://onlinelibrary.wiley.com/doi/10.1002/ajhb.23054" target="_blank" rel="noopener">wiley.com</a></li>
+      <li>Ashizawa K, et al. Growth of height and leg length of children in Beijing and Xilinhot, China. 2008. <a href="https://ir.psych.ac.cn/bitstream/311026/5441/1/Ashizawa-2008-Growth%20of%20height%20and.pdf" target="_blank" rel="noopener">中科院心理所机构库 (PDF)</a></li>
+      <li>Population history and ecology, in addition to climate, influence human stature and body proportions. <i>Scientific Reports</i>, 2021. <a href="https://www.nature.com/articles/s41598-020-79501-w" target="_blank" rel="noopener">nature.com</a></li>
+      <li>Constraint, natural selection, and the evolution of human body form. <i>PNAS</i>, 2016. <a href="https://www.pnas.org/doi/10.1073/pnas.1603632113" target="_blank" rel="noopener">pnas.org</a></li>
+      <li>Stock J. The Skeletal Phenotype of “Negritos” from the Andaman Islands and Philippines Relative to Global Variation among Hunter-Gatherers. 2013. <a href="https://core.ac.uk/download/56684093.pdf" target="_blank" rel="noopener">CORE (PDF)</a></li>
+      <li>Locomotor constraints favour the evolution of the human pygmy phenotype in tropical rainforests. <i>Proceedings of the Royal Society B</i>, 2018. <a href="https://royalsocietypublishing.org/doi/full/10.1098/rspb.2018.1492" target="_blank" rel="noopener">royalsocietypublishing.org</a></li>
+      <li>Evolutionary Strategies for Body Size. <i>Frontiers in Endocrinology</i>, 2020. <a href="https://www.frontiersin.org/articles/10.3389/fendo.2020.00107/full" target="_blank" rel="noopener">frontiersin.org</a></li>
+      <li>Centennial perspective on human adaptability. <i>American Journal of Physical Anthropology</i>, 2018. <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ajpa.23401" target="_blank" rel="noopener">wiley.com</a></li>
+      <li>East African running dominance revisited: a role for stereotype threat? <i>British Journal of Sports Medicine</i>, 2003, 37: 553–555. <a href="https://bjsm.bmj.com/content/bjsports/37/6/553.full.pdf" target="_blank" rel="noopener">bjsm.bmj.com</a></li>
+    </ol>
+  </section>
+
+  <div class="foot">
+    <span class="flag">说明</span>本文为数据长图文，所有图表为示意性可视化，数值与口径以文中注释及来源文献为准；地图采用简化边界，非精确边界。文中“过度代表”的分母口径随项目而异，跨项目不可直接比较。<br>
+    图片均来自公开报道资料，仅用于说明性引用，版权归原作者或机构所有。
+  </div>
+</main>
+
+<noscript><div class="wrap"><div class="noscript">本页面的交互地图需要启用 JavaScript。文字与图表不受影响。</div></div></noscript>
+
+<script src="https://fastly.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 阅读进度条 ===== */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? (window.scrollY || doc.scrollTop) / max : 0;
+    if (bar) bar.style.width = Math.max(0, Math.min(1, p)) * 100 + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ===== 交互地图 ===== */
+  var mapData = {
+    sprint: {
+      label: '短跑世界纪录',
+      color: '#c8102e',
+      countries: {
+        '388': { name: '牙买加', rows: [
+          ['男子100米', '9.58', '尤塞恩·博尔特', '2009 · 柏林'],
+          ['男子200米', '19.19', '尤塞恩·博尔特', '2009 · 柏林']
+        ], note: '人口不足300万；金斯敦的 Champs 高中田径锦标赛是其短跑人才池的核心。' },
+        '710': { name: '南非', rows: [
+          ['男子400米', '43.03', '韦德·范尼凯克', '2016 · 里约']
+        ], note: '非洲男子100米历史第二好成绩同样来自南非（辛宾 9.82，2024 巴黎）。' }
+      },
+      dots: [
+        { lon: -76.79, lat: 18.0, name: '金斯敦（牙买加）', text: 'Champs：全国高中田径锦标赛，在金斯敦国家体育场连办五天，被视为牙买加短跑人才池的核心。' }
+      ]
+    },
+    endurance: {
+      label: '长跑世界纪录',
+      color: '#0c6e6e',
+      countries: {
+        '404': { name: '肯尼亚', rows: [
+          ['男子800米', '1:40.91', '大卫·鲁迪沙', '2012 · 伦敦'],
+          ['男子马拉松', '2:00:35', '凯尔文·基普图姆', '2023 · 芝加哥']
+        ], note: '卡伦金族约350万人，贡献肯尼亚约75%的田径金牌。' },
+        '504': { name: '摩洛哥', rows: [
+          ['男子1500米', '3:26.00', '希沙姆·奎罗伊', '1998 · 罗马']
+        ], note: '北非；1500米世界纪录已保持28年。' },
+        '800': { name: '乌干达', rows: [
+          ['男子5000米', '12:35.36', '约书亚·切普特盖', '2020 · 摩纳哥'],
+          ['男子10000米', '26:11.00', '约书亚·切普特盖', '2020 · 瓦伦西亚']
+        ], note: '东非；与肯尼亚、埃塞俄比亚同属裂谷带耐力跑版图。' }
+      },
+      dots: [
+        { lon: 35.30, lat: 0.67, name: '伊滕（肯尼亚）', text: '海拔约2400米，被称为“冠军之家”，数百名精英跑者常年在此训练。' }
+      ]
+    },
+    africa100: {
+      label: '非洲男子100米纪录',
+      color: '#b57a05',
+      countries: {
+        '404': { name: '肯尼亚', rows: [ ['100米', '9.77', '费迪南德·奥马尼亚拉', '2021 · 内罗毕'] ], note: '非洲男子100米历史最好成绩。' },
+        '710': { name: '南非', rows: [ ['100米', '9.82', '阿卡尼·辛宾', '2024 · 巴黎'] ], note: '非洲历史第二。' },
+        '120': { name: '喀麦隆', rows: [ ['100米', '9.83', '埃马纽埃尔·埃塞梅', '2026 · 格拉斯哥'] ], note: '非洲历史第三。' },
+        '288': { name: '加纳', rows: [ ['100米', '9.84', '阿卜杜勒-拉希德·萨米努', '2025'] ], note: '非洲历史并列第四。' },
+        '566': { name: '尼日利亚', rows: [ ['100米', '9.84', '卡因索拉·阿贾伊', '2026'] ], note: '非洲历史并列第四。' }
+      },
+      dots: []
+    }
+  };
+
+  var labelPos = {
+    '388': {dx: 8, dy: 4, anchor: 'start'},
+    '710': {dx: 9, dy: 5, anchor: 'start'},
+    '404': {dx: 6, dy: -7, anchor: 'start'},
+    '504': {dx: -8, dy: 5, anchor: 'end'},
+    '800': {dx: -7, dy: -7, anchor: 'end'},
+    '120': {dx: 7, dy: 15, anchor: 'start'},
+    '288': {dx: -8, dy: 3, anchor: 'end'},
+    '566': {dx: 8, dy: -8, anchor: 'start'}
+  };
+
+  var currentLayer = 'sprint';
+  var mapReady = false;
+  var mapSvg = null;
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function renderInfo(html){ var el = document.getElementById('mapInfo'); if (el) el.innerHTML = html; }
+
+  function showCountryInfo(id){
+    var layer = mapData[currentLayer];
+    var info = layer.countries[id];
+    if (!info) {
+      renderInfo('<div class="mi-empty">该地区在「' + esc(layer.label) + '」图层下暂无记录。换一个图层，或点击高亮国家与圆点。</div>');
+      return;
+    }
+    var rows = info.rows.map(function(r){
+      return '<div class="mi-row"><span class="mi-ev">' + esc(r[0]) + '</span><span class="mi-mark">' + esc(r[1]) + '</span><span class="mi-name">' + esc(r[2]) + '</span><span class="mi-meta">' + esc(r[3]) + '</span></div>';
+    }).join('');
+    renderInfo('<div class="mi-head"><span class="mi-dot" style="background:' + layer.color + '"></span>' + esc(info.name) + ' · ' + esc(layer.label) + '</div>' + rows + (info.note ? '<div class="mi-note">' + esc(info.note) + '</div>' : ''));
+  }
+
+  function showDotInfo(dot, color){
+    renderInfo('<div class="mi-head"><span class="mi-dot" style="background:' + color + '"></span>' + esc(dot.name) + '</div><div class="mi-note">' + esc(dot.text) + '</div>');
+  }
+
+  function paintMap(){
+    if (!mapReady || !mapSvg) return;
+    var layer = mapData[currentLayer];
+    mapSvg.selectAll('path.country')
+      .attr('fill', function(d){ return layer.countries[d.id] ? layer.color : '#e8e2d3'; })
+      .attr('fill-opacity', function(d){ return layer.countries[d.id] ? 1 : 0.92; });
+    var dotG = mapSvg.select('g.dots');
+    dotG.selectAll('*').remove();
+    var markG = mapSvg.select('g.marks');
+    if (!markG.empty()) {
+      markG.selectAll('*').remove();
+      var pGen = mapSvg.node().__path;
+      Object.keys(layer.countries).forEach(function(id){
+        var info = layer.countries[id];
+        // 若该图层已有城市圆点（如金斯敦、伊滕），则不重复绘制国家标记
+        var hasDot = (layer.dots || []).some(function(dt){ return dt.name.indexOf(info.name) >= 0; });
+        if (hasDot) return;
+        var sel = mapSvg.selectAll('path.country').filter(function(d){ return String(d.id) === String(id); });
+        if (sel.empty()) return;
+        var c = pGen.centroid(sel.datum());
+        if (!c || isNaN(c[0]) || !isFinite(c[0])) return;
+        var off = labelPos[id] || {dx:8, dy:-6, anchor:'start'};
+        var mg = markG.append('g').attr('class', 'mkwrap').style('cursor', 'pointer');
+        mg.append('circle').attr('cx', c[0]).attr('cy', c[1]).attr('r', 5.4).attr('fill', layer.color).attr('stroke', '#ffffff').attr('stroke-width', 1.9);
+        mg.append('text').attr('class', 'mk-label').attr('x', c[0] + off.dx).attr('y', c[1] + off.dy).attr('text-anchor', off.anchor).text(info.name);
+        mg.on('click', function(ev){ ev.stopPropagation(); showCountryInfo(id); });
+      });
+    }
+    var proj = mapSvg.node().__proj;
+    (layer.dots || []).forEach(function(dot){
+      var p = proj([dot.lon, dot.lat]);
+      if (!p) return;
+      var g = dotG.append('g').attr('class', 'dotwrap').style('cursor', 'pointer');
+      g.append('circle').attr('class', 'dot').attr('cx', p[0]).attr('cy', p[1]).attr('r', 4.6).attr('fill', '#ffffff').attr('stroke', layer.color).attr('stroke-width', 2.2);
+      g.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', 1.8).attr('fill', layer.color).attr('pointer-events', 'none');
+      g.append('text').attr('class', 'dotlabel').attr('x', p[0] + 8).attr('y', p[1] + 3).text(dot.name.split('（')[0]);
+      g.on('click', function(ev){ ev.stopPropagation(); showDotInfo(dot, layer.color); });
+    });
+    mapSvg.selectAll('path.country').on('click', function(ev, d){ showCountryInfo(d.id); });
+    renderInfo('点击地图上的高亮国家或圆点，查看纪录与说明。');
+  }
+
+  function initMap(){
+    var svgEl = document.getElementById('worldmap');
+    if (!svgEl) return;
+    if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+      var mi = document.getElementById('mapInfo');
+      if (mi) mi.textContent = '地图组件未能加载（需要网络访问 jsDelivr）。文中的文字与图表不受影响。';
+      return;
+    }
+    var W = 720, H = 380;
+    var projection = d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], {type: 'Sphere'});
+    var path = d3.geoPath(projection);
+    mapSvg = d3.select(svgEl);
+    svgEl.__proj = projection;
+
+    d3.json('https://fastly.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(world){
+      var feats = topojson.feature(world, world.objects.countries).features;
+      mapSvg.append('g')
+        .selectAll('path')
+        .data(feats)
+        .join('path')
+        .attr('class', 'country')
+        .attr('d', function(d){ return path(d); })
+        .attr('fill', '#e8e2d3')
+        .attr('data-id', function(d){ return d.id; })
+        .on('click', function(ev, d){ showCountryInfo(d.id); })
+        .on('mouseenter', function(){ d3.select(this).classed('hover', true); })
+        .on('mouseleave', function(){ d3.select(this).classed('hover', false); });
+      mapSvg.append('g').attr('class', 'marks');
+      mapSvg.append('g').attr('class', 'dots');
+      svgEl.__path = path;
+      mapReady = true;
+      paintMap();
+    }).catch(function(){
+      var mi = document.getElementById('mapInfo');
+      if (mi) mi.textContent = '地图数据加载失败（需要网络访问 jsDelivr），请刷新页面重试。';
+    });
+
+    var btns = document.querySelectorAll('.lg[data-layer]');
+    Array.prototype.forEach.call(btns, function(b){
+      b.addEventListener('click', function(){
+        currentLayer = b.getAttribute('data-layer');
+        Array.prototype.forEach.call(btns, function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        paintMap();
+      });
+    });
+  }
+
+  initMap();
+})();
+</script>
+
+<a href="../../index.html" aria-label="返回 TANGENT 首页" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;background:#1c1a16;color:#f2ecdf;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:.08em;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.22);">← TANGENT</a>
+</body>
+</html>

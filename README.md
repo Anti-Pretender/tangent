@@ -20,8 +20,8 @@ AI 会按下面的流程工作：
 
 1. 先读 `AGENTS.md` 和 `editorial-protocol.md`；
 2. 按撰稿协议先完成研究论文，标注“第一阶段：论文完成”；
-3. 把定稿转译成单文件长图文 HTML，放到 `articles/<slug>/index.html`；
-4. 更新 `index.html` 的门户卡片、`ARTICLES` 数据、文章计数和 `data/articles.json`；
+3. 把定稿转译成单文件长图文 HTML，放到 `articles/<slug>/index.html`，封面放到 `assets/covers/`；
+4. 更新 `index.html` 的 `ARTICLES`、标签筛选、本期封面与计数，以及 `data/articles.json`；
 5. 提交到 `main` 分支，GitHub Pages 自动发布。
 
 详细操作规范见 [`AGENTS.md`](AGENTS.md)；完整提示词见 [`editorial-protocol.md`](editorial-protocol.md) 或网页版 [`protocol.html`](protocol.html)。
@@ -31,33 +31,32 @@ AI 会按下面的流程工作：
 ## 目录结构
 
 ```
-index.html                # 杂志门户（单页；首屏、导读、卡片、专题、总目录、搜索、阅读单）
-protocol.html             # 撰稿协议（给 AI 的完整提示词，可一键复制）
-editorial-protocol.md     # 同一份提示词的纯文本版，方便 AI 直接读取
-AGENTS.md                 # 给 AI 的加稿 / 改版操作说明
-data/articles.json        # 文章清单（机器可读，与 index.html 中 ARTICLES 同步）
-articles/<slug>/index.html# 新文章的独立长图文（每个新文章一个目录）
-assets/<slug>/            # 可选：新文章自带的封面与配图
-.github/workflows/publish.yml # GitHub Pages 自动部署
+index.html                     # 杂志门户（本期封面 → 标签筛选 → 横向封面轨道）
+protocol.html                  # 撰稿协议（给 AI 的完整提示词，可一键复制）
+editorial-protocol.md          # 同一份提示词的纯文本版，方便 AI 直接读取
+AGENTS.md                      # 给 AI 的加稿 / 改版操作说明
+data/articles.json             # 文章清单（机器可读，与 index.html 中 ARTICLES 同步）
+articles/<slug>/index.html     # 文章长图文（每篇一个目录）
+assets/covers/<slug>.jpg       # 3:4 竖版封面
+assets/covers/<slug>-wide.jpg  # 16:9 文章头图
+.github/workflows/publish.yml  # GitHub Pages 自动部署
 ```
 
 ## 现有文章（第 01 期 · 2026-12-23）
 
-| # | 标题 | 链接 |
-| --- | --- | --- |
-| 封面 | 广东有几种话：124 个县级单元，重画“三大民系”的边界 | https://4mnrbqr6a1wr0.doubao.link/app/app_17mhut0z9ae |
-| 01 | 从珠三角到南洋：广府、客家、闽南的三条出海路线 | https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3 |
-| 02 | 中国“单身率”地图：31 个省份，谁在晚婚，谁只是年轻人多？ | https://aka.doubaocdn.com/s/Q2h3t9UWEA |
-| 03 | 电白“光棍率”高吗？一份基于七普数据的核查 | https://aka.doubaocdn.com/s/YgAKhrUpiX |
-| 04 | 失衡的出生：中国出生性别比为何降了二十年，又停在半路？ | https://4mnrbqr6a1wr0.doubao.link/app/app_17mhycgpafc |
-| 05 | 时间的账单：产妇年龄如何影响母亲与孩子 | https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz |
-| 06 | 跑得快，不是一个种族的事：人种、血统与体育表现的证据审查 | https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy |
-
-> 注：第 01 期的 7 篇文章目前链接到已发布的在线页面；从下一期开始，新文章直接放在本仓库的 `articles/` 下。
+| # | 标签 | 标题 | 链接 |
+| --- | --- | --- | --- |
+| 01 | 地理与语言 | 广东方言分析：粤语、客家话、潮汕话与 124 个县级方言区 | [打开](articles/guangdong/index.html) |
+| 02 | 地理与语言 | 广东人下南洋路线分析：广府、客家、闽南的三条出海路线 | [打开](articles/down-south/index.html) |
+| 03 | 社会人文 | 中国各省单身率分析：31 个省份，谁在晚婚，谁只是年轻人多？ | [打开](articles/singleness/index.html) |
+| 04 | 社会人文 | 广东电白“光棍率”数据分析：第七次人口普查数据核查 | [打开](articles/dianbai/index.html) |
+| 05 | 社会人文 | 中国重男轻女现象分析：出生性别比为何降了二十年又停在半路 | [打开](articles/birth/index.html) |
+| 06 | 医学健康 | 产妇年龄的影响分析：对母亲、孩子与生育机会意味着什么 | [打开](articles/maternal-age/index.html) |
+| 07 | 科学证据 | 人种与短跑表现分析：基因、血统与训练的证据审查 | [打开](articles/race-sprint/index.html) |
 
 ## 本地预览
 
-纯静态站点，没有构建步骤。直接双击 `index.html` 即可浏览；或在本目录运行：
+纯静态站点，没有构建步骤。直接双击 `index.html` 即可浏览；或在仓库根目录运行：
 
 ```bash
 python3 -m http.server 8000
@@ -66,7 +65,8 @@ python3 -m http.server 8000
 
 ## 设计与写作原则
 
-- 封面与卡片主视觉用 AI 生成的编辑插画（《经济学人》式概念画面），不用代码画 SVG 封面；文字用 HTML 叠加。
-- 标题用“主标题 + 副题”，把对象、问题与范围讲清楚；不要过短或让人不明所以。
-- 色彩不整套复用同一种米色 + 朱红 + 深青：每个栏目 / 文章有自己的强调色，区块之间有冷暖与明暗的节奏变化。
+- 标题要直白：像个人索引，点进来就知道这篇讲什么；主标题写“对象 + 分析 / 研究 / 核查”，副题补范围与问题。
+- 封面用 AI 编辑插画（无文字），标题与标签用 HTML 叠加；不用代码画 SVG 封面。
+- 门户保持简单：封面 → 标签筛选 → 横向封面文章轨道；不加专题、目录、搜索等复杂模块。
+- 每篇文章使用自己的强调色与质感，不把全站锁在同一套米色 + 朱红 + 深青。
 - 数据必须可核查，文末列来源；地图与图表注明口径与“示意 / 非精确边界”。

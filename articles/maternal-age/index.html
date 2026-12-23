@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产妇年龄的影响分析｜对母亲、孩子与生育机会意味着什么</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@700;900&display=swap">
+<style>
+  :root{
+    --red:#c8102e;
+    --red-soft:#e04a5a;
+    --ink:#151515;
+    --paper:#f5f1e8;
+    --paper-2:#ece5d8;
+    --white:#fffdf8;
+    --muted:#6f675c;
+    --line:#d8d0c1;
+    --navy:#14213d;
+    --teal:#1f5c5c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(200,16,46,.3)}
+  a:hover{border-bottom-color:var(--red)}
+  p{margin:0 0 1.15em}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:200;transition:width .1s linear}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:720px;margin:0 auto}
+
+  /* ===== 封面 ===== */
+  .cover{
+    background:var(--navy);
+    color:#f7f2e7;
+    padding:28px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(200,16,46,.28), transparent 38%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 84px);
+    pointer-events:none;
+  }
+  .cover-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  .brand{font-weight:700;color:#fff}
+  .brand span{color:var(--red-soft)}
+  .issue{color:rgba(255,255,255,.68);font-size:11px;letter-spacing:.12em}
+  .cover-body{position:relative;padding:54px 0 34px}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--red-soft);text-transform:uppercase;margin:0 0 16px;font-weight:700}
+  .cover h1{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-weight:900;
+    font-size:clamp(3.4rem,12vw,6.6rem);
+    line-height:1.02;
+    margin:0 0 18px;
+    letter-spacing:-.03em;
+    color:#fff;
+  }
+  .cover-sub{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:clamp(1.15rem,3vw,1.65rem);
+    line-height:1.5;
+    font-weight:600;
+    margin:0 0 20px;
+    color:#f1eadb;
+    max-width:680px;
+  }
+  .cover-dek{
+    max-width:620px;
+    font-size:15px;
+    line-height:1.8;
+    color:rgba(255,255,255,.78);
+    margin:0;
+    padding-left:15px;
+    border-left:3px solid var(--red);
+  }
+  .cover-fig{position:relative;margin:18px 0 0}
+  .cover-fig img{width:100%;height:min(46vw,380px);object-fit:cover;filter:saturate(.78) contrast(1.04)}
+  .cover-fig figcaption{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(transparent, rgba(10,15,26,.88));
+    color:rgba(255,255,255,.78);
+    font-size:11px;line-height:1.5;padding:44px 24px 12px;
+  }
+  .cover-meta{
+    position:relative;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:11px;color:rgba(255,255,255,.56);
+    padding:14px 0 18px;letter-spacing:.06em;
+  }
+
+  /* ===== 通用 ===== */
+  .section{padding:64px 0 12px;position:relative}
+  .section + .section{border-top:1px solid var(--line)}
+  .section-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+  .section-num{
+    font-family:"Playfair Display",Georgia,serif;
+    font-size:clamp(2.6rem,7vw,4.2rem);
+    line-height:.9;
+    color:var(--red);
+    font-weight:900;
+    min-width:80px;
+  }
+  .section-title{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:clamp(1.45rem,4vw,2rem);
+    line-height:1.3;
+    margin:0;
+    font-weight:900;
+    letter-spacing:-.01em;
+  }
+  .section-kicker{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin:0 0 6px;font-weight:700}
+  .lead{font-size:1.08rem;line-height:1.9;color:#2b2b2b}
+  .lead strong{background:linear-gradient(transparent 60%, rgba(200,16,46,.16) 60%);font-weight:700}
+  .dropcap::first-letter{
+    float:left;
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-weight:900;
+    font-size:4.2em;
+    line-height:.8;
+    padding:8px 10px 0 0;
+    color:var(--red);
+  }
+  .note{font-size:12px;color:var(--muted);line-height:1.65}
+  .small{font-size:14px;line-height:1.75;color:#444}
+  .rule{height:1px;background:var(--line);margin:30px 0}
+  .inline-stat{font-family:"Playfair Display",Georgia,serif;font-weight:900;color:var(--red);font-size:1.08em}
+
+  /* ===== 导语 ===== */
+  .intro{background:var(--white);border-top:4px solid var(--red);border-bottom:1px solid var(--line);padding:48px 0 36px}
+  .intro .wrap{max-width:760px}
+  .intro p{font-size:1.06rem;line-height:1.95}
+  .intro .sign{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+
+  /* ===== 数据卡 ===== */
+  .stats{padding:44px 0 40px;background:var(--paper-2)}
+  .stats-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:18px}
+  .stats-head h2{font-family:"Noto Serif SC",serif;font-size:1.05rem;margin:0;font-weight:900}
+  .stats-head span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--white);border:1px solid var(--line);padding:20px 18px 18px;position:relative;min-height:154px;display:flex;flex-direction:column;justify-content:space-between}
+  .stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--red)}
+  .stat-num{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(1.8rem,5vw,2.45rem);line-height:1;color:var(--ink);letter-spacing:-.03em}
+  .stat-num em{font-style:normal;color:var(--red);font-size:.62em;margin-left:2px}
+  .stat-label{font-size:12.5px;line-height:1.55;color:#4a453d;margin-top:10px}
+  .stat-src{font-size:10.5px;color:var(--muted);margin-top:6px}
+
+  /* ===== 目录 ===== */
+  .toc{padding:46px 0 32px}
+  .toc h2{font-family:"Noto Serif SC",serif;font-size:1.3rem;margin:0 0 18px;font-weight:900;display:flex;align-items:center;gap:10px}
+  .toc h2::before{content:"";width:28px;height:3px;background:var(--red);display:inline-block}
+  .toc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border-top:1px solid var(--line)}
+  .toc-item{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;border-bottom-color:var(--line)}
+  .toc-item:hover{color:var(--red)}
+  .toc-item .n{font-family:"Playfair Display",serif;font-weight:900;color:var(--red);font-size:1.1rem;min-width:26px}
+  .toc-item .t{font-size:.95rem;font-weight:600;line-height:1.5}
+  .toc-item .d{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+
+  /* ===== 图表 ===== */
+  .chart-card{background:var(--white);border:1px solid var(--line);padding:22px 20px 14px;margin:30px 0}
+  .chart-title{font-family:"Noto Serif SC",serif;font-size:1.12rem;line-height:1.55;font-weight:900;margin:0 0 6px;letter-spacing:-.01em}
+  .chart-sub{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .chart-box{width:100%;position:relative}
+  .chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart-note{font-size:11px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+  .chart-note b{color:#3d382f}
+  .bar{transition:opacity .2s}
+  .bar:hover{opacity:.82}
+  .axis-text{font-family:"Noto Sans SC",sans-serif;font-size:15px;fill:#514b41}
+  .axis-line{stroke:#cfc6b5;stroke-width:1}
+  .grid-line{stroke:#e4ddd0;stroke-width:1;stroke-dasharray:3 4}
+  .value-text{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:900;fill:#1b1b1b}
+  .label-text{font-family:"Noto Sans SC",sans-serif;font-size:15px;fill:#3b372f;font-weight:500}
+  @keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes barGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ===== 图片 ===== */
+  figure.photo{margin:34px 0 30px}
+  figure.photo img{width:100%;height:auto;border:1px solid var(--line);filter:saturate(.86)}
+  figure.photo figcaption{font-size:11.5px;color:var(--muted);line-height:1.65;padding:9px 2px 0;border-top:2px solid var(--red);margin-top:8px}
+  figure.photo figcaption b{color:#3e382e;font-weight:700}
+
+  /* ===== 机制 ===== */
+  .mechanism{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 10px}
+  .mech{background:var(--white);border:1px solid var(--line);padding:18px 16px;border-top:4px solid var(--navy)}
+  .mech h4{font-family:"Noto Serif SC",serif;font-size:1rem;margin:0 0 10px;font-weight:900}
+  .mech .chain{font-size:13.5px;line-height:1.75;color:#3c3830}
+  .mech .chain .arrow{color:var(--red);font-weight:700;padding:0 4px}
+  .mech .tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;background:var(--paper-2);color:#5a5246;padding:2px 7px;margin-bottom:9px}
+
+  /* ===== 适龄光谱 ===== */
+  .spectrum-wrap{background:var(--white);border:1px solid var(--line);padding:22px 18px 16px;margin:28px 0}
+  .spectrum-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.05rem;margin:0 0 14px}
+  .spectrum{display:flex;height:64px;border-radius:2px;overflow:hidden;border:1px solid #cfc6b5}
+  .seg{display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:12px;font-weight:700;cursor:pointer;position:relative;transition:filter .2s,flex .3s;padding:4px;line-height:1.3}
+  .seg:hover{filter:brightness(1.12)}
+  .seg-high{background:#7a2f3a}
+  .seg-ok{background:#1f5c5c}
+  .seg-low{background:#0d7a6f}
+  .seg-mid{background:#b0742c}
+  .seg-hot{background:#c8102e}
+  .spectrum-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+  .spectrum-note{font-size:12px;color:var(--muted);line-height:1.65;margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+
+  /* ===== 引语 ===== */
+  .pullquote{padding:60px 0;background:var(--navy);color:#f8f3e8;margin:46px 0 0}
+  .pullquote .wrap{max-width:800px}
+  .pullquote p{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    line-height:1.45;
+    font-weight:900;
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .pullquote p::before{content:"“";color:var(--red-soft);font-size:1.4em;line-height:0;vertical-align:-.28em;margin-right:2px}
+  .pullquote p::after{content:"”";color:var(--red-soft);font-size:1.4em;line-height:0;vertical-align:-.28em;margin-left:2px}
+  .pullquote cite{display:block;font-style:normal;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:18px}
+
+  /* ===== 反方卡片 ===== */
+  .counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+  .counter{background:var(--white);border:1px solid var(--line);padding:18px 16px;border-left:3px solid var(--red)}
+  .counter h4{font-family:"Noto Serif SC",serif;font-size:.98rem;margin:0 0 7px;font-weight:900}
+  .counter p{font-size:13.5px;line-height:1.75;color:#3d3931;margin:0}
+
+  /* ===== 结论 ===== */
+  .conclusion{background:var(--paper-2);padding:50px 0 54px;margin-top:40px;border-top:1px solid var(--line)}
+  .takeaway{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px 22px;margin:26px 0}
+  .takeaway h3{font-family:"Noto Serif SC",serif;font-size:1.05rem;margin:0 0 8px;font-weight:900}
+  .takeaway p{font-size:14.5px;line-height:1.85;margin:0}
+  .takeaway ul{margin:8px 0 0;padding-left:1.2em;font-size:14.5px;line-height:1.85}
+  .takeaway li{margin-bottom:7px}
+
+  /* ===== 来源 ===== */
+  .sources{padding:46px 0 40px;border-top:1px solid var(--line)}
+  .sources h2{font-family:"Noto Serif SC",serif;font-size:1.2rem;margin:0 0 14px;font-weight:900}
+  .source-list{font-size:12.5px;line-height:1.7;color:#4d473e;padding-left:1.3em;margin:0}
+  .source-list li{margin-bottom:7px;overflow-wrap:anywhere}
+  .source-list a{color:#4d473e;border-bottom-color:rgba(0,0,0,.15)}
+  .source-list a:hover{color:var(--red)}
+  .colophon{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+  footer{background:var(--navy);color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.08em;padding:20px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ===== 提示 ===== */
+  .tip{
+    position:fixed;z-index:300;pointer-events:none;opacity:0;transform:translate(-50%,-100%);
+    background:#111;color:#fff;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:2px;max-width:230px;
+    transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.25);border-left:3px solid var(--red);
+  }
+  .tip.show{opacity:1}
+
+  /* ===== 动效 ===== */
+  .reveal{opacity:1;transform:none}
+  .reveal.in{animation:fadeUp .7s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  @media (max-width:700px){
+    body{font-size:16px;line-height:1.8}
+    .wrap{padding:0 18px}
+    .cover-body{padding:38px 0 24px}
+    .cover-fig img{height:56vw;min-height:230px}
+    .stat-grid{grid-template-columns:1fr 1fr}
+    .stat{min-height:132px;padding:16px 14px}
+    .toc-list{grid-template-columns:1fr}
+    .mechanism{grid-template-columns:1fr}
+    .counter-grid{grid-template-columns:1fr}
+    .section{padding:48px 0 8px}
+    .section-head{gap:10px}
+    .section-num{min-width:58px}
+    .chart-card{padding:16px 12px 10px}
+    .spectrum{height:76px}
+    .seg{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ===== 封面 ===== -->
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <div class="brand">THE MATERNAL CLOCK <span>/ 研究长图文</span></div>
+      <div class="issue">2026.12 · 数据截至 2026 年 12 月</div>
+    </div>
+    <div class="cover-body">
+      <p class="kicker">产妇年龄 · 证据评估</p>
+      <h1>产妇年龄的<br>影响分析</h1>
+      <p class="cover-sub">母亲风险、孩子结局<br>与生育机会</p>
+      <p class="cover-dek">35岁是分水岭，40岁才是陡坡。风险曲线两端都高：太早和太晚，都不是免费的。</p>
+    </div>
+  </div>
+  <figure class="cover-fig">
+    <img src="../../assets/covers/maternal-age-wide.jpg" alt="封面插画：孕妇侧影站在巨大时钟旁，珊瑚红的风险曲线沿时钟边缘上扬">
+    <figcaption>封面插画：孕妇侧影、巨大时钟与一条缓缓上扬的风险曲线。插画 / TANGENT</figcaption>
+  </figure>
+  <div class="wrap">
+    <div class="cover-meta">
+      <span>8 个章节 · 5 组交互图表 · 约 14 分钟</span>
+      <span>数据来源：ACOG · WHO · CDC · ASRM · 国家卫健委 · 中华医学会</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 导语 ===== -->
+<section class="intro">
+  <div class="wrap">
+    <p class="dropcap">一枚卵子从青春期起就在等待。它等待的年份越久，21号染色体在减数分裂时“走错一步”的概率就越高。但是，把一切归咎于“高龄产妇”又过于偷懒：风险曲线在35岁后缓慢抬头，在40岁后明显变陡；而在曲线的另一端，20岁以下的母亲同样要面对更高的子痫、感染和早产风险。</p>
+    <p>“产妇年龄”不是一个单一变量。它同时站在三条坐标轴上：卵子的质量、母体的慢性病积累、以及社会时钟。三条轴一起移动，才构成了我们从数据里看到的那条曲线。</p>
+    <p>这篇文章用五个问题拆开它：孩子承担什么，母亲承担什么，受孕本身发生什么，为什么发生，以及我们应该怎样理解“适龄”。所有数字标注口径，所有结论标注边界。</p>
+    <div class="sign">文 / 数据编辑室 · 临床证据审读：依据公开指南与同行评议文献</div>
+  </div>
+</section>
+
+<!-- ===== 关键数据卡 ===== -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-head">
+      <h2>先看四个数字</h2>
+      <span>绝对风险 vs 相对风险</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat reveal">
+        <div class="stat-num">1<em>/</em>86</div>
+        <div><div class="stat-label">40岁孕妇的21三体风险；20岁为1/1250，35岁为1/294</div><div class="stat-src">ACOG PB 226 · 2020</div></div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">3.8<em>×</em></div>
+        <div><div class="stat-label">≥40岁孕产妇死亡率是25–39岁的3.8倍（62.3 vs 16.5/10万）</div><div class="stat-src">CDC/NCHS · 美国2024</div></div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">1.36<em>→</em>3.33</div>
+        <div><div class="stat-label">严重孕产期并发症相对风险：35–39岁到45–54岁</div><div class="stat-src">ACOG · 2022（25–29岁=1）</div></div>
+      </div>
+      <div class="stat reveal">
+        <div class="stat-num">25<em>%</em></div>
+        <div><div class="stat-label">35–39岁自然流产率；20–24岁约11%</div><div class="stat-src">GLOWM/RCOG综述 · 2021</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 目录 ===== -->
+<section class="toc">
+  <div class="wrap">
+    <h2>目录</h2>
+    <nav class="toc-list">
+      <a class="toc-item" href="#ch1"><span class="n">01</span><span class="t">分水岭：35岁不是悬崖，40岁才是陡坡</span><span class="d">3 min</span></a>
+      <a class="toc-item" href="#ch2"><span class="n">02</span><span class="t">母亲的账单：糖尿病、子痫前期与死亡</span><span class="d">3 min</span></a>
+      <a class="toc-item" href="#ch3"><span class="n">03</span><span class="t">孩子的风险：染色体、流产、早产与死胎</span><span class="d">3 min</span></a>
+      <a class="toc-item" href="#ch4"><span class="n">04</span><span class="t">受孕本身：32岁后退坡，37岁后加速</span><span class="d">2 min</span></a>
+      <a class="toc-item" href="#ch5"><span class="n">05</span><span class="t">为什么：卵子老化、慢病积累与社会钟</span><span class="d">2 min</span></a>
+      <a class="toc-item" href="#ch6"><span class="n">06</span><span class="t">另一端：20岁以下同样高危</span><span class="d">2 min</span></a>
+      <a class="toc-item" href="#ch7"><span class="n">07</span><span class="t">所以，多少岁算“适龄”？</span><span class="d">2 min</span></a>
+      <a class="toc-item" href="#ch8"><span class="n">08</span><span class="t">反方证据：别把概率当命运</span><span class="d">2 min</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== 01 ===== -->
+<section class="section" id="ch1">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">01</div>
+      <div>
+        <p class="section-kicker">The cliff that isn’t</p>
+        <h2 class="section-title">分水岭：35岁不是悬崖，40岁才是陡坡</h2>
+      </div>
+    </div>
+    <p class="lead reveal">35岁不是一个生物学开关。它是FIGO、ACOG与中国指南共同划下的一条<strong>管理线</strong>：≥35岁叫高龄妊娠。<a href="#ref2">[2]</a><a href="#ref9">[9]</a> 但风险从来不是在这一年突然出现，而是一条连续上扬的曲线。</p>
+    <p class="reveal">ACOG Practice Bulletin 226的表格给出了最直观的一组数字：以分娩时年龄计，21三体风险在20岁为1/1250，25岁1/1000，30岁1/714，35岁1/294，40岁1/86。40岁的风险约为20岁的14.5倍。<a href="#ref1">[1]</a> 所有染色体异常合计，则从20岁的1/122升至35岁的1/84、40岁的1/40。</p>
+
+    <div class="chart-card reveal">
+      <h3 class="chart-title">40岁的唐氏风险是1/86，但仍有约98.8%的概率不生育唐氏儿</h3>
+      <p class="chart-sub">每10,000例妊娠中的21三体例数（以分娩时年龄计）</p>
+      <div class="chart-box"><svg id="chart1" role="img" aria-label="不同年龄的21三体风险柱状图"></svg></div>
+      <div class="chart-note"><b>数据来源：</b>ACOG Practice Bulletin No. 226（2020）Table 1，基于分娩时母亲年龄的第二孕期妊娠数据。<b>口径：</b>每10,000例；图中柱高为线性比例，悬停可看约比例。示意图，非精确边界。</div>
+    </div>
+
+    <p class="reveal">中国国家卫健委的科普口径与之一致：唐氏综合征发生率约1/800～1/600，大多数为偶发，适龄孕妇也应常规筛查；35岁以上孕妇应到有资质的机构进行产前诊断。<a href="#ref8">[8]</a> 1/86意味着风险陡增，但绝不等于“必然”。把相对风险误读成个人命运，是年龄焦虑最常见的来源。</p>
+    <p class="reveal">除染色体异常外，子代其他结局也在随年龄移动：自然流产、结构畸形、早产、低出生体重、死胎。下一章先看母亲这一端，再看孩子这一端。</p>
+  </div>
+</section>
+
+<!-- ===== 02 ===== -->
+<section class="section" id="ch2">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">02</div>
+      <div>
+        <p class="section-kicker">The mother’s bill</p>
+        <h2 class="section-title">母亲的账单：糖尿病、子痫前期与死亡</h2>
+      </div>
+    </div>
+    <p class="lead reveal">母亲承担的风险不只是“生孩子难一点”。年龄越大，代谢、血管和胎盘这三套系统越容易同时出问题；而这三套系统，恰好决定妊娠期糖尿病、子痫前期和孕产妇死亡。</p>
+    <p class="reveal">ACOG 2022年文件汇总美国约3400万次分娩数据：与25–29岁相比，35–39岁妊娠相关严重并发症的RR为1.36，40–44岁1.83，45–54岁3.33。<a href="#ref2">[2]</a> 妊娠期糖尿病在40岁以上是年轻孕妇的2–3倍；35岁以上慢性高血压风险是25–29岁的2–4倍，2型糖尿病风险接近2倍。</p>
+
+    <div class="chart-card reveal">
+      <h3 class="chart-title">严重孕产期并发症：45–54岁是25–29岁的3.33倍</h3>
+      <p class="chart-sub">妊娠相关严重并发症的相对风险（25–29岁 = 1.00）</p>
+      <div class="chart-box"><svg id="chart2" role="img" aria-label="不同年龄组严重孕产期并发症相对风险条形图"></svg></div>
+      <div class="chart-note"><b>数据来源：</b>ACOG, Pregnancy at Age 35 Years or Older（2022），基于美国近3400万次分娩的回顾性队列分析。<b>口径：</b>相对风险（RR）；虚线为25–29岁参照线1.00。示意图，非精确边界。</div>
+    </div>
+
+    <p class="reveal">子痫前期随年龄线性上升。中华医学会围产医学分会的资料显示：与<35岁相比，35–39岁子痫前期风险增加43%、40–44岁增加65%、≥45岁增加196%。<a href="#ref10">[10]</a> ACOG的数据则以35–39岁为参照：40–44岁RR 1.32，45–59岁RR 2.21。<a href="#ref2">[2]</a></p>
+    <p class="reveal">最硬的终点是死亡。CDC/NCHS 2024年美国数据：<25岁孕产妇死亡率13.7/10万，25–39岁16.5/10万，≥40岁62.3/10万；≥40岁是25–39岁的3.8倍。<a href="#ref3">[3]</a> 这是美国口径，不能直接平移到中国；但它提示年龄与死亡风险的关系并非线性。</p>
+
+    <div class="chart-card reveal">
+      <h3 class="chart-title">40岁以后，孕产妇死亡风险不是慢慢上升，而是陡增</h3>
+      <p class="chart-sub">每100,000例活产中的孕产妇死亡数（美国，2024）</p>
+      <div class="chart-box"><svg id="chart3" role="img" aria-label="不同年龄组孕产妇死亡率柱状图"></svg></div>
+      <div class="chart-note"><b>数据来源：</b>CDC/NCHS, Maternal Mortality Rates in the United States, 2024（Health E-Stat No. 113，2026）。<b>口径：</b>每10万活产；美国数据，不能直接外推到其他国家。示意图，非精确边界。</div>
+    </div>
+
+    <p class="reveal">可干预空间也在这里。中国共识建议：高龄孕妇合并一个高危或中危因素，孕12–16周起每日口服阿司匹林100–150 mg预防子痫前期；同时明确“高龄不是剖宫产指征”，≥40岁孕妇可在39–40周终止妊娠。<a href="#ref9">[9]</a><a href="#ref10">[10]</a> 年龄风险，有一部分可以转化为可管理的风险。</p>
+  </div>
+</section>
+
+<!-- ===== 03 ===== -->
+<section class="section" id="ch3">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">03</div>
+      <div>
+        <p class="section-kicker">The child’s odds</p>
+        <h2 class="section-title">孩子的风险：染色体、流产、早产与死胎</h2>
+      </div>
+    </div>
+    <p class="lead reveal">对子代来说，年龄的影响不止“唐氏”。它分布在受孕后的每一个阶段：着床前后的自然流产、孕中期的结构畸形、孕晚期的早产与死胎，以及出生后的新生儿重症监护。</p>
+    <p class="reveal">自然流产在20–24岁约11%、25–29岁约12%、30–34岁约15%，35–39岁升至约25%。<a href="#ref15">[15]</a> 40岁以上母亲所生子女的心脏畸形、食管闭锁、尿道下裂、颅缝早闭风险升高。<a href="#ref16">[16]</a> ≥35岁新生儿低出生体重、早产、5分钟Apgar低分和NICU入住率小幅增加，且随年龄递增。<a href="#ref2">[2]</a></p>
+
+    <figure class="photo reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WUi1brAlOoKFofx78ztcfOgQnQd" alt="乌干达新生儿重症监护室里的早产儿">
+      <figcaption><b>乌干达坎帕拉Kawempe国家转诊医院新生儿重症监护室</b>，一名早产儿在保温箱中；他的母亲是一名17岁的青少年。早产与低出生体重，是低龄和高龄两端共同面对的风险。图/UNICEF/UNI894085/Abdul，2025年11月</figcaption>
+    </figure>
+
+    <p class="reveal">死胎的数据更清晰。美国2013年总体约6.0/1000；40–44岁10.1/1000，>45岁13.8/1000。累积到41周，<35岁6.2/1000、35–39岁7.9/1000、≥40岁12.8/1000；41周时≥40岁死胎相对风险约为<35岁的3倍。<a href="#ref2">[2]</a> 这也是ACOG建议对≥40岁孕妇从32–36周开始加强胎儿监护、并在39–40周分娩的依据。</p>
+
+    <div class="chart-card reveal">
+      <h3 class="chart-title">到41周，40岁以上孕妇的死胎风险是35岁以下的约3倍</h3>
+      <p class="chart-sub">妊娠累积至41周的死胎数（每1,000例妊娠）</p>
+      <div class="chart-box"><svg id="chart4" role="img" aria-label="不同年龄组死胎率柱状图"></svg></div>
+      <div class="chart-note"><b>数据来源：</b>ACOG, Pregnancy at Age 35 Years or Older（2022），引用美国国家卫生统计中心近550万例单胎妊娠数据。<b>口径：</b>每1,000例妊娠，累积至41周；已排除先天异常。示意图，非精确边界。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 ===== -->
+<section class="section" id="ch4">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">04</div>
+      <div>
+        <p class="section-kicker">Before conception</p>
+        <h2 class="section-title">受孕本身：32岁后退坡，37岁后加速</h2>
+      </div>
+    </div>
+    <p class="lead reveal">在讨论“怀孕风险”之前，还有一个更早的门槛：能不能怀上。年龄在这里收费更早，也更直接。</p>
+    <p class="reveal">ASRM第589号委员会意见：女性生育力约32岁开始逐渐下降，37岁后下降更快；35岁以上尝试6个月未孕即应评估，40岁以上应更早。<a href="#ref5">[5]</a> ACOG 2025年第22号委员会声明引用一项供精人工授精研究：12个月内妊娠率<31岁为74%，31–35岁62%，>35岁54%；卵巢储备从青春期30万–50万，降至37岁约2.5万，51岁约1000。<a href="#ref6">[6]</a></p>
+
+    <div class="chart-card reveal">
+      <h3 class="chart-title">35岁后，12个月内妊娠率从74%降到54%</h3>
+      <p class="chart-sub">供精人工授精12个月内的妊娠率（按女方年龄）</p>
+      <div class="chart-box"><svg id="chart5" role="img" aria-label="不同年龄组12个月妊娠率柱状图"></svg></div>
+      <div class="chart-note"><b>数据来源：</b>ACOG Committee Statement No. 22（2025），引用1982年供精人工授精队列研究。<b>口径：</b>每12个月内的妊娠率；历史数据，用于说明年龄趋势，不等于当代辅助生殖成功率。示意图，非精确边界。</div>
+    </div>
+
+    <p class="reveal">这也解释了为什么“高龄备孕”往往比“高龄怀孕”更早遇到困难：卵子的数量与质量在前端就已经开始下降，而辅助生殖技术并不能完全抹平年龄差异。</p>
+  </div>
+</section>
+
+<!-- ===== 05 ===== -->
+<section class="section" id="ch5">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">05</div>
+      <div>
+        <p class="section-kicker">Why it happens</p>
+        <h2 class="section-title">为什么：卵子老化、慢病积累与社会钟</h2>
+      </div>
+    </div>
+    <p class="lead reveal">数字背后有三条机制链。它们并不互相排斥，而是同时在每个高龄孕妇身上叠加。</p>
+
+    <div class="mechanism reveal">
+      <div class="mech">
+        <span class="tag">机制一 · 卵子</span>
+        <h4>减数分裂不分离</h4>
+        <div class="chain">卵子老化<span class="arrow">→</span>黏连蛋白流失、纺锤体检查点下降<span class="arrow">→</span>21号染色体不分离<span class="arrow">→</span>21三体风险上升</div>
+      </div>
+      <div class="mech">
+        <span class="tag">机制二 · 母体</span>
+        <h4>慢性病与胎盘</h4>
+        <div class="chain">肥胖、高血压、糖尿病随年龄积累<span class="arrow">→</span>血管内皮功能受损<span class="arrow">→</span>子痫前期、妊娠期糖尿病、胎盘异常</div>
+      </div>
+      <div class="mech">
+        <span class="tag">机制三 · 社会</span>
+        <h4>社会时钟</h4>
+        <div class="chain">晚婚晚育、职业与照护成本<span class="arrow">→</span>生育推迟、辅助生殖、多胎<span class="arrow">→</span>早产与低出生体重的额外风险</div>
+      </div>
+    </div>
+
+    <p class="reveal">机制上，21三体约95%为自由型三体，源于减数分裂不分离：母方第一次减数分裂约66%、第二次约21%，父方约3%–5%，合子后丝裂约5%；易位型约5%。<a href="#ref11">[11]</a> 卵子老化、黏连蛋白流失、纺锤体检查点功能下降是主流解释（证据等级B）。</p>
+    <p class="reveal">与此同时，肥胖、高血压、糖尿病等慢性病随年龄积累，胎盘前置、胎盘早剥、子宫肌瘤和既往剖宫产瘢痕也在累积。<a href="#ref2">[2]</a> 社会因素同样真实：晚婚晚育、辅助生殖、职业与照护成本把生育推迟；但ACOG指出，在校正肥胖、糖尿病、高血压后，年龄仍是独立风险因素。<a href="#ref2">[2]</a></p>
+  </div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section class="section" id="ch6">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">06</div>
+      <div>
+        <p class="section-kicker">The other end</p>
+        <h2 class="section-title">另一端：20岁以下同样高危</h2>
+      </div>
+    </div>
+    <p class="lead reveal">风险曲线不是一根单调上升的直线，而是一条<strong>两头高、中间低</strong>的U形曲线。把“年轻”当成护身符，同样是误读。</p>
+    <p class="reveal">WHO指出：10–19岁青少年母亲发生子痫、产褥期子宫内膜炎和全身感染的风险高于20–24岁；其婴儿低出生体重、早产和严重新生儿疾病风险更高。<a href="#ref4">[4]</a> 中国官方在宣传适龄生育时，也把“避免高龄妊娠”与“避免过早生育”放在同一框架下。<a href="#ref7">[7]</a></p>
+
+    <figure class="photo reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fcy0bhhxxo8csExIrkRc9KIwnye" alt="新生儿监护室里的保温箱">
+      <figcaption><b>新生儿监护室里的保温箱</b>。对早产儿而言，体温、感染和喂养是三道关口；而早产，恰好是低龄与高龄两条风险路径的交汇点。图/UNICEF/Johnny Shahan</figcaption>
+    </figure>
+
+    <p class="reveal">因此，所谓“适龄”，不是一个“越年轻越好”的排序，而是一个区间：两端都要付出额外代价，中间相对平稳。</p>
+  </div>
+</section>
+
+<!-- ===== 07 ===== -->
+<section class="section" id="ch7">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">07</div>
+      <div>
+        <p class="section-kicker">The window</p>
+        <h2 class="section-title">所以，多少岁算“适龄”？</h2>
+      </div>
+    </div>
+    <p class="lead reveal">中国官方口径是“提倡适龄生育，避免高龄妊娠”，35岁以上为高龄妊娠。<a href="#ref7">[7]</a> 中华医学会2019年共识采用FIGO标准：≥35岁为高龄。<a href="#ref9">[9]</a> 国内多中心队列建议适宜生育年龄“通常是35岁以前”。<a href="#ref12">[12]</a> 日本生殖医学会的表述更具体：20岁前半到30岁前半最合适。</p>
+
+    <div class="spectrum-wrap reveal">
+      <h3 class="spectrum-title">一张图看懂“适龄窗口”：中间低，两头高</h3>
+      <div class="spectrum" id="spectrum">
+        <div class="seg seg-high" style="flex:1.1" data-tip="＜20岁：青少年妊娠。子痫、产褥感染、早产、低出生体重风险更高（WHO 2024）。">&lt;20</div>
+        <div class="seg seg-ok" style="flex:3.3" data-tip="20–35岁：风险最低的生育窗口；其中25–29岁通常最低。">20–35岁 · 风险最低窗口</div>
+        <div class="seg seg-mid" style="flex:1.1" data-tip="35–39岁：风险轻度升高，多数妊娠无严重并发症。">35–39</div>
+        <div class="seg seg-hot" style="flex:1.7" data-tip="≥40岁：21三体1/86，孕产妇死亡率62.3/10万，风险陡增。">≥40</div>
+      </div>
+      <div class="spectrum-axis"><span>15岁</span><span>25岁</span><span>35岁</span><span>45岁</span></div>
+      <div class="spectrum-note">区间为示意，非精确边界。数据来源：ACOG PB 226（2020）、ACOG 2022、CDC/NCHS 2024、WHO 2024、中国国家卫健委2019、中华医学会2019。悬停/点击色块查看说明。</div>
+    </div>
+
+    <p class="reveal">把这些放在一起，更稳妥的说法是：<strong>20–35岁是风险最低的窗口，其中25–29岁通常最低；<20岁和≥35岁风险升高，≥40岁陡增。</strong> 年龄只是概率，不是命运；体重、血压、血糖、吸烟、既往孕产史同样可改变风险。</p>
+    <p class="reveal">还有一个常被忽略的细节：中国2019年共识明确“高龄不是剖宫产指征”，高龄本身不决定分娩方式；真正决定的是母婴状况、胎盘位置、既往手术史和产程进展。<a href="#ref9">[9]</a></p>
+  </div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section class="section" id="ch8">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">08</div>
+      <div>
+        <p class="section-kicker">Counter-evidence</p>
+        <h2 class="section-title">反方证据：别把概率当命运</h2>
+      </div>
+    </div>
+    <p class="lead reveal">任何关于年龄的讨论，都容易被两种叙事绑架：一种是“高龄就是高危”，另一种是“年轻就没事”。证据比这两种叙事都更复杂。</p>
+
+    <div class="counter-grid">
+      <div class="counter reveal">
+        <h4>相对风险 ≠ 绝对风险</h4>
+        <p>40岁唐氏风险1/86，但约98.8%的40岁孕妇仍生育非唐氏儿；35–39岁多数妊娠没有严重并发症。风险翻倍，不等于命运翻转。</p>
+      </div>
+      <div class="counter reveal">
+        <h4>并非所有结局都单调上升</h4>
+        <p>韩国216万人全国队列显示：<29岁或≥40岁早期新生儿死亡风险较高，35–39岁未见明显升高。<a href="#ref14">[14]</a></p>
+      </div>
+      <div class="counter reveal">
+        <h4>混杂因素在起作用</h4>
+        <p>高龄孕妇更可能有肥胖、慢病、辅助生殖和多胎；部分研究调整后效应量缩小。但ACOG认为，校正后年龄仍是独立风险因素。<a href="#ref2">[2]</a></p>
+      </div>
+      <div class="counter reveal">
+        <h4>数据口径与外推限制</h4>
+        <p>证据以高收入国家为主，中国全国性年龄分层数据仍有限；美国孕产妇死亡统计还受申报口径影响。父亲年龄、辅助生殖和供卵的独立贡献，证据强度较弱。</p>
+      </div>
+    </div>
+
+    <p class="reveal">这些反例并不推翻“年龄影响风险”，而是把它放回它应在的位置：年龄是一个重要的、但并非决定性的风险因素；它需要与体重、血压、血糖、既往病史和医疗可及性一起评估。</p>
+  </div>
+</section>
+
+<!-- ===== 引语 ===== -->
+<section class="pullquote">
+  <div class="wrap">
+    <p>35岁是提醒信号，40岁才是风险陡增的拐点；年龄不是命运，它只是一张不断变化的概率表。</p>
+    <cite>本文结论 · 基于 ACOG、WHO、CDC、ASRM 与中国指南</cite>
+  </div>
+</section>
+
+<!-- ===== 结论 ===== -->
+<section class="conclusion" id="conclusion">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num" style="font-size:2.2rem">∴</div>
+      <div>
+        <p class="section-kicker">So what</p>
+        <h2 class="section-title">所以呢：把年龄焦虑换成可管理的行动</h2>
+      </div>
+    </div>
+    <p class="lead reveal">风险曲线告诉我们两件事：第一，太早和太晚都不免费；第二，绝大多数风险是概率，而不是判决。</p>
+    <div class="takeaway reveal">
+      <h3>对个人：把能改的先改掉</h3>
+      <ul>
+        <li><b>孕前：</b>控制体重、血压、血糖，戒烟；孕前3个月起每天0.4 mg叶酸。<a href="#ref7">[7]</a></li>
+        <li><b>孕期：</b>35岁以上按医嘱做产前筛查/产前诊断；高危因素者在孕12–16周起评估低剂量阿司匹林预防子痫前期。<a href="#ref9">[9]</a><a href="#ref10">[10]</a></li>
+        <li><b>分娩：</b>≥40岁孕妇在39–40周终止妊娠；高龄不是剖宫产指征。<a href="#ref9">[9]</a></li>
+        <li><b>备孕：</b>35岁以上尝试6个月未孕即评估，40岁以上更早。<a href="#ref5">[5]</a></li>
+      </ul>
+    </div>
+    <div class="takeaway reveal">
+      <h3>对社会：别把“早点生”当成唯一政策</h3>
+      <p>如果职业、住房、托育和照护成本继续把生育推迟，那么“适龄窗口”就只是一句口号。降低生育惩罚、提高产科与新生儿救治可及性，比制造年龄焦虑更能改变真实结局。</p>
+    </div>
+    <div class="takeaway reveal">
+      <h3>边界</h3>
+      <p>本文数据以观察性研究和高收入国家为主，相对风险不能直接转换成个人绝对风险；个体决策仍需由医生结合病史、检查与当地医疗条件作出。年龄只是概率表上的一列，不是全部。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 资料来源 ===== -->
+<section class="sources" id="sources">
+  <div class="wrap">
+    <h2>资料来源</h2>
+    <ol class="source-list">
+      <li id="ref1">American College of Obstetricians and Gynecologists. Screening for Fetal Chromosomal Abnormalities: ACOG Practice Bulletin No. 226. <i>Obstetrics &amp; Gynecology</i>, 2020, 136(4): e48–e69. <a href="https://harmonytest.roche.com/content/dam/diagnostics_microsites/harmony-test/master-blueprint/en/nipt-resources/document/guideline-ACOG-practice-bulletin-screening-for-fetal-chromosomal-abnormalities-ref-26008.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref2">American College of Obstetricians and Gynecologists. Pregnancy at Age 35 Years or Older. <i>Obstetrics &amp; Gynecology</i>, 2022. <a href="https://www.ovid.com/jnls/greenjournal/fulltext/10.1097/aog.0000000000004873~pregnancy-at-age-35-years-or-older-acog-obstetric-care" target="_blank" rel="noopener">全文</a></li>
+      <li id="ref3">National Center for Health Statistics (US). Maternal Mortality Rates in the United States, 2024: Health E-Stat No. 113. 2026. <a href="https://www.ncbi.nlm.nih.gov/books/NBK621247/" target="_blank" rel="noopener">NCBI Bookshelf</a></li>
+      <li id="ref4">World Health Organization. Adolescent pregnancy. Fact sheet, 2024-04-10. <a href="https://www.who.int/news-room/fact-sheets/detail/adolescent-pregnancy" target="_blank" rel="noopener">WHO</a></li>
+      <li id="ref5">American Society for Reproductive Medicine. Female Age-Related Fertility Decline: Committee Opinion No. 589. <i>Fertility and Sterility</i>, 2014. <a href="http://cuidadatuafertilidade.pt/images/docs/idade/mulher/FemaleAge-RelatedFertilityDecline.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref6">American College of Obstetricians and Gynecologists. ACOG Committee Statement No. 22: Anticipatory Counseling Regarding Ovarian-Factor Fertility Decline. <i>Obstetrics &amp; Gynecology</i>, 2025, 146(5): e98–e104. <a href="https://www.ovid.com/jnls/greenjournal/fulltext/10.1097/aog.0000000000006078~acog-committee-statement-no-22-anticipatory-counseling" target="_blank" rel="noopener">全文</a></li>
+      <li id="ref7">国家卫生健康委员会办公厅. 出生缺陷防治健康教育核心信息. 2019-09-10. <a href="http://www.nhc.gov.cn/fys/c100078/201909/e4047cc2102649b1bc2d6c1101481dc5.shtml" target="_blank" rel="noopener">国家卫健委</a></li>
+      <li id="ref8">国家卫生健康委员会办公厅. 唐氏综合征防治健康教育核心信息. 2022-03-21. <a href="https://www.nhc.gov.cn/fys/c100078/202203/be4e941f42ce479198f64cb28c4ab240.shtml" target="_blank" rel="noopener">国家卫健委</a></li>
+      <li id="ref9">中华医学会妇产科学分会妊娠期高血压疾病学组. 高龄妇女妊娠前、妊娠期及分娩期管理专家共识（2019）. 中华妇产科杂志, 2019. <a href="https://seleguide.yiigle.com/uploads/guide_html/%E9%AB%98%E9%BE%84%E5%A6%87%E5%A5%B3%E5%A6%8A%E5%A8%A0%E5%89%8D%E3%80%81%E5%A6%8A%E5%A8%A0%E6%9C%9F%E5%8F%8A%E5%88%86%E5%A8%A9%E6%9C%9F%E7%AE%A1%E7%90%86%E4%B8%93%E5%AE%B6%E5%85%B1%E8%AF%86%EF%BC%882019%EF%BC%89.html" target="_blank" rel="noopener">中华医学期刊</a></li>
+      <li id="ref10">中华医学会围产医学分会. 高龄孕妇子痫前期的预防与临床管理. <a href="https://cspm.cma.org.cn/index/news?id=3558" target="_blank" rel="noopener">中华医学会围产医学分会</a></li>
+      <li id="ref11">Antonarakis S E, Skotko B G, Rafii M S, et al. Down syndrome. <i>Nature Reviews Disease Primers</i>, 2020, 6: 9. <a href="https://www.nature.com/articles/s41572-019-0143-7" target="_blank" rel="noopener">Nature</a></li>
+      <li id="ref12">Association of maternal age with adverse pregnancy outcomes: a prospective multicenter cohort study in China. <i>Journal of Global Health</i>, 2023, 13: 04161. <a href="https://jogh.org/wp-content/uploads/2023/12/jogh-13-04161.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref13">中华医学会围产医学分会. ACMG循证临床指南：一般风险人群胎儿染色体异常的无创性产前筛查（NIPS）. 2023-02-13. <a href="https://cspm.cma.org.cn/index/news?id=3368" target="_blank" rel="noopener">中华医学会围产医学分会</a></li>
+      <li id="ref14">Maternal age and risk of early neonatal mortality: a national cohort study. <i>Scientific Reports</i>, 2021. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7804272/" target="_blank" rel="noopener">PMC</a></li>
+      <li id="ref15">Global Library of Women’s Medicine. A Critical Review of Biological Risk and Pregnancy Outcomes. 2021-02. <a href="https://www.glowm.com/article/heading/vol-2--maternal-health-and-disorders-in-pregnancy--a-critical-review-of-biological-risk-and-pregnancy-outcomes/id/415413" target="_blank" rel="noopener">GLOWM</a></li>
+      <li id="ref16">Merck Manuals Professional Edition. Risk Factors for Pregnancy Complications. 2026-11. <a href="https://www.msdmanuals.com/professional/gynecology-and-obstetrics/antenatal-complications/risk-factors-for-pregnancy-complications" target="_blank" rel="noopener">MSD Manual</a></li>
+    </ol>
+    <div class="colophon">
+      <p><b>数据口径说明：</b>本文中的风险数字多来自观察性队列与指南汇总，相对风险（RR/OR）不能直接换算为个人绝对风险；不同国家、不同年代的基线发生率不同，跨国外推需谨慎。所有图表均为示意性可视化，非精确边界。图片来源：UNICEF（UN0269309/Berkovich AFP-Services；UNI894085/Abdul；Johnny Shahan；UN0269465/Savilov AFP-Services）。</p>
+      <p>制作：数据编辑室 · 2026年12月 · 本页仅作健康科普，不构成个体医疗建议。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>THE MATERNAL CLOCK / 研究长图文</span>
+    <span>数据截至 2026-12 · 仅供健康教育参考</span>
+  </div>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var tip = document.getElementById('tip');
+
+  function showTip(evt, html){
+    tip.innerHTML = html;
+    tip.classList.add('show');
+    moveTip(evt);
+  }
+  function moveTip(evt){
+    var x = evt.clientX, y = evt.clientY;
+    var w = window.innerWidth;
+    if (x < 130) x = 130;
+    if (x > w - 130) x = w - 130;
+    tip.style.left = x + 'px';
+    tip.style.top = (y - 14) + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  function el(tag, attrs, parent){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs){
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function makeTooltipTarget(group, html){
+    group.style.cursor = 'pointer';
+    group.addEventListener('mouseenter', function(evt){ showTip(evt, html); });
+    group.addEventListener('mousemove', moveTip);
+    group.addEventListener('mouseleave', hideTip);
+    group.addEventListener('click', function(evt){
+      showTip(evt, html);
+      setTimeout(hideTip, 2600);
+    });
+  }
+
+  function setupSvg(id, W, H){
+    var svg = document.getElementById(id);
+    if (!svg) return null;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '';
+    return svg;
+  }
+
+  function vBar(id, data, opts){
+    opts = opts || {};
+    var W = opts.w || 560, H = opts.h || 330;
+    var pad = {l: 54, r: 18, t: 30, b: 52};
+    var svg = setupSvg(id, W, H);
+    if (!svg) return;
+    var innerW = W - pad.l - pad.r;
+    var innerH = H - pad.t - pad.b;
+    var max = opts.max || Math.max.apply(null, data.map(function(d){return d.value;})) * 1.16;
+    var ticks = opts.ticks || 4;
+    for (var t = 0; t <= ticks; t++){
+      var val = max * t / ticks;
+      var y = pad.t + innerH - innerH * t / ticks;
+      el('line', {x1: pad.l, y1: y, x2: W - pad.r, y2: y, 'class': 'grid-line'}, svg);
+      var tx = el('text', {x: pad.l - 8, y: y + 4, 'text-anchor': 'end', 'class': 'axis-text'}, svg);
+      tx.textContent = opts.fmtAxis ? opts.fmtAxis(val) : (Math.round(val * 10) / 10);
+    }
+    el('line', {x1: pad.l, y1: pad.t + innerH, x2: W - pad.r, y2: pad.t + innerH, 'class': 'axis-line'}, svg);
+    var step = innerW / data.length;
+    var bw = Math.min(62, step * 0.52);
+    data.forEach(function(d, i){
+      var h = innerH * d.value / max;
+      var x = pad.l + step * i + (step - bw) / 2;
+      var y = pad.t + innerH - h;
+      var color = d.color || opts.color || '#14213d';
+      var g = el('g', {}, svg);
+      el('rect', {
+        x: x, y: y, width: bw, height: h, rx: 1, fill: color, 'class': 'bar',
+        style: 'transform-box: fill-box; transform-origin: bottom; animation: barGrow .85s cubic-bezier(.2,.7,.2,1) both; animation-delay:' + (i * 90) + 'ms'
+      }, g);
+      var vt = el('text', {x: x + bw / 2, y: y - 8, 'text-anchor': 'middle', 'class': 'value-text'}, g);
+      vt.textContent = d.display || d.value;
+      var lt = el('text', {x: x + bw / 2, y: pad.t + innerH + 22, 'text-anchor': 'middle', 'class': 'label-text'}, g);
+      lt.textContent = d.label;
+      if (d.sub){
+        var st = el('text', {x: x + bw / 2, y: pad.t + innerH + 39, 'text-anchor': 'middle', 'class': 'axis-text'}, g);
+        st.textContent = d.sub;
+      }
+      var hit = el('rect', {x: x - step * 0.16, y: pad.t, width: bw + step * 0.32, height: innerH, fill: 'transparent'}, g);
+      makeTooltipTarget(g, d.tip || (d.label + '：' + (d.display || d.value) + (opts.unit || '')));
+    });
+    if (opts.unitLabel){
+      var ul = el('text', {x: 10, y: pad.t - 12, 'class': 'axis-text'}, svg);
+      ul.textContent = opts.unitLabel;
+    }
+  }
+
+  function hBar(id, data, opts){
+    opts = opts || {};
+    var W = opts.w || 560, H = opts.h || 250;
+    var pad = {l: 86, r: 58, t: 22, b: 34};
+    var svg = setupSvg(id, W, H);
+    if (!svg) return;
+    var innerW = W - pad.l - pad.r;
+    var innerH = H - pad.t - pad.b;
+    var max = opts.max || Math.max.apply(null, data.map(function(d){return d.value;})) * 1.12;
+    for (var t = 0; t <= 4; t++){
+      var val = max * t / 4;
+      var x = pad.l + innerW * t / 4;
+      el('line', {x1: x, y1: pad.t, x2: x, y2: pad.t + innerH, 'class': 'grid-line'}, svg);
+      var tx = el('text', {x: x, y: pad.t + innerH + 20, 'text-anchor': 'middle', 'class': 'axis-text'}, svg);
+      tx.textContent = Math.round(val * 10) / 10;
+    }
+    var step = innerH / data.length;
+    var bh = Math.min(34, step * 0.54);
+    data.forEach(function(d, i){
+      var w = innerW * d.value / max;
+      var y = pad.t + step * i + (step - bh) / 2;
+      var color = d.color || opts.color || '#14213d';
+      var g = el('g', {}, svg);
+      var lt = el('text', {x: pad.l - 10, y: y + bh / 2 + 5, 'text-anchor': 'end', 'class': 'label-text'}, g);
+      lt.textContent = d.label;
+      el('rect', {
+        x: pad.l, y: y, width: w, height: bh, rx: 1, fill: color, 'class': 'bar',
+        style: 'transform-box: fill-box; transform-origin: left; animation: barGrowX .85s cubic-bezier(.2,.7,.2,1) both; animation-delay:' + (i * 110) + 'ms'
+      }, g);
+      var vt = el('text', {x: pad.l + w + 8, y: y + bh / 2 + 5, 'class': 'value-text'}, g);
+      vt.textContent = d.display || d.value;
+      var hit = el('rect', {x: pad.l, y: y - 6, width: innerW, height: bh + 12, fill: 'transparent'}, g);
+      makeTooltipTarget(g, d.tip || (d.label + '：' + (d.display || d.value)));
+    });
+    if (opts.refLine !== undefined){
+      var rx = pad.l + innerW * opts.refLine / max;
+      el('line', {x1: rx, y1: pad.t - 4, x2: rx, y2: pad.t + innerH, stroke: '#c8102e', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg);
+      var rt = el('text', {x: rx + 4, y: pad.t - 8, 'class': 'axis-text', fill: '#c8102e'}, svg);
+      rt.textContent = opts.refLabel || '参照线';
+    }
+  }
+
+  // 图表 1：21三体风险
+  vBar('chart1', [
+    {label: '20岁', value: 8, display: '8', sub: '1/1250', color: '#14213d', tip: '20岁：每10,000例中8例，约1/1250'},
+    {label: '25岁', value: 10, display: '10', sub: '1/1000', color: '#14213d', tip: '25岁：每10,000例中10例，约1/1000'},
+    {label: '30岁', value: 14, display: '14', sub: '1/714', color: '#14213d', tip: '30岁：每10,000例中14例，约1/714'},
+    {label: '35岁', value: 34, display: '34', sub: '1/294', color: '#b0742c', tip: '35岁：每10,000例中34例，约1/294'},
+    {label: '40岁', value: 116, display: '116', sub: '1/86', color: '#c8102e', tip: '40岁：每10,000例中116例，约1/86'}
+  ], {max: 140, unit: '例/10,000例', unitLabel: '例 / 10,000例'});
+
+  // 图表 2：严重并发症 RR
+  hBar('chart2', [
+    {label: '35–39岁', value: 1.36, display: '1.36', color: '#14213d', tip: '35–39岁：RR 1.36（95% CI 1.33–1.39）'},
+    {label: '40–44岁', value: 1.83, display: '1.83', color: '#b0742c', tip: '40–44岁：RR 1.83（95% CI 1.77–1.89）'},
+    {label: '45–54岁', value: 3.33, display: '3.33', color: '#c8102e', tip: '45–54岁：RR 3.33（95% CI 3.03–3.66）'}
+  ], {max: 4, refLine: 1, refLabel: '25–29岁 = 1.00', color: '#14213d'});
+
+  // 图表 3：孕产妇死亡率
+  vBar('chart3', [
+    {label: '<25岁', value: 13.7, display: '13.7', color: '#14213d', tip: '<25岁：13.7/10万'},
+    {label: '25–39岁', value: 16.5, display: '16.5', color: '#14213d', tip: '25–39岁：16.5/10万'},
+    {label: '≥40岁', value: 62.3, display: '62.3', color: '#c8102e', tip: '≥40岁：62.3/10万（25–39岁的3.8倍）'}
+  ], {max: 80, unit: '/10万', unitLabel: '每10万活产'});
+
+  // 图表 4：死胎
+  vBar('chart4', [
+    {label: '<35岁', value: 6.2, display: '6.2', color: '#14213d', tip: '<35岁：6.2/1000'},
+    {label: '35–39岁', value: 7.9, display: '7.9', color: '#b0742c', tip: '35–39岁：7.9/1000'},
+    {label: '≥40岁', value: 12.8, display: '12.8', color: '#c8102e', tip: '≥40岁：12.8/1000（41周时RR约为<35岁的3倍）'}
+  ], {max: 16, unit: '/1000', unitLabel: '每1,000例妊娠'});
+
+  // 图表 5：12个月妊娠率
+  vBar('chart5', [
+    {label: '<31岁', value: 74, display: '74%', color: '#14213d', tip: '<31岁：12个月内妊娠率74%'},
+    {label: '31–35岁', value: 62, display: '62%', color: '#b0742c', tip: '31–35岁：12个月内妊娠率62%'},
+    {label: '>35岁', value: 54, display: '54%', color: '#c8102e', tip: '>35岁：12个月内妊娠率54%'}
+  ], {max: 80, unit: '%', unitLabel: '12个月内妊娠率'});
+
+  // 适龄光谱提示
+  var segs = document.querySelectorAll('#spectrum .seg');
+  segs.forEach(function(seg){
+    seg.addEventListener('mouseenter', function(evt){ showTip(evt, seg.getAttribute('data-tip')); });
+    seg.addEventListener('mousemove', moveTip);
+    seg.addEventListener('mouseleave', hideTip);
+    seg.addEventListener('click', function(evt){
+      showTip(evt, seg.getAttribute('data-tip'));
+      setTimeout(hideTip, 2800);
+    });
+  });
+
+  // 进度条
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    progress.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+
+  // 进入视口动效
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('in'); });
+  }
+})();
+</script>
+
+<a href="../../index.html" aria-label="返回 TANGENT 首页" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;background:#1c1a16;color:#f2ecdf;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:.08em;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.22);">← TANGENT</a>
+</body>
+</html>

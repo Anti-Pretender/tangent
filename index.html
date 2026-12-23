@@ -3,1410 +3,476 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TANGENT — Henry 的私人杂志。关于人口、地理、制度与一切值得拐个弯去查的问题。">
-<meta name="theme-color" content="#f3eee2">
-<title>TANGENT — A Journal of Deliberate Detours</title>
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta name="description" content="TANGENT — Henry 的个人杂志。关于人口、地理、医学、科学证据与一切值得拐个弯去查的问题。">
+<meta name="theme-color" content="#f2ecdf">
+<title>TANGENT — Henry 的个人杂志</title>
 <style>
-/* ===== 基础变量与重置 ===== */
+@import url('https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
 :root{
-  --paper:#f3eee2;
-  --paper-2:#eae2d2;
-  --paper-3:#f8f4ea;
-  --ink:#151513;
-  --ink-soft:#47443d;
-  --muted:#797265;
-  --rule:rgba(21,21,19,.18);
-  --rule-soft:rgba(21,21,19,.10);
-  --rule-strong:rgba(21,21,19,.52);
-  --red:#df4228;
-  --red-deep:#b72f1a;
-  --teal:#1b494a;
-  --navy:#1f3a52;
-  --gold:#c79738;
-  --cream:#f2ebdc;
-  --serif-en:'Bodoni Moda','Noto Serif SC',Georgia,'Times New Roman',serif;
+  --paper:#f2ecdf;
+  --paper-deep:#e8dfce;
+  --ink:#1c1a16;
+  --muted:#6f685d;
+  --line:rgba(28,26,22,.18);
+  --red:#b33a2b;
   --serif-cn:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
-  --sans:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-  --pad:clamp(18px,4vw,42px);
-  --maxw:1360px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --sans-cn:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --serif-en:Georgia,'Times New Roman',serif;
 }
-*,*::before,*::after{box-sizing:border-box;}
-html{scroll-behavior:smooth;scroll-padding-top:86px;}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  background-image:
-    radial-gradient(circle at 12% 6%, rgba(255,255,255,.42), transparent 26%),
-    radial-gradient(circle at 88% 18%, rgba(215,200,170,.20), transparent 24%);
-}
-body.no-scroll{overflow:hidden;}
-a{color:inherit;text-decoration:none;}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;}
-img,svg{display:block;max-width:100%;}
-::selection{background:var(--red);color:var(--cream);}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px;}
-[hidden]{display:none !important;}
-
-.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
-.skip{position:fixed;left:12px;top:-60px;background:var(--ink);color:var(--cream);padding:10px 16px;z-index:999;font-size:13px;transition:top .2s;}
-.skip:focus{top:12px;}
-
-/* ===== 顶部细线与进度 ===== */
-#progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--red);z-index:400;transition:width .08s linear;}
-.topbar{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;}
-.topbar-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:34px;gap:18px;}
-.topbar-left{display:flex;align-items:center;gap:10px;white-space:nowrap;}
-.topbar-center{text-align:center;color:#d4ccbb;white-space:nowrap;font-family:var(--sans);}
-.topbar-right{text-align:right;white-space:nowrap;color:#d4ccbb;}
-.topbar .dot{width:4px;height:4px;border-radius:50%;background:var(--red);display:inline-block;}
-.topbar .sep{opacity:.45;margin:0 6px;}
-
-/* ===== 报头 ===== */
-.masthead{
-  display:grid;
-  grid-template-columns:minmax(160px,.8fr) auto minmax(160px,.8fr);
-  align-items:center;
-  gap:24px;
-  padding-top:clamp(20px,2.6vw,38px);
-  padding-bottom:clamp(18px,2.4vw,34px);
-}
-.masthead-side{font-size:11px;line-height:1.65;letter-spacing:.05em;color:var(--muted);}
-.masthead-side.left{justify-self:start;}
-.masthead-side.right{justify-self:end;text-align:right;}
-.masthead-side .eyebrow{display:block;color:var(--ink);font-size:10.5px;font-weight:500;letter-spacing:.18em;margin-bottom:7px;}
-.masthead-side p{margin:0;}
-.brand{text-align:center;position:relative;line-height:.8;}
-.wordmark{
-  display:inline-block;
-  font-family:var(--serif-en);
-  font-weight:400;
-  font-size:clamp(68px,11.6vw,174px);
-  line-height:.78;
-  letter-spacing:-.06em;
-  padding-right:.05em;
-  white-space:nowrap;
-}
-.brand-dot{
-  display:inline-block;
-  width:clamp(9px,1.15vw,17px);
-  height:clamp(9px,1.15vw,17px);
-  border-radius:50%;
-  background:var(--red);
-  margin-left:clamp(4px,.65vw,10px);
-  vertical-align:top;
-  margin-top:clamp(12px,1.8vw,28px);
-  transition:transform .45s var(--ease);
-}
-.brand:hover .brand-dot{transform:translateX(5px) scale(1.12);}
-.brand-sub{
-  margin-top:clamp(6px,.8vw,12px);
-  font-size:10.5px;
-  letter-spacing:.30em;
-  text-transform:uppercase;
-  color:var(--muted);
-  padding-left:.30em;
-}
-
-/* ===== 导航 ===== */
-.mainnav{
-  position:sticky;top:0;z-index:120;
-  background:rgba(243,238,226,.93);
-  backdrop-filter:blur(12px) saturate(1.1);
-  -webkit-backdrop-filter:blur(12px) saturate(1.1);
-  border-top:1px solid var(--ink);
-  border-bottom:1px solid var(--rule);
-}
-.mainnav.is-stuck{box-shadow:0 8px 26px rgba(21,21,19,.07);}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;}
-.nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,30px);overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-right:2px;}
-.nav-links::-webkit-scrollbar{display:none;}
-.nav-links a{font-size:12.5px;letter-spacing:.04em;padding:13px 0;position:relative;color:var(--ink);}
-.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:8px;height:1px;background:var(--red);transition:right .28s var(--ease);}
-.nav-links a:hover::after{right:0;}
-.nav-tools{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-.tool-btn{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.04em;padding:7px 9px;border-radius:2px;color:var(--ink-soft);transition:background .2s,color .2s;}
-.tool-btn:hover{background:rgba(21,21,19,.07);color:var(--ink);}
-.tool-btn svg{width:15px;height:15px;flex:none;}
-.shelf-pill{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--red);color:var(--cream);font-size:10px;line-height:1;font-family:var(--sans);}
-.shelf-pill.is-zero{background:rgba(21,21,19,.13);color:var(--ink-soft);}
-
-/* ===== 通用标签、按钮 ===== */
-.kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);}
-.kicker.red{color:var(--red);}
-.story-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
-.story-meta .tag{background:var(--red);color:var(--cream);padding:4px 9px 3px;font-size:10.5px;letter-spacing:.13em;font-weight:500;}
-.story-meta .sep-dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6;}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:14px 22px;font-size:13px;letter-spacing:.06em;font-weight:500;
-  border:1px solid var(--ink);transition:transform .22s var(--ease),background .22s,color .22s,border-color .22s,box-shadow .22s;
-}
-.btn .arrow{font-family:var(--sans);font-size:15px;line-height:1;transition:transform .22s var(--ease);}
-.btn:hover .arrow{transform:translate(3px,-3px);}
-.btn-primary{background:var(--ink);color:var(--cream);}
-.btn-primary:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px);}
-.btn-light{background:var(--cream);color:var(--ink);border-color:var(--cream);}
-.btn-light:hover{background:var(--red);border-color:var(--red);color:var(--cream);transform:translateY(-2px);}
-
-/* ===== 首屏封面 ===== */
-.hero{
-  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.72fr);
-  gap:clamp(34px,5.2vw,78px);align-items:center;
-  padding-top:clamp(38px,5vw,74px);padding-bottom:clamp(36px,4vw,58px);
-}
-.hero-copy{min-width:0;}
-.hero h1{
-  margin:20px 0 24px;
-  font-family:var(--serif-cn);
-  font-size:clamp(52px,7vw,106px);
-  font-weight:900;
-  line-height:1.04;
-  letter-spacing:-.045em;
-}
-.hero h1 .red{color:var(--red);}
-.hero-dek{
-  margin:0 0 30px;
-  max-width:620px;
-  font-family:var(--serif-cn);
-  font-size:clamp(17px,1.55vw,21px);
-  line-height:1.9;
-  color:var(--ink-soft);
-  letter-spacing:.01em;
-}
-.hero-foot{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
-.byline{font-size:11.5px;letter-spacing:.06em;line-height:1.65;color:var(--ink-soft);}
-.byline span{color:var(--muted);}
-.hero-art{min-width:0;}
-.cover-frame{
-  display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#e9e1d2;
-  border:1px solid var(--ink);
-  box-shadow:14px 14px 0 var(--red);
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
-}
-.cover-frame:hover{transform:translate(-4px,-4px);box-shadow:18px 18px 0 var(--red);}
-.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transition:transform .8s var(--ease);}
-.cover-frame:hover .cover-img{transform:scale(1.035);}
-.cover-topbar{
-  position:absolute;left:0;right:0;top:0;z-index:3;
-  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
-  padding:13px 17px 0;
-  background:linear-gradient(to bottom,rgba(247,241,229,.94) 0%,rgba(247,241,229,.66) 68%,rgba(247,241,229,0) 100%);
-}
-.cover-brand{font-family:var(--serif-en);font-size:clamp(23px,2.35vw,36px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;color:var(--ink);}
-.cover-brand i{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--red);margin-left:.08em;vertical-align:top;margin-top:.13em;font-style:normal;}
-.cover-issue{font-size:8.5px;line-height:1.55;letter-spacing:.13em;text-transform:uppercase;color:#4d4a43;text-align:right;padding-top:2px;}
-.cover-toprule{position:absolute;left:17px;right:17px;top:52px;height:1px;background:rgba(21,21,19,.55);z-index:3;}
-.cover-lines{
-  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:72px 18px 16px;color:var(--cream);
-  background:linear-gradient(to top,rgba(8,37,40,.985) 0%,rgba(8,37,40,.95) 42%,rgba(8,37,40,.62) 72%,rgba(8,37,40,0) 100%);
-}
-.cover-lines .ck{display:block;margin-bottom:6px;font-size:9px;line-height:1.4;letter-spacing:.15em;text-transform:uppercase;color:#e8b65b;font-weight:500;}
-.cover-lines strong{display:block;font-family:var(--serif-cn);font-size:clamp(30px,3.2vw,42px);font-weight:900;line-height:1.08;letter-spacing:-.035em;color:var(--cream);}
-.cover-lines strong .gold{color:#e8b65b;}
-.cover-lines .cf{display:block;margin-top:8px;padding-top:7px;border-top:1px solid rgba(242,235,220,.35);font-size:10px;line-height:1.5;letter-spacing:.04em;color:#d2dbd3;}
-.cover-caption{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-.cover-caption span:last-child{text-align:right;}
-
-/* ===== 本期导读 ===== */
-.issue-strip{
-  display:grid;grid-template-columns:104px repeat(3,minmax(0,1fr));
-  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
-  margin-bottom:clamp(54px,6vw,86px);
-}
-.issue-strip>*+*{border-left:1px solid var(--rule);}
-.issue-label{display:flex;align-items:center;justify-content:center;padding:18px 12px;font-family:var(--serif-cn);font-weight:700;font-size:17px;line-height:1.35;letter-spacing:.08em;color:var(--ink);text-align:center;}
-.brief{display:grid;grid-template-columns:34px 1fr;gap:8px 12px;align-content:start;padding:20px 22px 19px;transition:background .25s;position:relative;}
-.brief:hover{background:rgba(21,21,19,.045);}
-.brief .no{font-family:var(--serif-en);font-size:19px;line-height:1.3;color:var(--red);letter-spacing:.02em;}
-.brief .kicker{display:block;margin-bottom:4px;}
-.brief h3{margin:0;font-family:var(--serif-cn);font-size:clamp(16px,1.35vw,19px);font-weight:600;line-height:1.52;letter-spacing:-.015em;transition:color .2s;}
-.brief:hover h3{color:var(--red-deep);}
-.brief .go{position:absolute;right:16px;bottom:12px;font-size:13px;color:var(--muted);transition:transform .22s,color .22s;}
-.brief:hover .go{transform:translate(3px,-3px);color:var(--red);}
-
-/* ===== 栏目标题 ===== */
-.section{padding-bottom:clamp(58px,6.5vw,92px);}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:26px;border-bottom:1px solid var(--ink);padding-bottom:15px;margin-bottom:24px;}
-.sec-head-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
-.sec-no{font-family:var(--serif-en);font-size:16px;letter-spacing:.03em;color:var(--red);}
-.sec-title{margin:0;font-family:var(--serif-cn);font-size:clamp(27px,3vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.03em;}
-.sec-en{font-family:var(--sans);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);padding-bottom:3px;}
-.sec-note{max-width:330px;text-align:right;font-size:12px;line-height:1.65;color:var(--muted);}
-.filterbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap;}
-.filters{display:flex;flex-wrap:wrap;gap:7px;}
-.chip{border:1px solid var(--rule);padding:7px 14px 6px;font-size:12px;letter-spacing:.04em;color:var(--ink-soft);transition:background .2s,color .2s,border-color .2s;}
-.chip:hover{border-color:var(--ink);color:var(--ink);}
-.chip.is-active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
-.filter-count{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
-
-/* ===== 文章卡片 ===== */
-.stories-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 28px;}
-.story-card{border-top:1px solid var(--rule-strong);padding-top:16px;display:flex;flex-direction:column;min-width:0;}
-.story-card.is-hidden{display:none;}
-.card-art{position:relative;display:block;aspect-ratio:400/250;overflow:hidden;background:var(--paper-2);margin-bottom:16px;}
-.card-art svg,.card-art img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease);}
-.card-art:hover svg,.card-art:hover img{transform:scale(1.045);}
-.card-no{position:absolute;left:10px;top:10px;z-index:2;background:var(--paper);border:1px solid var(--ink);font-family:var(--serif-en);font-size:11px;line-height:1;padding:5px 7px 4px;letter-spacing:.04em;}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;}
-.card-meta{display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-.card-meta .cat{color:var(--red);font-weight:500;}
-.save-btn{
-  width:30px;height:30px;border:1px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;flex:none;
-  color:var(--ink-soft);transition:background .2s,border-color .2s,color .2s,transform .2s;
-}
-.save-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;}
-.save-btn:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px);}
-.save-btn.is-saved{background:var(--ink);border-color:var(--ink);color:var(--cream);}
-.save-btn.is-saved svg{fill:var(--red);stroke:var(--cream);}
-.story-card h3{margin:0 0 9px;font-family:var(--serif-cn);font-size:clamp(21px,1.7vw,24px);font-weight:700;line-height:1.38;letter-spacing:-.02em;}
-.story-card h3 a{display:block;background-image:linear-gradient(var(--red),var(--red));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s var(--ease),color .2s;}
-.story-card h3 a:hover{color:var(--red-deep);background-size:100% 1px;}
-.story-card h3 .t-main{display:block;}
-.story-card h3 .t-sub{display:block;margin-top:5px;font-family:var(--sans);font-size:12.5px;font-weight:400;line-height:1.58;letter-spacing:.005em;color:var(--ink-soft);}
-.story-card p{margin:0 0 15px;font-size:14px;line-height:1.78;color:var(--ink-soft);}
-.text-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;font-size:12px;letter-spacing:.06em;font-weight:500;color:var(--ink);align-self:flex-start;}
-.text-link span{transition:transform .22s var(--ease);}
-.text-link:hover{color:var(--red-deep);}
-.text-link:hover span{transform:translateX(4px);}
-.empty-state{border:1px dashed var(--rule-strong);padding:40px 24px;text-align:center;color:var(--muted);font-size:14px;grid-column:1/-1;}
-
-/* ===== 专题深色区 ===== */
-.feature-band{background:#121a19;color:var(--cream);margin-top:clamp(8px,1vw,14px);padding:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden;}
-.feature-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,rgba(223,66,40,.16),transparent 36%),radial-gradient(circle at 10% 10%,rgba(242,235,220,.06),transparent 30%);pointer-events:none;}
-.feature-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.88fr);gap:clamp(38px,6vw,88px);align-items:center;}
-.feature-band .story-meta{color:#a9a597;}
-.feature-band .story-meta .tag{background:var(--red);color:var(--cream);}
-.feature-band h2{margin:22px 0 14px;font-family:var(--serif-cn);font-size:clamp(54px,7vw,102px);font-weight:900;line-height:1.02;letter-spacing:-.05em;}
-.feature-sub{margin:0 0 22px;font-family:var(--serif-cn);font-size:clamp(19px,1.9vw,27px);font-weight:600;line-height:1.45;letter-spacing:-.015em;color:#e8b65b;}
-.feature-dek{margin:0 0 30px;max-width:610px;font-family:var(--serif-cn);font-size:clamp(16px,1.4vw,19px);line-height:1.9;color:#d5cfc0;}
-.feature-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(242,235,220,.22);border-bottom:1px solid rgba(242,235,220,.22);margin:0 0 30px;}
-.feature-stats div{padding:17px 14px 15px 0;}
-.feature-stats div+div{border-left:1px solid rgba(242,235,220,.22);padding-left:18px;}
-.feature-stats b{display:block;font-family:var(--serif-en);font-size:clamp(30px,3vw,42px);font-weight:400;line-height:1;color:var(--cream);}
-.feature-stats span{display:block;margin-top:7px;font-size:10.5px;line-height:1.5;letter-spacing:.07em;color:#a9a597;}
-.feature-art{display:block;border:1px solid rgba(242,235,220,.28);aspect-ratio:1/1.03;overflow:hidden;background:#102a2c;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease);}
-.feature-art svg,.feature-art img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
-.feature-art:hover{border-color:rgba(242,235,220,.72);transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--red);}
-.feature-art:hover svg,.feature-art:hover img{transform:scale(1.025);}
-
-/* ===== 住房阶梯系列 ===== */
-.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
-.series-card{display:flex;flex-direction:column;border:1px solid var(--ink);background:var(--paper-3);transition:transform .32s var(--ease),box-shadow .32s var(--ease);min-width:0;}
-.series-card:hover{transform:translate(-4px,-4px);box-shadow:9px 9px 0 var(--ink);}
-.series-art{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--ink);background:var(--paper-2);}
-.series-art svg{width:100%;height:100%;transition:transform .65s var(--ease);}
-.series-card:hover .series-art svg{transform:scale(1.04);}
-.series-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;}
-.series-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
-.series-top .country{font-family:var(--serif-en);font-size:12px;letter-spacing:.13em;color:var(--red);}
-.series-body h3{margin:0 0 9px;font-family:var(--serif-cn);font-size:clamp(20px,1.65vw,24px);font-weight:700;line-height:1.38;letter-spacing:-.02em;}
-.series-body h3 a:hover{color:var(--red-deep);}
-.series-body h3.en{font-family:var(--serif-en);font-weight:400;letter-spacing:-.015em;font-size:clamp(21px,1.75vw,26px);line-height:1.3;}
-.series-body p{margin:0 0 17px;font-size:13.5px;line-height:1.75;color:var(--ink-soft);}
-
-/* ===== 总目录 ===== */
-.index-list{border-top:1px solid var(--ink);}
-.index-head,.index-row{display:grid;grid-template-columns:48px 128px minmax(0,1fr) 96px 34px;gap:16px;align-items:center;}
-.index-head{padding:10px 6px;border-bottom:1px solid var(--rule);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
-.index-row{padding:16px 6px;border-bottom:1px solid var(--rule);transition:background .22s;min-width:0;}
-.index-row:hover{background:rgba(21,21,19,.04);}
-.index-no{font-family:var(--serif-en);font-size:16px;color:var(--red);letter-spacing:.02em;}
-.index-cat{font-size:11.5px;letter-spacing:.06em;color:var(--muted);}
-.index-main{min-width:0;}
-.index-title{display:inline-block;font-family:var(--serif-cn);font-size:clamp(17px,1.35vw,20px);font-weight:700;line-height:1.45;letter-spacing:-.015em;background-image:linear-gradient(var(--red),var(--red));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .35s var(--ease),color .2s;}
-.index-row:hover .index-title{color:var(--red-deep);background-size:100% 1px;}
-.idx-sub{display:block;margin-top:2px;font-family:var(--sans);font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.005em;color:var(--muted);}
-.index-dek{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.index-date{font-family:var(--serif-en);font-size:12.5px;letter-spacing:.05em;color:var(--muted);text-align:right;}
-
-/* ===== 编者的话 ===== */
-.editor-section{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:clamp(60px,7vw,96px) 0;}
-.editor-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(42px,7vw,100px);align-items:start;}
-.editor-left{position:relative;}
-.editor-left .kicker{display:block;margin-bottom:18px;}
-.editor-left h2{margin:0 0 26px;font-family:var(--serif-cn);font-size:clamp(40px,5vw,68px);font-weight:900;line-height:1.16;letter-spacing:-.045em;}
-.signature{font-family:var(--serif-en);font-size:38px;line-height:1;letter-spacing:-.02em;transform:rotate(-4deg);display:inline-block;transform-origin:left center;color:var(--ink);}
-.editor-seal{width:106px;height:106px;border:1.5px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);font-size:9.5px;letter-spacing:.15em;line-height:1.8;text-transform:uppercase;transform:rotate(-11deg);margin-top:34px;}
-.editor-seal b{font-family:var(--serif-en);font-size:21px;font-weight:400;letter-spacing:.02em;line-height:1.1;}
-.editor-right{padding-top:32px;}
-.editor-right p{margin:0 0 20px;font-size:16px;line-height:2.05;color:var(--ink-soft);}
-.editor-right p.lead{font-family:var(--serif-cn);font-size:clamp(19px,1.7vw,23px);line-height:1.92;color:var(--ink);letter-spacing:-.01em;}
-.editor-right p.lead::first-letter{font-size:1.5em;color:var(--red);font-weight:700;float:left;line-height:1;padding-right:7px;padding-top:3px;}
-.editor-right .mark{background:linear-gradient(transparent 62%,rgba(223,66,40,.25) 62%);padding:0 2px;color:var(--ink);}
-.editor-meta{display:flex;flex-wrap:wrap;gap:20px 36px;border-top:1px solid var(--rule-strong);margin-top:30px;padding-top:18px;font-size:11px;letter-spacing:.07em;line-height:1.7;color:var(--muted);}
-.protocol-callout{margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--rule-soft);font-family:var(--serif-cn);font-size:15px;line-height:1.75;color:var(--ink-soft);}
-.protocol-callout a{color:var(--red-deep);background-image:linear-gradient(var(--red),var(--red));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:1px;transition:color .2s;}
-.protocol-callout a:hover{color:var(--red);}
-.editor-meta b{display:block;color:var(--ink);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
-
-/* ===== 页脚 ===== */
-.site-footer{background:var(--ink);color:var(--cream);padding:44px 0 26px;margin-top:0;}
-.footer-top{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px;align-items:end;padding-bottom:34px;border-bottom:1px solid rgba(242,235,220,.18);}
-.footer-word{font-family:var(--serif-en);font-size:clamp(50px,7vw,96px);line-height:.82;letter-spacing:-.06em;color:var(--cream);}
-.footer-word i{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);margin-left:.08em;vertical-align:top;margin-top:.12em;font-style:normal;}
-.footer-tag{font-family:var(--serif-cn);font-size:17px;line-height:1.7;color:#d5cfc0;margin:0 0 10px;}
-.footer-small{font-size:11px;letter-spacing:.08em;line-height:1.8;color:#979184;margin:0;text-transform:uppercase;}
-.footer-links{display:flex;flex-direction:column;gap:9px;align-items:flex-start;font-size:12px;letter-spacing:.05em;color:#d5cfc0;}
-.footer-links a{position:relative;padding-bottom:1px;}
-.footer-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--red);transition:right .28s var(--ease);}
-.footer-links a:hover::after{right:0;}
-.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:18px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8b8578;}
-
-/* ===== 搜索浮层 ===== */
-.overlay{position:fixed;inset:0;z-index:300;background:rgba(15,14,12,.74);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:8vh 18px 24px;overflow-y:auto;}
-.search-panel{width:min(860px,100%);margin:0 auto;background:var(--paper);border:1px solid var(--ink);box-shadow:18px 18px 0 rgba(223,66,40,.9);animation:panelIn .32s var(--ease);}
-@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985);}to{opacity:1;transform:none;}}
-.search-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--ink);}
-.search-head svg{width:20px;height:20px;flex:none;color:var(--muted);}
-.search-input{flex:1;min-width:0;border:0;background:transparent;font-family:var(--serif-cn);font-size:clamp(21px,2.5vw,30px);font-weight:600;letter-spacing:-.02em;outline:0;color:var(--ink);padding:3px 0;}
-.search-input::placeholder{color:#9b9486;font-weight:400;}
-.esc-key{border:1px solid var(--rule);padding:4px 8px;font-size:10px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;}
-.search-sub{display:flex;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid var(--rule);font-size:11px;letter-spacing:.06em;color:var(--muted);}
-.search-results{max-height:min(58vh,560px);overflow-y:auto;padding:8px 0 10px;}
-.search-result{display:grid;grid-template-columns:42px 98px minmax(0,1fr) 30px;gap:12px;align-items:center;padding:14px 22px;transition:background .18s;}
-.search-result:hover,.search-result.is-active{background:rgba(21,21,19,.06);}
-.sr-no{font-family:var(--serif-en);font-size:15px;color:var(--red);}
-.sr-cat{font-size:11px;letter-spacing:.06em;color:var(--muted);}
-.sr-title{font-family:var(--serif-cn);font-size:18px;font-weight:700;line-height:1.45;letter-spacing:-.015em;}
-.sr-dek{display:block;font-family:var(--sans);font-size:12px;font-weight:400;line-height:1.55;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.sr-arrow{font-size:15px;color:var(--muted);text-align:right;}
-.search-empty{padding:34px 22px 40px;text-align:center;color:var(--muted);font-size:14px;}
-.search-empty b{display:block;font-family:var(--serif-cn);font-size:22px;color:var(--ink);margin-bottom:8px;}
-.search-suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;}
-.search-suggest button{border:1px solid var(--rule);padding:5px 11px;font-size:12px;color:var(--ink-soft);}
-.search-suggest button:hover{border-color:var(--ink);color:var(--ink);}
-
-/* ===== 阅读单抽屉 ===== */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(15,14,12,.55);z-index:290;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px);}
-.drawer-backdrop.is-open{opacity:1;pointer-events:auto;}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:min(450px,100%);z-index:310;background:var(--paper);border-left:1px solid var(--ink);transform:translateX(102%);transition:transform .38s var(--ease);display:flex;flex-direction:column;}
-.drawer.is-open{transform:none;}
-.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 18px;border-bottom:1px solid var(--ink);}
-.drawer-head .kicker{display:block;margin-bottom:7px;}
-.drawer-head h2{margin:0;font-family:var(--serif-cn);font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.03em;}
-.drawer-close{width:34px;height:34px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:var(--ink-soft);transition:background .2s,color .2s;}
-.drawer-close:hover{background:var(--ink);color:var(--cream);}
-.drawer-body{flex:1;overflow-y:auto;padding:8px 24px 20px;}
-.shelf-item{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:12px;align-items:start;padding:17px 0;border-bottom:1px solid var(--rule);}
-.shelf-item .s-cat{font-size:10.5px;letter-spacing:.09em;color:var(--red);text-transform:uppercase;}
-.shelf-item h3{margin:4px 0 4px;font-family:var(--serif-cn);font-size:18px;font-weight:700;line-height:1.45;letter-spacing:-.015em;}
-.shelf-item h3 a:hover{color:var(--red-deep);}
-.shelf-item p{margin:0;font-size:12px;line-height:1.65;color:var(--muted);}
-.shelf-empty{padding:44px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9;}
-.shelf-empty b{display:block;font-family:var(--serif-cn);font-size:21px;color:var(--ink);margin-bottom:7px;}
-.drawer-foot{border-top:1px solid var(--rule);padding:14px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--muted);}
-.drawer-foot button{font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);border-bottom:1px solid var(--rule-strong);padding-bottom:1px;}
-.drawer-foot button:hover{color:var(--red-deep);border-color:var(--red-deep);}
-
-/* ===== 轻提示 ===== */
-.toast{position:fixed;left:50%;bottom:26px;z-index:500;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--ink);color:var(--cream);padding:11px 17px;font-size:12px;letter-spacing:.04em;box-shadow:0 12px 32px rgba(0,0,0,.24);transition:opacity .25s,transform .25s var(--ease);max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.toast.is-show{opacity:1;transform:translate(-50%,0);}
-.toast b{color:#ff876f;font-weight:500;}
-
-/* ===== 出现动画 ===== */
-.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
-.js .reveal.in{opacity:1;transform:none;}
-
-/* ===== 响应式 ===== */
-@media (max-width:1100px){
-  .masthead{grid-template-columns:1fr auto 1fr;}
-  .hero{grid-template-columns:minmax(0,1.05fr) minmax(300px,.72fr);gap:38px;}
-  .hero h1{font-size:clamp(50px,7.4vw,82px);}
-  .stories-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .series-grid{grid-template-columns:1fr 1fr;}
-  .series-card:last-child{grid-column:1/-1;max-width:calc(50% - 12px);}
-  .index-head,.index-row{grid-template-columns:42px 112px minmax(0,1fr) 86px 32px;gap:12px;}
-}
-@media (max-width:920px){
-  .masthead{grid-template-columns:1fr;gap:0;}
-  .masthead-side{display:none;}
-  .brand{padding:4px 0 2px;}
-  .topbar-center{display:none;}
-  .topbar-inner{grid-template-columns:1fr 1fr;}
-  .hero{grid-template-columns:1fr;gap:38px;}
-  .hero h1{font-size:clamp(54px,10.6vw,92px);}
-  .hero-art{max-width:560px;width:100%;margin:0 auto;}
-  .issue-strip{grid-template-columns:1fr 1fr 1fr;}
-  .issue-label{display:none;}
-  .issue-strip>*+*{border-left:1px solid var(--rule);}
-  .feature-grid{grid-template-columns:1fr;gap:42px;}
-  .feature-art{max-width:620px;width:100%;}
-  .editor-grid{grid-template-columns:1fr;gap:20px;}
-  .editor-left h2 br{display:none;}
-  .editor-right{padding-top:4px;}
-  .footer-top{grid-template-columns:1fr 1fr;}
-  .footer-top>div:first-child{grid-column:1/-1;}
-  .js .reveal{transform:translateY(10px);}
-}
-@media (max-width:680px){
-  html{scroll-padding-top:68px;}
-  .topbar{font-size:9.5px;letter-spacing:.09em;}
-  .topbar-inner{min-height:30px;gap:8px;}
-  .wordmark{font-size:clamp(60px,17.8vw,106px);}
-  .brand-dot{width:clamp(8px,2vw,12px);height:clamp(8px,2vw,12px);margin-top:clamp(8px,2vw,16px);}
-  .brand-sub{font-size:9px;letter-spacing:.2em;margin-top:7px;}
-  .nav-inner{min-height:44px;gap:10px;}
-  .nav-links{gap:16px;}
-  .nav-links a{font-size:12px;padding:11px 0;}
-  .nav-tools{gap:1px;}
-  .tool-btn{padding:7px 6px;}
-  .tool-btn .tool-label{display:none;}
-  .tool-btn svg{width:17px;height:17px;}
-  .shelf-pill{font-size:9px;min-width:15px;height:15px;padding:0 4px;}
-  .hero{padding-top:30px;}
-  .hero h1{font-size:clamp(48px,13.2vw,74px);margin:16px 0 18px;}
-  .hero-dek{font-size:16.5px;line-height:1.82;margin-bottom:24px;}
-  .hero-foot{gap:18px;}
-  .cover-frame{box-shadow:8px 8px 0 var(--red);}
-  .cover-topbar{padding:10px 12px 0;}
-  .cover-brand{font-size:26px;}
-  .cover-issue{font-size:7.5px;letter-spacing:.08em;}
-  .cover-toprule{top:44px;left:12px;right:12px;}
-  .cover-lines{padding:58px 13px 13px;}
-  .cover-lines strong{font-size:31px;}
-  .cover-lines .cf{font-size:9px;margin-top:6px;padding-top:6px;}
-  .cover-caption{margin-top:17px;font-size:9px;}
-  .issue-strip{grid-template-columns:1fr;margin-bottom:54px;}
-  .issue-strip>*+*{border-left:0;border-top:1px solid var(--rule);}
-  .brief{padding:15px 4px 15px;}
-  .sec-head{display:block;padding-bottom:12px;margin-bottom:18px;}
-  .sec-en{display:inline-block;margin-left:8px;padding-bottom:0;}
-  .sec-note{text-align:left;margin-top:10px;max-width:none;}
-  .stories-grid{grid-template-columns:1fr;gap:34px;}
-  .story-card h3{font-size:23px;}
-  .story-card h3 .t-sub{font-size:12.5px;}
-  .feature-band{padding:52px 0 56px;}
-  .feature-band h2{font-size:clamp(50px,14vw,76px);}
-  .feature-stats b{font-size:32px;}
-  .feature-stats div{padding:14px 8px 13px 0;}
-  .feature-stats div+div{padding-left:11px;}
-  .feature-stats span{font-size:9.5px;letter-spacing:.03em;}
-  .series-grid{grid-template-columns:1fr;}
-  .series-card:last-child{grid-column:auto;max-width:none;}
-  .index-head{display:none;}
-  .index-row{grid-template-columns:30px minmax(0,1fr) 30px;gap:10px;padding:14px 2px;align-items:start;}
-  .index-cat,.index-date{display:none;}
-  .index-no{font-size:14px;padding-top:2px;}
-  .index-title{font-size:18px;}
-  .index-dek{font-size:12px;margin-top:4px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .index-row .save-btn{margin-top:-2px;}
-  .editor-section{padding:52px 0 56px;}
-  .editor-left h2{font-size:39px;margin-bottom:16px;}
-  .editor-right p{font-size:15.5px;line-height:1.95;}
-  .editor-right p.lead{font-size:20px;}
-  .signature{font-size:34px;}
-  .editor-seal{width:90px;height:90px;font-size:8.5px;margin-top:24px;}
-  .footer-top{grid-template-columns:1fr;gap:24px;}
-  .footer-top>div:first-child{grid-column:auto;}
-  .footer-links{flex-direction:row;flex-wrap:wrap;gap:10px 20px;}
-  .overlay{padding:14px 12px 24px;}
-  .search-panel{box-shadow:8px 8px 0 rgba(223,66,40,.9);}
-  .search-head{padding:14px 15px;gap:10px;}
-  .search-sub{padding:10px 15px;}
-  .search-result{grid-template-columns:30px minmax(0,1fr) 22px;gap:9px;padding:12px 15px;}
-  .sr-cat{display:none;}
-  .sr-title{font-size:17px;}
-  .drawer{width:100%;border-left:0;}
-  .toast{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 28px);}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
-  .js .reveal{opacity:1;transform:none;}
-}
-
-/* ===== 2026 视觉改版：多色编辑系统与纸张质感 ===== */
-:root{
-  --cobalt:#173a5e;
-  --cobalt-deep:#0e2841;
-  --cobalt-soft:#2f7396;
-  --apricot:#e8a45c;
-  --wine:#2a1726;
-  --wine-2:#3a2030;
-  --sage:#dde7df;
-  --sage-deep:#cfdcd3;
-  --sand:#f1e5d1;
-  --eucalyptus:#dfe5e1;
-}
-html,body{overflow-x:hidden;}
+*{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-/* 全页纸纹颗粒 */
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:600;opacity:.055;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif-cn);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
 }
-/* 首屏：暖纸底 + 冷暖两团色光，打破单一米色 */
-.hero{
-  position:relative;
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
 }
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 88% 18%,rgba(35,108,146,.13),transparent 44%),
-    radial-gradient(ellipse at 8% 82%,rgba(232,164,92,.14),transparent 46%);
-}
+a{color:inherit;}
+button{font:inherit;color:inherit;}
 
-/* 本期导读：整条深钴蓝纸带，米色字与杏色编号 */
-.band-briefs{
-  background:linear-gradient(115deg,#12314f 0%,#1a4269 52%,#143759 100%);
-  color:var(--cream);position:relative;overflow:hidden;
-  padding:26px 0 clamp(34px,4vw,52px);
-  border-bottom:1px solid rgba(21,21,19,.25);
+/* ===== 页眉 ===== */
+.masthead{
+  position:relative;z-index:2;max-width:1240px;margin:0 auto;
+  padding:24px clamp(20px,4vw,52px) 20px;
+  border-bottom:2px solid var(--ink);
+  display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;
 }
-.band-briefs::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
-  background-image:radial-gradient(rgba(242,235,220,.22) .8px,transparent .9px);
-  background-size:7px 7px;
+.brand{
+  text-decoration:none;font-family:var(--serif-en);font-weight:900;
+  font-size:clamp(40px,5.4vw,66px);line-height:.9;letter-spacing:.12em;
 }
-.band-briefs::after{
-  content:"";position:absolute;right:-90px;top:-110px;width:340px;height:340px;border-radius:50%;
-  border:1px solid rgba(232,164,92,.28);box-shadow:0 0 0 44px rgba(232,164,92,.05),0 0 0 88px rgba(232,164,92,.04);pointer-events:none;
+.brand i{font-style:normal;color:var(--red);}
+.masthead-mid{
+  justify-self:center;text-align:center;font-family:var(--sans-cn);
+  font-size:11px;line-height:1.7;letter-spacing:.14em;color:var(--muted);
+  text-transform:uppercase;
 }
-.band-briefs .wrap{position:relative;z-index:1;}
-.issue-strip{
-  border-top:1px solid rgba(242,235,220,.38);border-bottom:1px solid rgba(242,235,220,.38);
-  margin-bottom:0;
-}
-.issue-strip>*+*{border-left-color:rgba(242,235,220,.2);}
-.issue-label{color:var(--cream);}
-.brief .no{color:var(--apricot);}
-.brief .kicker.red{color:#a9cbe6;}
-.brief .kicker{color:#a9cbe6;}
-.brief h3{color:var(--cream);}
-.brief:hover{background:rgba(242,235,220,.075);}
-.brief:hover h3{color:#fff;}
-.brief .go{color:#a9cbe6;}
-.brief:hover .go{color:var(--apricot);}
+.masthead-mid b{display:block;color:var(--ink);font-weight:700;letter-spacing:.18em;}
+.masthead nav{display:flex;gap:16px;justify-content:flex-end;font-family:var(--sans-cn);font-size:12px;letter-spacing:.06em;}
+.masthead nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;}
+.masthead nav a:hover{border-color:var(--ink);}
 
-/* 今日长读：冷灰绿纸底 + 六种栏目色卡片 */
-.band-latest{
-  background:linear-gradient(180deg,#e6ede7 0%,#dbe6e0 100%);
-  border-bottom:1px solid rgba(21,21,19,.16);
-  padding-top:clamp(50px,5.5vw,78px);
-  padding-bottom:clamp(52px,6vw,84px);
+/* ===== 第一屏：杂志封面 ===== */
+.cover-page{
+  position:relative;z-index:2;max-width:1240px;margin:0 auto;
+  padding:clamp(34px,5vw,64px) clamp(20px,4vw,52px) clamp(52px,7vw,90px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,430px);
+  gap:clamp(32px,6vw,72px);align-items:center;
 }
-.band-latest .section{padding-bottom:0;}
-#latest .sec-no{color:var(--cobalt-soft);}
-#latest .sec-head{border-bottom-color:rgba(21,21,19,.38);}
-#latest .chip{border-color:rgba(21,21,19,.22);background:rgba(248,244,234,.55);}
-#latest .chip:hover{border-color:var(--cobalt);color:var(--cobalt);}
-#latest .chip.is-active{background:var(--cobalt);color:var(--cream);border-color:var(--cobalt);}
-#latest .filter-count{color:#5c6d66;}
-
-.stories-grid{gap:30px 26px;}
-.story-card{
-  --accent:#245a7a;--accent-bright:#2f7396;--accent-soft:#d8e6ed;
-  position:relative;border:1px solid rgba(21,21,19,.14);border-top:0;
-  padding:18px 16px 18px;background:#faf6ec;
-  box-shadow:0 16px 30px -26px rgba(15,35,30,.55);
-  transition:transform .32s var(--ease),box-shadow .32s var(--ease);
+.cover-copy .eyebrow,.section-kicker{
+  display:inline-flex;align-items:center;gap:10px;font-family:var(--sans-cn);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
 }
-.story-card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--accent-bright);}
-.story-card:hover{transform:translateY(-5px);box-shadow:0 24px 38px -28px rgba(15,35,30,.6);}
-.story-card[data-id="guangdong"]{--accent:#b72f1a;--accent-bright:#df4228;--accent-soft:#f3d9d0;}
-.story-card[data-id="routes"]{--accent:#1f5674;--accent-bright:#2f7396;--accent-soft:#d6e4ec;}
-.story-card[data-id="singleness"]{--accent:#855a13;--accent-bright:#c18a24;--accent-soft:#f3e4c4;}
-.story-card[data-id="dianbai"]{--accent:#8e3226;--accent-bright:#b44635;--accent-soft:#efd9d3;}
-.story-card[data-id="birth"]{--accent:#2a6448;--accent-bright:#3a7f5c;--accent-soft:#d8e7dd;}
-.story-card[data-id="time"]{--accent:#613a5c;--accent-bright:#845477;--accent-soft:#e8dbe6;}
-.story-card[data-id="race"]{--accent:#a8451f;--accent-bright:#cf5a2b;--accent-soft:#f2dbcd;}
-.story-card .card-art{background:var(--accent-soft);border:1px solid rgba(21,21,19,.08);}
-.story-card .card-no{background:var(--accent-bright);border-color:transparent;color:#fff;box-shadow:0 2px 6px rgba(21,21,19,.18);}
-.story-card .card-meta .cat{color:var(--accent);font-weight:700;}
-.story-card .card-meta{color:#665f53;}
-.story-card .save-btn:hover{border-color:var(--accent);color:var(--accent);}
-.story-card .save-btn.is-saved{background:var(--accent);border-color:var(--accent);color:#fff;}
-.story-card .save-btn.is-saved svg{fill:#fff;stroke:#fff;}
-.story-card h3 a{background-image:linear-gradient(var(--accent-bright),var(--accent-bright));}
-.story-card h3 a:hover{color:var(--accent);}
-.story-card .text-link:hover{color:var(--accent);}
-.story-card p{color:#4d4a42;}
-
-/* 专题：由墨绿改为深酒红 + 杏金，和前后色带形成冷暖跳变 */
-.feature-band{
-  background:linear-gradient(130deg,#24121f 0%,#3a2030 52%,#2a1523 100%);
-  border-top:1px solid rgba(232,164,92,.18);border-bottom:1px solid rgba(232,164,92,.18);
+.cover-copy .eyebrow::before,.section-kicker::before{content:"";width:28px;height:1px;background:var(--red);}
+.cover-copy h1{
+  margin:18px 0 18px;font-size:clamp(58px,8.4vw,112px);font-weight:900;
+  line-height:.98;letter-spacing:-.05em;
 }
-.feature-band::before{
-  background:
-    radial-gradient(circle at 80% 46%,rgba(232,164,92,.18),transparent 38%),
-    radial-gradient(circle at 8% 8%,rgba(60,126,140,.18),transparent 36%),
-    repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 9px);
+.cover-copy h1 em{font-style:normal;color:var(--red);}
+.cover-copy .sub{
+  margin:0 0 18px;font-size:clamp(19px,1.9vw,25px);font-weight:600;
+  line-height:1.45;letter-spacing:-.015em;max-width:22em;
 }
-.feature-band .story-meta{color:#cbb9b5;}
-.feature-band .story-meta .tag{background:var(--apricot);color:#2a1726;}
-.feature-sub{color:#f0b772;}
-.feature-dek{color:#ded0ca;}
-.feature-stats{border-top-color:rgba(240,183,114,.26);border-bottom-color:rgba(240,183,114,.26);}
-.feature-stats div+div{border-left-color:rgba(240,183,114,.24);}
-.feature-stats b{color:#f0b772;}
-.feature-stats span{color:#c9b6b1;}
-.feature-art{background:#3a2030;border-color:rgba(240,183,114,.32);}
-.feature-art:hover{border-color:rgba(240,183,114,.85);box-shadow:10px 10px 0 var(--apricot);}
-.feature-band .btn-light{background:var(--apricot);border-color:var(--apricot);color:#2a1726;}
-.feature-band .btn-light:hover{background:#f2c387;border-color:#f2c387;color:#2a1726;}
-
-/* 总目录：暖沙色纸底，编号按栏目着色 */
-.band-index{
-  background:linear-gradient(180deg,#f2e6d3 0%,#ecdfc9 100%);
-  border-bottom:1px solid rgba(21,21,19,.2);
-  padding-top:clamp(50px,5.5vw,78px);
-  padding-bottom:clamp(52px,6vw,84px);
+.cover-copy .dek{
+  margin:0 0 30px;max-width:35em;font-size:clamp(15px,1.35vw,18px);
+  line-height:1.95;color:#4b453b;
 }
-.index-section{padding-bottom:0;}
-#index .sec-no{color:#b07a1e;}
-#index .sec-head{border-bottom-color:rgba(21,21,19,.42);}
-#index .index-list{border-top-color:rgba(21,21,19,.55);}
-#index .index-row{border-bottom-color:rgba(21,21,19,.16);}
-#index .index-row:hover{background:rgba(255,252,245,.6);}
-#index .index-title:hover{color:var(--cobalt);}
-#index .index-row:hover .index-title{color:var(--cobalt);background-size:100% 1px;}
-#index .index-title{background-image:linear-gradient(var(--cobalt),var(--cobalt));}
-.index-row[data-id="guangdong"]{--row:#c63a25;}
-.index-row[data-id="routes"]{--row:#1f5674;}
-.index-row[data-id="singleness"]{--row:#9a6a17;}
-.index-row[data-id="dianbai"]{--row:#9e372a;}
-.index-row[data-id="birth"]{--row:#2a6448;}
-.index-row[data-id="time"]{--row:#6b3e61;}
-.index-row[data-id="race"]{--row:#b04a22;}
-.index-row .index-no{color:var(--row,#c63a25);}
-.index-row .index-cat{position:relative;padding-left:13px;color:#625b4f;}
-.index-row .index-cat::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:50%;background:var(--row,#c63a25);transform:translateY(-50%);}
-
-/* 编者的话：换成冷调桉树灰绿，收束在深色页脚之前 */
-.editor-section{
-  background:linear-gradient(160deg,#e2e8e3 0%,#d7e0dc 100%);
-  border-top:1px solid rgba(21,21,19,.16);border-bottom:1px solid rgba(21,21,19,.2);
+.cover-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.read-btn{
+  display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);
+  padding:15px 22px;text-decoration:none;font-family:var(--sans-cn);font-size:13px;
+  font-weight:700;letter-spacing:.08em;transition:transform .25s,background .25s;
 }
-.editor-left .kicker.red{color:#1f5674;}
-.editor-left h2{color:#12251f;}
-.signature{color:#1b3c5a;}
-.editor-seal{border-color:#1f5674;color:#1f5674;}
-.editor-right p{color:#37453f;}
-.editor-right p.lead{color:#16211d;}
-.editor-right p.lead::first-letter{color:#1f5674;}
-.editor-right .mark{background:linear-gradient(transparent 62%,rgba(47,115,150,.24) 62%);}
-.editor-meta{border-top-color:rgba(21,21,19,.34);color:#5d6964;}
-.editor-meta b{color:#12251f;}
-.protocol-callout{border-top-color:rgba(21,21,19,.16);color:#37453f;}
-.protocol-callout a{color:#1f5674;background-image:linear-gradient(#1f5674,#1f5674);}
-.protocol-callout a:hover{color:#2f7396;}
+.read-btn:hover{background:var(--red);transform:translateY(-2px);}
+.cover-actions .issue-note{font-family:var(--sans-cn);font-size:11px;line-height:1.6;color:var(--muted);letter-spacing:.06em;}
 
-/* 页脚：在深墨蓝与暖白之间加一条杏色细线 */
-.site-footer{background:#11171a;}
-.footer-top{border-bottom-color:rgba(240,183,114,.22);}
-.footer-word i{background:var(--apricot);}
-.footer-tag{color:#e4d9c8;}
-.footer-links a::after{background:var(--apricot);}
-.footer-bottom{color:#8c8880;}
+/* 实体杂志封面 */
+.mag-cover{
+  position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;
+  background:#122a3c;color:#f8f2e5;box-shadow:0 26px 60px rgba(22,24,28,.25);
+  transform:rotate(1.2deg);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;
+}
+.mag-cover::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(8,12,18,.42) 0%,rgba(8,12,18,0) 26%,rgba(8,12,18,.08) 54%,rgba(8,12,18,.92) 100%);
+}
+.mag-cover:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 34px 74px rgba(22,24,28,.34);}
+.mag-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+.mag-cover:hover img{transform:scale(1.025);}
+.mag-top{
+  position:absolute;z-index:2;top:0;left:0;right:0;padding:20px 22px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  font-family:var(--serif-en);font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:.12em;
+  text-shadow:0 2px 18px rgba(0,0,0,.45);
+}
+.mag-top small{font-family:var(--sans-cn);font-size:9px;line-height:1.65;letter-spacing:.12em;text-align:right;font-weight:500;opacity:.9;}
+.mag-bottom{
+  position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px 24px 26px;
+}
+.mag-kicker{display:block;font-family:var(--sans-cn);font-size:10px;letter-spacing:.16em;opacity:.82;margin-bottom:8px;}
+.mag-bottom strong{display:block;font-size:clamp(30px,3.3vw,42px);font-weight:900;line-height:1.14;letter-spacing:-.02em;}
+.mag-bottom span{display:block;margin-top:8px;font-size:clamp(13px,1.2vw,15px);line-height:1.6;opacity:.88;}
 
-/* 响应式补丁：色带内的留白与卡片 */
-@media(max-width:960px){
-  .band-latest,.band-index{padding-top:42px;padding-bottom:46px;}
-  .band-briefs{padding-top:18px;padding-bottom:30px;}
+/* ===== 文章库 ===== */
+.library{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,52px) clamp(60px,8vw,100px);}
+.library-top{
+  display:flex;justify-content:space-between;align-items:end;gap:24px;
+  padding-top:clamp(26px,4vw,44px);border-top:2px solid var(--ink);
+}
+.library-top h2{margin:10px 0 0;font-size:clamp(34px,5vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1;}
+.library-count{font-family:var(--sans-cn);font-size:12px;color:var(--muted);letter-spacing:.08em;white-space:nowrap;}
+.rail-controls{display:flex;gap:8px;}
+.rail-arrow{
+  width:42px;height:42px;border:1px solid var(--ink);background:transparent;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;font-size:17px;transition:background .2s,color .2s;
+}
+.rail-arrow:hover{background:var(--ink);color:var(--paper);}
+.rail-arrow:disabled{opacity:.25;cursor:default;}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 24px;}
+.filter-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.24);padding:9px 16px;border-radius:999px;
+  cursor:pointer;font-family:var(--sans-cn);font-size:12px;letter-spacing:.06em;transition:all .22s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.filter-btn b{font-weight:500;font-size:10px;opacity:.55;}
+.filter-btn:hover{border-color:var(--ink);}
+.filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.filter-btn[aria-pressed="true"] b{opacity:.72;}
+
+/* 横向封面轨道 */
+.rail-wrap{position:relative;}
+.rail{
+  display:flex;gap:clamp(16px,2vw,26px);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:8px 2px 28px;cursor:grab;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.rail::-webkit-scrollbar{display:none;}
+.rail.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;}
+.cover-card{
+  flex:0 0 clamp(250px,27vw,356px);scroll-snap-align:start;min-width:0;
+}
+.cover-card a{display:block;text-decoration:none;}
+.card-cover{
+  position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a1e24;color:#fff9ec;
+  box-shadow:0 10px 26px rgba(24,24,24,.13);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+}
+.cover-card a:hover .card-cover{transform:translateY(-6px);box-shadow:0 22px 42px rgba(24,24,24,.24);}
+.card-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);}
+.cover-card a:hover img{transform:scale(1.03);}
+.card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.36) 0%,rgba(7,9,12,0) 26%,rgba(7,9,12,.05) 48%,rgba(7,9,12,.9) 100%);}
+.card-issue{
+  position:absolute;z-index:2;top:14px;left:16px;font-family:var(--sans-cn);
+  font-size:10px;letter-spacing:.12em;background:rgba(8,10,14,.42);padding:4px 8px;backdrop-filter:blur(4px);
+}
+.card-brand{
+  position:absolute;z-index:2;top:14px;right:16px;font-family:var(--serif-en);font-weight:900;
+  font-size:13px;letter-spacing:.1em;opacity:.9;
+}
+.card-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px 18px 20px;}
+.card-cat{
+  display:inline-block;font-family:var(--sans-cn);font-size:10px;letter-spacing:.1em;
+  background:var(--accent,#b33a2b);color:#fff9ec;padding:4px 8px;margin-bottom:9px;
+}
+.card-copy strong{display:block;font-size:clamp(22px,2vw,27px);font-weight:900;line-height:1.17;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.35);text-wrap:balance;}
+.card-copy small{display:block;margin-top:7px;font-family:var(--sans-cn);font-size:11.5px;line-height:1.55;opacity:.84;}
+.rail-hint{font-family:var(--sans-cn);font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-top:2px;display:flex;gap:8px;align-items:center;}
+.rail-hint::before{content:"";width:38px;height:1px;background:var(--line);}
+
+/* 页脚 */
+.footer{
+  position:relative;z-index:2;background:#18202a;color:#e8dfce;
+  padding:32px clamp(20px,4vw,52px);
+}
+.footer-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;}
+.footer .wordmark{font-family:var(--serif-en);font-size:24px;font-weight:900;letter-spacing:.14em;}
+.footer p{margin:0;font-family:var(--sans-cn);font-size:11px;line-height:1.7;letter-spacing:.05em;opacity:.7;}
+.footer a{text-decoration:none;border-bottom:1px solid rgba(232,223,206,.35);}
+.footer a:hover{border-color:#e8dfce;}
+
+@media(max-width:860px){
+  .masthead{grid-template-columns:1fr auto;align-items:center;gap:10px;}
+  .masthead-mid{display:none;}
+  .cover-page{grid-template-columns:1fr;gap:38px;}
+  .mag-cover{max-width:430px;margin:0 auto;width:100%;order:-1;transform:rotate(.6deg);}
+  .cover-copy h1{font-size:clamp(56px,15vw,90px);}
+  .library-top{align-items:flex-start;}
+  .rail-controls{display:none;}
 }
 @media(max-width:560px){
-  .story-card{padding:16px 14px 16px;}
-  .stories-grid{gap:22px;}
-  .band-briefs{padding-bottom:24px;}
-  .band-latest,.band-index{padding-top:36px;padding-bottom:40px;}
-  .editor-section{padding-top:48px;padding-bottom:48px;}
+  .masthead{padding:16px 18px 14px;}
+  .brand{font-size:38px;}
+  .masthead nav{gap:10px;font-size:10.5px;}
+  .cover-page{padding:28px 18px 56px;}
+  .cover-copy h1{font-size:clamp(52px,16vw,74px);}
+  .cover-copy .sub{font-size:19px;}
+  .cover-copy .dek{font-size:15px;}
+  .mag-bottom{padding:18px 18px 20px;}
+  .mag-bottom strong{font-size:30px;}
+  .library{padding:0 18px 64px;}
+  .library-top h2{font-size:38px;}
+  .filters{gap:8px;margin:20px -18px 18px;padding:0 18px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .filters::-webkit-scrollbar{display:none;}
+  .filter-btn{flex:0 0 auto;padding:8px 13px;font-size:11px;}
+  .rail{gap:14px;padding-right:18px;}
+  .cover-card{flex-basis:min(76vw,320px);}
+  .card-copy strong{font-size:26px;}
+  .footer{padding:26px 18px;}
 }
 </style>
 </head>
-<body id="top">
-<a class="skip" href="#main">跳到正文</a>
-<div id="progress" aria-hidden="true"></div>
+<body>
 
-<!-- ===== 报头 ===== -->
-<header class="site-head">
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="topbar-left"><span>Vol. I · No. 01</span><span class="dot"></span><span>创刊号</span></div>
-      <div class="topbar-center">A journal of deliberate detours</div>
-      <div class="topbar-right"><span>2026.12.23</span><span class="sep">/</span><span>Shenzhen</span></div>
-    </div>
+<header class="masthead">
+  <a class="brand" href="./index.html" aria-label="TANGENT 首页">TANGENT<i>.</i></a>
+  <div class="masthead-mid">
+    <b>A Journal of Deliberate Detours</b>
+    Henry 的个人杂志 · 人口 · 地理 · 医学 · 科学证据
   </div>
-  <div class="wrap masthead">
-    <div class="masthead-side left">
-      <span class="eyebrow">Edited by Henry</span>
-      <p>一份关于问题、地图<br>与长路的研究型刊物</p>
-    </div>
-    <div class="brand">
-      <a href="#top" class="wordmark" aria-label="Tangent 首页">TANGENT</a><span class="brand-dot" aria-hidden="true"></span>
-      <div class="brand-sub">Curiosity, followed to the end</div>
-    </div>
-    <div class="masthead-side right">
-      <span class="eyebrow">The curious issue</span>
-      <p>人口 · 地理 · 制度 · 数据<br>不定期出版，长期更新</p>
-    </div>
-  </div>
+  <nav aria-label="站点导航">
+    <a href="protocol.html">撰稿协议</a>
+    <a href="https://github.com/Anti-Pretender/tangent" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 </header>
 
-<!-- ===== 粘性导航 ===== -->
-<nav class="mainnav" id="mainnav" aria-label="主导航">
-  <div class="wrap nav-inner">
-    <div class="nav-links">
-      <a href="#cover">封面故事</a>
-      <a href="#latest">最新长读</a>
-      <a href="#longread">专题</a>
-      <a href="#index">总目录</a>
-      <a href="#about">编者的话</a>
-      <a href="protocol.html" target="_blank" rel="noopener">撰稿协议</a>
-    </div>
-    <div class="nav-tools">
-      <button class="tool-btn" id="randomBtn" type="button" title="随机打开一篇文章">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
-        <span class="tool-label">随便翻一篇</span>
-      </button>
-      <button class="tool-btn" id="searchBtn" type="button" title="搜索文章（快捷键 /）">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <span class="tool-label">搜索</span>
-      </button>
-      <button class="tool-btn" id="shelfBtn" type="button" title="打开阅读单">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
-        <span class="tool-label">阅读单</span>
-        <span class="shelf-pill is-zero" id="shelfCount">0</span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<main id="main">
-
-  <!-- ===== 封面故事 ===== -->
-  <section class="wrap hero" id="cover" aria-labelledby="cover-title">
-    <div class="hero-copy reveal">
-      <div class="story-meta">
-        <span class="tag">封面故事</span>
-        <span>地理与语言</span>
-        <span class="sep-dot" aria-hidden="true"></span>
-        <span>2026.12.23</span>
-      </div>
-      <h1 id="cover-title">广东<span class="red">，</span><br>有几种话<span class="red">？</span></h1>
-      <p class="hero-dek">124 个县级单元。汕尾话、雷州话、涯话、韶州土话……一张比“粤语、客家、潮汕”复杂得多的广东方言地图。</p>
-      <div class="hero-foot">
-        <a class="btn btn-primary" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhut0z9ae" target="_blank" rel="noopener">阅读封面故事 <span class="arrow">↗</span></a>
-        <div class="byline">文 / Henry<br><span>深度图解 · 交互地图</span></div>
+<main>
+  <!-- ===== 第一屏：杂志封面页 ===== -->
+  <section class="cover-page" aria-label="本期杂志封面">
+    <div class="cover-copy">
+      <div class="eyebrow">第 01 期 · 本期封面 · 2026.12.23</div>
+      <h1>广东方言<br><em>分析</em></h1>
+      <p class="sub">粤语、客家话、潮汕话，与 124 个县级方言区</p>
+      <p class="dek">广东不止“三大民系”。从汕尾话、雷州话、涯话到韶州土话，一张覆盖 124 个县级单元的语言地图，重新划开方言与地域的边界。</p>
+      <div class="cover-actions">
+        <a class="read-btn" href="articles/guangdong/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
+        <span class="issue-note">Vol. I · No. 01<br>7 篇文章 · 持续更新</span>
       </div>
     </div>
-    <div class="hero-art reveal">
-      <a class="cover-frame" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhut0z9ae" target="_blank" rel="noopener" aria-label="打开封面故事：广东有几种话">
-        <img class="cover-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CASobLaEYo9jeJx2CGtcuaDynwb" alt="封面插画：广东省地图的轮廓由朱红、墨绿、赭黄与米白的方言色块拼成，下方是珠江口、广州塔、骑楼与小船">
-        <div class="cover-topbar">
-          <span class="cover-brand">TANGENT<i aria-hidden="true"></i></span>
-          <span class="cover-issue">Vol. I · No. 01<br>December 2026</span>
-        </div>
-        <div class="cover-toprule" aria-hidden="true"></div>
-        <div class="cover-lines">
-          <span class="ck">Cover Story · 地理与语言</span>
-          <strong>广东有几种话<span class="gold">？</span></strong>
-          <span class="cf">124 个县级单元，重画“三大民系”的边界</span>
-        </div>
-      </a>
-      <div class="cover-caption"><span>Cover — 一张由方言拼成的地图</span><span>124 个县级单元 · 不止三种</span></div>
-    </div>
+
+    <a class="mag-cover" href="articles/guangdong/index.html" aria-label="打开本期封面故事：广东方言分析">
+      <img src="assets/covers/guangdong.jpg" alt="封面插画：由不同颜色和纹理的色块拼成的广东语言地图，周围伸出对话气泡与声波线">
+      <div class="mag-top">
+        <span>TANGENT</span>
+        <small>VOL. I · NO. 01<br>DEC 2026</small>
+      </div>
+      <div class="mag-bottom">
+        <span class="mag-kicker">封面故事 · 地理与语言</span>
+        <strong>广东方言分析</strong>
+        <span>124 个县级单元 · 不止三种话</span>
+      </div>
+    </a>
   </section>
 
-  <!-- ===== 本期导读 ===== -->
-  <section class="band-briefs reveal" aria-label="本期导读">
-    <div class="wrap">
-    <div class="issue-strip">
-      <div class="issue-label">本期<br>导读</div>
-      <a class="brief" href="https://aka.doubaocdn.com/s/Q2h3t9UWEA" target="_blank" rel="noopener">
-        <span class="no">01</span>
-        <div><span class="kicker red">人口 · 七普</span><h3>中国“单身率”地图：谁在晚婚，谁只是年轻人多？</h3></div>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
-      <a class="brief" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz" target="_blank" rel="noopener">
-        <span class="no">02</span>
-        <div><span class="kicker red">健康 · 产妇年龄</span><h3>时间的账单：产妇年龄如何影响母亲与孩子</h3></div>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
-      <a class="brief" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy" target="_blank" rel="noopener">
-        <span class="no">03</span>
-        <div><span class="kicker red">科学 · 体育</span><h3>跑得快，不是一个种族的事：一份证据审查</h3></div>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
+  <!-- ===== 筛选 + 横向封面文章库 ===== -->
+  <section class="library" id="library" aria-label="文章库">
+    <div class="library-top">
+      <div>
+        <span class="section-kicker">The Library</span>
+        <h2 id="sectionTitle">全部文章</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="library-count" id="libraryCount">07 篇</span>
+        <div class="rail-controls" aria-label="横向滚动控制">
+          <button class="rail-arrow" id="railPrev" type="button" aria-label="向左滑动">←</button>
+          <button class="rail-arrow" id="railNext" type="button" aria-label="向右滑动">→</button>
+        </div>
+      </div>
     </div>
+
+    <div class="filters" id="filters" role="group" aria-label="按标签筛选文章"></div>
+
+    <div class="rail-wrap">
+      <div class="rail" id="rail" tabindex="0" aria-label="文章封面，左右滑动浏览"></div>
     </div>
+    <div class="rail-hint">左右滑动浏览 · 最新一期在最左</div>
   </section>
-
-  <!-- ===== 最新长读 ===== -->
-  <div class="band-latest">
-  <section class="wrap section" id="latest" aria-labelledby="latest-title">
-    <div class="sec-head reveal">
-      <div class="sec-head-left">
-        <span class="sec-no">01</span>
-        <h2 class="sec-title" id="latest-title">今日长读</h2>
-        <span class="sec-en">Latest Dispatches</span>
-      </div>
-      <p class="sec-note">2026 年 12 月 23 日，七篇。每一篇都从一个具体的问题出发，用数据、地图与文献把它查到底。</p>
-    </div>
-    <div class="filterbar reveal">
-      <div class="filters" role="group" aria-label="按栏目筛选">
-        <button class="chip is-active" type="button" data-filter="all">全部</button>
-        <button class="chip" type="button" data-filter="population">人口</button>
-        <button class="chip" type="button" data-filter="geo">地理与语言</button>
-        <button class="chip" type="button" data-filter="health">健康</button>
-        <button class="chip" type="button" data-filter="science">科学</button>
-      </div>
-      <span class="filter-count" id="filterCount">6 篇文章</span>
-    </div>
-
-    <div class="stories-grid" id="latestGrid">
-
-      <article class="story-card reveal" data-id="routes" data-cat="geo">
-        <a class="card-art" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3" target="_blank" rel="noopener" aria-label="打开文章：从珠三角到南洋">
-          <span class="card-no">01</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ij4HbTBx1olrBrxH4vZcLWNln1e" alt="三艘挂着朱红、赭黄与墨绿帆的福船从岭南骑楼与榕树旁出发，沿着海上航线驶向南洋群岛">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">地理与语言</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="routes" aria-label="加入阅读单：从珠三角到南洋" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3" target="_blank" rel="noopener"><span class="t-main">从珠三角到南洋</span><span class="t-sub">广府、客家、闽南的三条出海路线</span></a></h3>
-        <p>广府、客家、闽南，三条不同的水路，如何把广东的三种口音变成三张覆盖世界的网。</p>
-        <a class="text-link" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3" target="_blank" rel="noopener">打开专题 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="story-card reveal" data-id="singleness" data-cat="population">
-        <a class="card-art" href="https://aka.doubaocdn.com/s/Q2h3t9UWEA" target="_blank" rel="noopener" aria-label="打开文章：中国“单身率”地图">
-          <span class="card-no">02</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SgA0bNV6Woc29nx7VGqciWNLnee" alt="一只沙漏立在三十一座彩色小屋围成的圆环中央，上层是成双的红色人影，下层是零星的单身人影与房屋">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">人口</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="singleness" aria-label="加入阅读单：中国“单身率”地图" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://aka.doubaocdn.com/s/Q2h3t9UWEA" target="_blank" rel="noopener"><span class="t-main">中国“单身率”地图</span><span class="t-sub">31 个省份，谁在晚婚，谁只是年轻人多？</span></a></h3>
-        <p>31 个省份，谁在晚婚，谁只是年轻人多？把三组指标叠在一起，排名会完全变样。</p>
-        <a class="text-link" href="https://aka.doubaocdn.com/s/Q2h3t9UWEA" target="_blank" rel="noopener">阅读图解 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="story-card reveal" data-id="dianbai" data-cat="population">
-        <a class="card-art" href="https://aka.doubaocdn.com/s/YgAKhrUpiX" target="_blank" rel="noopener" aria-label="打开文章：电白“光棍率”高吗？">
-          <span class="card-no">03</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R4dSbi9Bio7F6txfKBhcAgkfnlb" alt="放大镜悬在沿海地图上，镜片里一排深绿色男性剪影明显多于红色女性剪影，海边有一艘小船">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">人口</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="dianbai" aria-label="加入阅读单：电白“光棍率”高吗？" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://aka.doubaocdn.com/s/YgAKhrUpiX" target="_blank" rel="noopener"><span class="t-main">电白“光棍率”高吗？</span><span class="t-sub">一份基于七普数据的核查</span></a></h3>
-        <p>把 31 个省份的七普数据摊开，我们看到的不是一张“光棍榜”。数字是真的，但解释是另一回事。</p>
-        <a class="text-link" href="https://aka.doubaocdn.com/s/YgAKhrUpiX" target="_blank" rel="noopener">核查数据 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="story-card reveal" data-id="birth" data-cat="population">
-        <a class="card-art" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhycgpafc" target="_blank" rel="noopener" aria-label="打开文章：失衡的出生">
-          <span class="card-no">04</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XYT7bL4Zxo9yOcxsAPTc9kgInmb" alt="一架倾斜的黄铜天平，一端放着更多红色婴儿剪影，另一端只有较少的青绿色婴儿剪影，下方是一只空摇篮">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">人口</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="birth" aria-label="加入阅读单：失衡的出生" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhycgpafc" target="_blank" rel="noopener"><span class="t-main">失衡的出生</span><span class="t-sub">中国出生性别比为何降了二十年，又停在半路？</span></a></h3>
-        <p>出生性别比降了二十年，为什么停在半路？观念、行为与制度，正以三种速度变化。</p>
-        <a class="text-link" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhycgpafc" target="_blank" rel="noopener">阅读长图 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="story-card reveal" data-id="time" data-cat="health">
-        <a class="card-art" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz" target="_blank" rel="noopener" aria-label="打开文章：时间的账单">
-          <span class="card-no">05</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PuoHbuRjkoRDRnxU9OwcSQSpnwg" alt="一只巨大的金色钟面前站着孕妈的青绿色侧影，红色指针与一条上扬的风险曲线相交，钟下有一只小金摇篮">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">健康</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="time" aria-label="加入阅读单：时间的账单" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz" target="_blank" rel="noopener"><span class="t-main">时间的账单</span><span class="t-sub">产妇年龄如何影响母亲与孩子</span></a></h3>
-        <p>35 岁是分水岭，40 岁才是陡坡。风险曲线两端都高：太早和太晚，都不是免费的。</p>
-        <a class="text-link" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz" target="_blank" rel="noopener">阅读长图 <span aria-hidden="true">→</span></a>
-      </article>
-
-      <article class="story-card reveal" data-id="race" data-cat="science">
-        <a class="card-art" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy" target="_blank" rel="noopener" aria-label="打开文章：跑得快，不是一个种族的事">
-          <span class="card-no">06</span>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OAswbmVkNohjYhxXBVxcV6nynsb" alt="红色短跑运动员冲过终点线，身后五条彩色跑道像丝带般弯曲，背景里有 DNA 双螺旋与欢呼的人群剪影">
-        </a>
-        <div class="card-top">
-          <div class="card-meta"><span class="cat">科学</span><span>12.23</span></div>
-          <button class="save-btn" type="button" data-save="race" aria-label="加入阅读单：跑得快，不是一个种族的事" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-        </div>
-        <h3><a href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy" target="_blank" rel="noopener"><span class="t-main">跑得快，不是一个种族的事</span><span class="t-sub">人种、血统与体育表现的证据审查</span></a></h3>
-        <p>从柏林 9 秒 58 到芝加哥 2:00:35：数据是真的，但把统计相关当成因果判决，是讨论体育时最常犯的错误。</p>
-        <a class="text-link" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy" target="_blank" rel="noopener">阅读证据审查 <span aria-hidden="true">→</span></a>
-      </article>
-
-    </div>
-    <div class="empty-state" id="emptyState" hidden>这个栏目暂时没有文章，换一个筛选看看。</div>
-  </section>
-
-  </div>
-
-  <!-- ===== 专题：三大民系 ===== -->
-  <section class="feature-band" id="longread" aria-labelledby="longread-title">
-    <div class="wrap feature-grid">
-      <div class="feature-copy reveal">
-        <div class="story-meta">
-          <span class="tag">专题 · The Long Read</span>
-          <span>地理与语言</span>
-          <span class="sep-dot" aria-hidden="true"></span>
-          <span>2026.12.23</span>
-        </div>
-        <h2 id="longread-title">从珠三角<br>到南洋</h2>
-        <p class="feature-sub">广府、客家、闽南的三条出海路线</p>
-        <p class="feature-dek">广府人顺着珠江口出海，客家人翻过武夷山与罗霄山、再从松口下韩江，闽南人从泉州、漳州、潮汕三处渡口出发。三条不同的水路，把广东的三种口音，变成三张覆盖世界的网。</p>
-        <div class="feature-stats">
-          <div><b>3</b><span>条主要水路</span></div>
-          <div><b>3</b><span>张迁徙网络</span></div>
-          <div><b>1</b><span>个问题：后来去了哪里</span></div>
-        </div>
-        <a class="btn btn-light" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3" target="_blank" rel="noopener">打开交互地图 <span class="arrow">↗</span></a>
-      </div>
-      <a class="feature-art reveal" href="https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3" target="_blank" rel="noopener" aria-label="打开专题：从珠三角到南洋">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GEKEbN93goEjzFxLDX0ci3JwnSm" alt="专题插画：一艘挂着赭红帆的福船从岭南骑楼与榕树旁驶出珠江口，船后的水痕化作通往南洋群岛的三条航线">
-      </a>
-    </div>
-  </section>
-
-
-  <!-- ===== 总目录 ===== -->
-  <div class="band-index">
-  <section class="wrap section index-section" id="index" aria-labelledby="index-title">
-    <div class="sec-head reveal">
-      <div class="sec-head-left">
-        <span class="sec-no">03</span>
-        <h2 class="sec-title" id="index-title">总目录</h2>
-        <span class="sec-en">The Index · 7 Stories</span>
-      </div>
-      <p class="sec-note">按出版时间倒序。点击任意标题阅读原文，点书签图标加入你的阅读单。</p>
-    </div>
-    <div class="index-head reveal" aria-hidden="true">
-      <span>No.</span><span>栏目</span><span>文章</span><span style="text-align:right;">日期</span><span></span>
-    </div>
-    <div class="index-list reveal" id="indexList"></div>
-  </section>
-
-  </div>
-
-  <!-- ===== 编者的话 ===== -->
-  <section class="editor-section" id="about" aria-labelledby="about-title">
-    <div class="wrap editor-grid">
-      <div class="editor-left reveal">
-        <span class="kicker red">A note from the editor</span>
-        <h2 id="about-title">从一个问题，<br>拐出去。</h2>
-        <span class="signature" aria-label="Henry 的签名">Henry.</span>
-        <div class="editor-seal" aria-hidden="true"><b>TANGENT</b><span>EST. 2026</span><span>HENRY · 01</span></div>
-      </div>
-      <div class="editor-right reveal">
-        <p class="lead">我原本想把它叫作 Henry's Interest。后来发现，真正让我着迷的不是“兴趣”本身，而是从一个问题拐出去的那条路。</p>
-        <p>查广东方言，最后查到槟城；看未婚率，最后去核对电白的性别比；想知道短跑纪录为什么集中在东非，最后读到了群体遗传学和西非的童年营养。每一次都像从主路打了一把方向盘，拐进一条原本不在计划里的岔路。</p>
-        <p>在几何里，tangent 是一条只与曲线相切、然后继续向前延伸的直线。<span class="mark">这个网站收的，就是这些切线。</span>不追热点，不做日更；每想清楚一个问题，才把它写成一篇可以慢慢读的图文。</p>
-        <p>所以这里没有“兴趣清单”，只有一张越来越长的地图。欢迎从任何一页开始。</p>
-        <div class="editor-meta">
-          <div><b>Editor</b>Henry</div>
-          <div><b>Published</b>不限日期 · 长期更新</div>
-          <div><b>Method</b>先写论文，再做图文</div>
-          <div><b>Standard</b>数据可核查，来源在文末</div>
-        </div>
-        <p class="protocol-callout">想写下一期？把 <a href="protocol.html" target="_blank" rel="noopener">《TANGENT 撰稿协议》</a>连同主题发给 AI——它会先交研究论文，再把论文做成图文。</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
-<!-- ===== 页脚 ===== -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-word">TANGENT<i aria-hidden="true"></i></div>
-      <div>
-        <p class="footer-tag">Stay curious.<br>Take the tangent.</p>
-        <p class="footer-small">A journal of deliberate detours<br>Edited by Henry · Shenzhen</p>
-      </div>
-      <div class="footer-links">
-        <a href="#cover">回到封面 ↑</a>
-        <a href="#index">全部文章</a>
-        <a href="#about">关于这本刊物</a>
-        <a href="protocol.html" target="_blank" rel="noopener">AI 撰稿协议 ↗</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 TANGENT / HENRY</span>
-      <span>Vol. I · No. 01 · 创刊号</span>
-      <span>Printed on pixels</span>
-    </div>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="wordmark">TANGENT.</div>
+    <p>Henry 的个人杂志 · A journal of deliberate detours<br>每想清楚一个问题，才把它写成一篇可以慢慢读的图文。</p>
+    <p><a href="protocol.html">给 AI 的撰稿协议</a> · <a href="https://github.com/Anti-Pretender/tangent" target="_blank" rel="noopener">GitHub 仓库</a></p>
   </div>
 </footer>
 
-<!-- ===== 搜索浮层 ===== -->
-<div class="overlay" id="searchOverlay" hidden>
-  <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchLabel">
-    <div class="search-head">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <label for="searchInput" class="skip" id="searchLabel">搜索文章</label>
-      <input class="search-input" id="searchInput" type="search" placeholder="搜索标题、主题或关键词…" autocomplete="off" spellcheck="false">
-      <span class="esc-key">ESC</span>
-    </div>
-    <div class="search-sub"><span id="searchHint">输入关键词，按 Enter 打开第一篇</span><span>7 篇文章</span></div>
-    <div class="search-results" id="searchResults"></div>
-  </div>
-</div>
-
-<!-- ===== 阅读单抽屉 ===== -->
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="shelfDrawer" aria-hidden="true" aria-labelledby="shelfTitle">
-  <div class="drawer-head">
-    <div><span class="kicker red">Your reading list</span><h2 id="shelfTitle">我的阅读单</h2></div>
-    <button class="drawer-close" id="shelfClose" type="button" aria-label="关闭阅读单">×</button>
-  </div>
-  <div class="drawer-body" id="shelfList"></div>
-  <div class="drawer-foot"><span id="shelfFoot">存于本机浏览器</span><button type="button" id="shelfClear">清空阅读单</button></div>
-</aside>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
-/* ===== 文章数据（同时驱动搜索、总目录、阅读单与随机阅读） ===== */
 const ARTICLES = [
   {
-    id:'guangdong', no:'01', cat:'地理与语言', catKey:'geo',
-    main:'广东有几种话', sub:'124 个县级单元，重画“三大民系”的边界',
-    title:'广东有几种话：124 个县级单元，重画“三大民系”的边界', dek:'124 个县级单元里，藏着汕尾话、雷州话、涯话、韶州土话……远不止“三大民系”三块拼图。',
-    date:'2026.12.23', href:'https://4mnrbqr6a1wr0.doubao.link/app/app_17mhut0z9ae', tags:'广东 方言 粤语 客家 潮汕 汕尾 雷州 涯话 韶州土话 语言 地图 民系 几种话'
+    id:'guangdong', no:'01', cat:'地理与语言', catKey:'geo', accent:'#1f4d73',
+    main:'广东方言分析', sub:'粤语、客家话、潮汕话，与 124 个县级方言区',
+    title:'广东方言分析｜粤语、客家话、潮汕话与 124 个县级方言区',
+    dek:'广东不止“三大民系”。从汕尾话、雷州话、涯话到韶州土话，一张覆盖 124 个县级单元的语言地图。',
+    date:'2026.12.23', href:'articles/guangdong/index.html', cover:'assets/covers/guangdong.jpg',
+    tags:'广东 方言 粤语 客家 潮汕 汕尾 雷州 涯话 韶州土话 语言 地图 民系 县级单元'
   },
   {
-    id:'routes', no:'02', cat:'地理与语言', catKey:'geo',
-    main:'从珠三角到南洋', sub:'广府、客家、闽南的三条出海路线',
-    title:'从珠三角到南洋：广府、客家、闽南的三条出海路线', dek:'广府、客家、闽南，三条不同的水路，如何把广东的三种口音变成三张覆盖世界的网。',
-    date:'2026.12.23', href:'https://4mnrbqr6a1wr0.doubao.link/app/app_17mhxxyn6k3', tags:'下南洋 民系 迁徙 广东 华侨 东南亚 台湾 海南 南洋 出海 水路 广府 客家 闽南'
+    id:'down-south', no:'02', cat:'地理与语言', catKey:'geo', accent:'#9b4a33',
+    main:'广东人下南洋路线分析', sub:'广府、客家、闽南的三条出海路线',
+    title:'广东人下南洋路线分析｜广府、客家、闽南的三条出海路线',
+    dek:'从珠江口、韩江、泉州与潮汕出发：三条不同的水路，怎样把广东的口音带向东南亚。',
+    date:'2026.12.23', href:'articles/down-south/index.html', cover:'assets/covers/down-south.jpg',
+    tags:'下南洋 广东 迁徙 华侨 东南亚 广府 客家 闽南 路线 海南 台湾'
   },
   {
-    id:'singleness', no:'03', cat:'人口', catKey:'population',
-    main:'中国“单身率”地图', sub:'31 个省份，谁在晚婚，谁只是年轻人多？',
-    title:'中国“单身率”地图：31 个省份，谁在晚婚，谁只是年轻人多？', dek:'把 15 岁+未婚率、30 岁+未婚率和初婚年龄叠在一起，排名会完全变样。',
-    date:'2026.12.23', href:'https://aka.doubaocdn.com/s/Q2h3t9UWEA', tags:'未婚率 单身 晚婚 初婚年龄 七普 省份 人口 结婚'
+    id:'singleness', no:'03', cat:'社会人文', catKey:'society', accent:'#355c49',
+    main:'中国各省单身率分析', sub:'31 个省份，谁在晚婚，谁只是年轻人多？',
+    title:'中国各省单身率分析｜31 个省份，谁在晚婚，谁只是年轻人多？',
+    dek:'把 15 岁+未婚率、30 岁+未婚率和初婚年龄叠在一起，各省的排名会完全变样。',
+    date:'2026.12.23', href:'articles/singleness/index.html', cover:'assets/covers/singleness.jpg',
+    tags:'单身率 未婚率 31 省 晚婚 初婚年龄 人口 七普 省份'
   },
   {
-    id:'dianbai', no:'04', cat:'人口', catKey:'population',
-    main:'电白“光棍率”高吗？', sub:'一份基于七普数据的核查',
-    title:'电白“光棍率”高吗？一份基于七普数据的核查', dek:'把 31 个省份的七普数据摊开后，我们看到的不是一张“光棍榜”。111.47 是性别比，不是 8 万多个光棍。',
-    date:'2026.12.23', href:'https://aka.doubaocdn.com/s/YgAKhrUpiX', tags:'电白 茂名 光棍率 性别比 七普 人口 数据核查 单身'
+    id:'dianbai', no:'04', cat:'社会人文', catKey:'society', accent:'#245f73',
+    main:'广东电白“光棍率”数据分析', sub:'用第七次人口普查数据核查一个流行印象',
+    title:'广东电白“光棍率”数据分析｜第七次人口普查数据核查',
+    dek:'电白七普性别比为 111.47。数据是真的，但它不等于“8.15 万个光棍”。',
+    date:'2026.12.23', href:'articles/dianbai/index.html', cover:'assets/covers/dianbai.jpg',
+    tags:'电白 光棍率 茂名 广东 七普 性别比 人口 数据核查'
   },
   {
-    id:'birth', no:'05', cat:'人口', catKey:'population',
-    main:'失衡的出生', sub:'中国出生性别比为何降了二十年，又停在半路？',
-    title:'失衡的出生：中国出生性别比为何降了二十年，又停在半路？', dek:'四十年间，出生性别比从 108.5 升到 121.2，又回落到 111.3。观念、行为与制度在不同步变化。',
-    date:'2026.12.23', href:'https://4mnrbqr6a1wr0.doubao.link/app/app_17mhycgpafc', tags:'出生性别比 重男轻女 人口 性别 观念 三孩 女孩'
+    id:'birth', no:'05', cat:'社会人文', catKey:'society', accent:'#6b3f4e',
+    main:'中国重男轻女现象分析', sub:'出生性别比降了二十年，为什么又停在半路？',
+    title:'中国重男轻女现象分析｜出生性别比为何降了二十年又停在半路',
+    dek:'从 108.5 升到 121.2，再回落到 111.3。观念、行为与制度正以三种不同的速度变化。',
+    date:'2026.12.23', href:'articles/birth/index.html', cover:'assets/covers/birth.jpg',
+    tags:'重男轻女 出生性别比 男孩偏好 性别 人口 中国 七普 山西'
   },
   {
-    id:'time', no:'06', cat:'健康', catKey:'health',
-    main:'时间的账单', sub:'产妇年龄如何影响母亲与孩子',
-    title:'时间的账单：产妇年龄如何影响母亲与孩子', dek:'35 岁是分水岭，40 岁才是陡坡。从卵子、母体与社会时钟三条坐标轴，拆开产妇年龄的风险曲线。',
-    date:'2026.12.23', href:'https://4mnrbqr6a1wr0.doubao.link/app/app_17mhx91j4sz', tags:'产妇年龄 高龄妊娠 生育 35岁 40岁 风险 健康 医学 怀孕 母亲 孩子'
+    id:'maternal-age', no:'06', cat:'医学健康', catKey:'health', accent:'#8a5a2b',
+    main:'产妇年龄的影响分析', sub:'母亲风险、孩子结局与生育机会',
+    title:'产妇年龄的影响分析｜对母亲、孩子与生育机会意味着什么',
+    dek:'35 岁是分水岭，40 岁才是陡坡。风险曲线两端都高：太早和太晚，都不是免费的。',
+    date:'2026.12.23', href:'articles/maternal-age/index.html', cover:'assets/covers/maternal-age.jpg',
+    tags:'产妇年龄 高龄生育 生育风险 母亲 孩子 医学 健康 出生结局'
   },
   {
-    id:'race', no:'07', cat:'科学', catKey:'science',
-    main:'跑得快，不是一个种族的事', sub:'人种、血统与体育表现的证据审查',
-    title:'跑得快，不是一个种族的事：人种、血统与体育表现的证据审查', dek:'从柏林 9 秒 58 到芝加哥 2:00:35：数据是真的，结论不是。把文化、地理、发育、遗传与种族逐层称重。',
-    date:'2026.12.23', href:'https://4mnrbqr6a1wr0.doubao.link/app/app_17mj0dy9hwy', tags:'人种 种族 体育 短跑 马拉松 基因 血统 ACTN3 博尔特 跑步 科学 东非 体育表现'
+    id:'race-sprint', no:'07', cat:'科学证据', catKey:'science', accent:'#2e4179',
+    main:'人种与短跑表现分析', sub:'基因、血统、训练与证据到底说明了什么？',
+    title:'人种与短跑表现分析｜基因、血统与训练的证据审查',
+    dek:'从柏林 9 秒 58 到芝加哥 2:00:35——人种、血统与体育表现的证据审查。数据是真的，结论不是。',
+    date:'2026.12.23', href:'articles/race-sprint/index.html', cover:'assets/covers/race-sprint.jpg',
+    tags:'人种 种族 短跑 体育 基因 血统 博尔特 苏炳添 证据 科学'
   }
 ];
 
-const $ = (sel, root=document) => root.querySelector(sel);
-const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
-const byId = Object.fromEntries(ARTICLES.map(a => [a.id, a]));
-const norm = s => (s || '').toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim();
+const CATEGORIES = [
+  { key:'all', label:'全部' },
+  { key:'geo', label:'地理与语言' },
+  { key:'society', label:'社会人文' },
+  { key:'health', label:'医学健康' },
+  { key:'science', label:'科学证据' }
+];
 
-/* ===== 轻提示 ===== */
-let toastTimer = null;
-function showToast(html){
-  const el = $('#toast');
-  el.innerHTML = html;
-  el.classList.add('is-show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+const rail = document.getElementById('rail');
+const filters = document.getElementById('filters');
+const sectionTitle = document.getElementById('sectionTitle');
+const libraryCount = document.getElementById('libraryCount');
+const prevBtn = document.getElementById('railPrev');
+const nextBtn = document.getElementById('railNext');
+let activeCat = 'all';
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-/* ===== 滚动进度 + 粘性导航阴影 ===== */
-const nav = $('#mainnav');
-const progress = $('#progress');
-let ticking = false;
-function onScroll(){
-  if(ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
-    progress.style.width = (p * 100) + '%';
-    nav.classList.toggle('is-stuck', window.scrollY > 120);
-    ticking = false;
-  });
-}
-window.addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-
-/* ===== 出场动画 ===== */
-if('IntersectionObserver' in window){
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
-    });
-  }, {threshold:.08, rootMargin:'0px 0px -40px 0px'});
-  $$('.reveal').forEach(el => io.observe(el));
-} else {
-  $$('.reveal').forEach(el => el.classList.add('in'));
-}
-
-/* ===== 栏目筛选 ===== */
-const filterChips = $$('.chip');
-const cards = $$('#latestGrid .story-card');
-const filterCount = $('#filterCount');
-const emptyState = $('#emptyState');
-filterChips.forEach(chip => {
-  chip.addEventListener('click', () => {
-    filterChips.forEach(c => c.classList.remove('is-active'));
-    chip.classList.add('is-active');
-    const f = chip.dataset.filter;
-    let shown = 0;
-    cards.forEach(card => {
-      const ok = f === 'all' || card.dataset.cat === f;
-      card.classList.toggle('is-hidden', !ok);
-      if(ok){ shown++; card.classList.add('in'); }
-    });
-    filterCount.textContent = shown + ' 篇文章';
-    emptyState.hidden = shown !== 0;
-  });
-});
-
-/* ===== 阅读单 ===== */
-const STORE_KEY = 'tangent_reading_list_v1';
-let shelf = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
-  if(Array.isArray(saved)) shelf = saved.filter(id => byId[id]);
-} catch(e) { shelf = []; }
-function persistShelf(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(shelf)); } catch(e) {} }
-const bookmarkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
-
-function syncShelfUI(){
-  $$('.save-btn[data-save]').forEach(btn => {
-    const on = shelf.includes(btn.dataset.save);
-    btn.classList.toggle('is-saved', on);
-    btn.setAttribute('aria-pressed', String(on));
-  });
-  const count = $('#shelfCount');
-  count.textContent = shelf.length;
-  count.classList.toggle('is-zero', shelf.length === 0);
-  renderShelf();
-}
-function toggleSave(id, silent){
-  if(!byId[id]) return;
-  const i = shelf.indexOf(id);
-  const adding = i === -1;
-  if(adding) shelf.unshift(id); else shelf.splice(i, 1);
-  persistShelf();
-  syncShelfUI();
-  if(!silent) showToast(adding ? '已加入阅读单：<b>' + escapeHtml(byId[id].title) + '</b>' : '已从阅读单移除');
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-function renderShelf(){
-  const list = $('#shelfList');
-  if(!shelf.length){
-    list.innerHTML = '<div class="shelf-empty"><b>阅读单还是空的</b>点任意文章卡片上的书签图标，把想慢慢读的篇目存在这里。内容只保存在你这台设备的浏览器里。</div>';
-    $('#shelfFoot').textContent = '存于本机浏览器';
-    return;
-  }
-  list.innerHTML = shelf.map(id => {
-    const a = byId[id];
-    return '<div class="shelf-item"><div><div class="s-cat">' + escapeHtml(a.cat) + ' · ' + a.date + '</div><h3><a href="' + a.href + '" target="_blank" rel="noopener">' + escapeHtml(a.title) + '</a></h3><p>' + escapeHtml(a.dek) + '</p></div><button class="save-btn is-saved" type="button" data-save="' + a.id + '" aria-label="从阅读单移除：' + escapeHtml(a.title) + '" aria-pressed="true">' + bookmarkSvg + '</button></div>';
+function renderFilters(){
+  filters.innerHTML = CATEGORIES.map(c => {
+    const n = c.key === 'all' ? ARTICLES.length : ARTICLES.filter(a => a.catKey === c.key).length;
+    return `<button class="filter-btn" type="button" data-cat="${c.key}" aria-pressed="${c.key===activeCat}">${esc(c.label)}<b>${pad(n)}</b></button>`;
   }).join('');
-  $('#shelfFoot').textContent = '共 ' + shelf.length + ' 篇 · 存于本机浏览器';
-}
-function openShelf(){
-  $('#shelfDrawer').classList.add('is-open');
-  $('#shelfDrawer').setAttribute('aria-hidden','false');
-  $('#drawerBackdrop').classList.add('is-open');
-  document.body.classList.add('no-scroll');
-  $('#shelfClose').focus();
-}
-function closeShelf(){
-  $('#shelfDrawer').classList.remove('is-open');
-  $('#shelfDrawer').setAttribute('aria-hidden','true');
-  $('#drawerBackdrop').classList.remove('is-open');
-  if($('#searchOverlay').hidden) document.body.classList.remove('no-scroll');
-}
-$('#shelfBtn').addEventListener('click', openShelf);
-$('#shelfClose').addEventListener('click', closeShelf);
-$('#drawerBackdrop').addEventListener('click', closeShelf);
-$('#shelfClear').addEventListener('click', () => {
-  if(!shelf.length){ showToast('阅读单已经是空的'); return; }
-  shelf = []; persistShelf(); syncShelfUI(); showToast('已清空阅读单');
-});
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.save-btn[data-save]');
-  if(!btn) return;
-  e.preventDefault();
-  toggleSave(btn.dataset.save);
-});
-syncShelfUI();
-
-/* ===== 总目录渲染 ===== */
-$('#indexList').innerHTML = ARTICLES.map(a => (
-  '<div class="index-row" data-id="' + a.id + '">' +
-    '<span class="index-no">' + a.no + '</span>' +
-    '<span class="index-cat">' + escapeHtml(a.cat) + '</span>' +
-    '<div class="index-main"><a class="index-title" href="' + a.href + '" target="_blank" rel="noopener"><span class="idx-main">' + escapeHtml(a.main) + '</span>' + (a.sub ? '<span class="idx-sub">' + escapeHtml(a.sub) + '</span>' : '') + '</a></div>' +
-    '<span class="index-date">' + a.date.slice(5) + '</span>' +
-    '<button class="save-btn" type="button" data-save="' + a.id + '" aria-label="加入阅读单：' + escapeHtml(a.title) + '" aria-pressed="false">' + bookmarkSvg + '</button>' +
-  '</div>'
-)).join('');
-syncShelfUI();
-
-/* ===== 搜索 ===== */
-let searchActive = 0;
-let currentResults = [];
-function renderSearch(q){
-  const query = norm(q);
-  const box = $('#searchResults');
-  if(!query){
-    currentResults = ARTICLES.slice(0, 6);
-    $('#searchHint').textContent = '输入关键词，按 Enter 打开第一篇';
-    box.innerHTML = currentResults.map((a, i) => resultRow(a, i, false)).join('') +
-      '<div class="search-empty" style="padding:20px 22px 22px;"><div class="search-suggest">' +
-      ['广东','单身','电白','出生','产妇','短跑','南洋'].map(w => '<button type="button" data-q="' + w + '">' + w + '</button>').join('') +
-      '</div></div>';
-    bindSearchRows();
-    return;
-  }
-  const terms = query.split(' ').filter(Boolean);
-  currentResults = ARTICLES.filter(a => {
-    const hay = norm([a.title, a.dek, a.cat, a.tags].join(' '));
-    return terms.every(t => hay.includes(t));
-  });
-  searchActive = 0;
-  if(!currentResults.length){
-    $('#searchHint').textContent = '没有找到匹配的文章';
-    box.innerHTML = '<div class="search-empty"><b>没有找到“' + escapeHtml(q.trim()) + '”</b>换个关键词试试。比如：广东、单身、电白、产妇、短跑。</div>';
-    return;
-  }
-  $('#searchHint').textContent = '找到 ' + currentResults.length + ' 篇 · ↑↓ 选择，Enter 打开';
-  box.innerHTML = currentResults.map((a, i) => resultRow(a, i, i === 0)).join('');
-  bindSearchRows();
-}
-function resultRow(a, i, active){
-  return '<a class="search-result' + (active ? ' is-active' : '') + '" href="' + a.href + '" target="_blank" rel="noopener" data-si="' + i + '">' +
-    '<span class="sr-no">' + a.no + '</span>' +
-    '<span class="sr-cat">' + escapeHtml(a.cat) + '</span>' +
-    '<span class="sr-title">' + escapeHtml(a.title) + '<span class="sr-dek">' + escapeHtml(a.dek) + '</span></span>' +
-    '<span class="sr-arrow" aria-hidden="true">↗</span></a>';
-}
-function bindSearchRows(){
-  $$('.search-result').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      $$('.search-result').forEach(x => x.classList.remove('is-active'));
-      el.classList.add('is-active');
-      searchActive = Number(el.dataset.si);
-    });
-  });
-  $$('.search-suggest button').forEach(btn => {
+  filters.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const input = $('#searchInput');
-      input.value = btn.dataset.q;
-      renderSearch(btn.dataset.q);
-      input.focus();
+      activeCat = btn.dataset.cat;
+      render();
     });
   });
 }
-function openSearch(){
-  $('#searchOverlay').hidden = false;
-  document.body.classList.add('no-scroll');
-  const input = $('#searchInput');
-  input.value = '';
-  renderSearch('');
-  setTimeout(() => input.focus(), 30);
-}
-function closeSearch(){
-  $('#searchOverlay').hidden = true;
-  if(!$('#shelfDrawer').classList.contains('is-open')) document.body.classList.remove('no-scroll');
-}
-$('#searchBtn').addEventListener('click', openSearch);
-$('#searchOverlay').addEventListener('mousedown', e => { if(e.target === $('#searchOverlay')) closeSearch(); });
-$('#searchInput').addEventListener('input', e => renderSearch(e.target.value));
-$('#searchInput').addEventListener('keydown', e => {
-  if(e.key === 'ArrowDown' && currentResults.length){
-    e.preventDefault();
-    searchActive = (searchActive + 1) % currentResults.length;
-    highlightResult();
-  } else if(e.key === 'ArrowUp' && currentResults.length){
-    e.preventDefault();
-    searchActive = (searchActive - 1 + currentResults.length) % currentResults.length;
-    highlightResult();
-  } else if(e.key === 'Enter' && currentResults.length){
-    e.preventDefault();
-    window.open(currentResults[searchActive].href, '_blank', 'noopener');
-    closeSearch();
-  }
-});
-function highlightResult(){
-  $$('.search-result').forEach((el, i) => {
-    el.classList.toggle('is-active', i === searchActive);
-    if(i === searchActive) el.scrollIntoView({block:'nearest'});
-  });
-}
-$$('.search-result').forEach(el => el.addEventListener('click', () => closeSearch()));
 
-/* ===== 随机翻一篇 ===== */
-$('#randomBtn').addEventListener('click', () => {
-  const pool = ARTICLES.filter(a => a.id !== lastRandom);
-  const a = pool[Math.floor(Math.random() * pool.length)];
-  lastRandom = a.id;
-  showToast('岔路已打开：<b>' + escapeHtml(a.title) + '</b>');
-  window.open(a.href, '_blank', 'noopener');
-});
-let lastRandom = '';
+function cardHtml(a){
+  return `<article class="cover-card" style="--accent:${a.accent}" data-id="${a.id}">
+    <a href="${a.href}" aria-label="打开文章：${esc(a.title)}">
+      <div class="card-cover">
+        <img src="${a.cover}" alt="封面插画：${esc(a.title)}" loading="lazy">
+        <div class="card-shade"></div>
+        <span class="card-issue">NO. ${a.no}</span>
+        <span class="card-brand">TANGENT.</span>
+        <div class="card-copy">
+          <span class="card-cat">${esc(a.cat)}</span>
+          <strong>${esc(a.main)}</strong>
+          <small>${esc(a.sub)}</small>
+        </div>
+      </div>
+    </a>
+  </article>`;
+}
 
-/* ===== 全局快捷键 ===== */
-document.addEventListener('keydown', e => {
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-  if(e.key === 'Escape'){
-    if(!$('#searchOverlay').hidden) closeSearch();
-    if($('#shelfDrawer').classList.contains('is-open')) closeShelf();
-    return;
-  }
-  if(typing) return;
-  if(e.key === '/' ){
-    e.preventDefault();
-    openSearch();
-  } else if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
-    e.preventDefault();
-    openSearch();
-  }
+function render(){
+  const list = activeCat === 'all' ? ARTICLES : ARTICLES.filter(a => a.catKey === activeCat);
+  rail.innerHTML = list.map(cardHtml).join('');
+  const cat = CATEGORIES.find(c => c.key === activeCat);
+  sectionTitle.textContent = activeCat === 'all' ? '全部文章' : (cat ? cat.label : '文章');
+  libraryCount.textContent = pad(list.length) + ' 篇';
+  renderFilters();
+  rail.scrollTo({ left:0, behavior:'auto' });
+  updateArrows();
+}
+
+function updateArrows(){
+  const max = rail.scrollWidth - rail.clientWidth - 2;
+  prevBtn.disabled = rail.scrollLeft <= 2;
+  nextBtn.disabled = rail.scrollLeft >= max;
+}
+
+function step(dir){
+  const card = rail.querySelector('.cover-card');
+  const gap = parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap) || 20;
+  const dist = card ? card.getBoundingClientRect().width + gap : 320;
+  rail.scrollBy({ left: dir * dist, behavior:'smooth' });
+}
+
+prevBtn.addEventListener('click', () => step(-1));
+nextBtn.addEventListener('click', () => step(1));
+rail.addEventListener('scroll', updateArrows, { passive:true });
+window.addEventListener('resize', updateArrows);
+
+// 鼠标拖拽横向滚动
+let dragging = false, startX = 0, startLeft = 0, moved = 0;
+rail.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch') return;
+  dragging = true; moved = 0; startX = e.clientX; startLeft = rail.scrollLeft;
+  rail.classList.add('is-dragging');
+  rail.setPointerCapture(e.pointerId);
+});
+rail.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  moved = Math.max(moved, Math.abs(dx));
+  rail.scrollLeft = startLeft - dx;
+});
+function endDrag(e){
+  if (!dragging) return;
+  dragging = false; rail.classList.remove('is-dragging');
+  if (e && e.pointerId != null) { try { rail.releasePointerCapture(e.pointerId); } catch(_){} }
+  updateArrows();
+}
+rail.addEventListener('pointerup', endDrag);
+rail.addEventListener('pointercancel', endDrag);
+rail.addEventListener('click', e => {
+  if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+}, true);
+
+rail.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
 });
 
-/* 点击目录行空白处也可打开文章（保留书签按钮独立） */
-$$('.index-row').forEach(row => {
-  row.addEventListener('click', e => {
-    if(e.target.closest('a, button')) return;
-    const link = row.querySelector('.index-title');
-    if(link) window.open(link.href, '_blank', 'noopener');
-  });
-});
+render();
 </script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 ## 必读文件（按顺序）
 
 1. `editorial-protocol.md` —— 完整的写作与制作协议（先写论文，再做长图文）。必须遵守，不要跳过论文直接做 HTML。
-2. `index.html` —— 杂志门户。重点看 `<style>` 末尾的“视觉改版”区块、`#latestGrid` 的卡片结构、`const ARTICLES = [...]` 数据，以及 `#indexList` 的渲染逻辑。
-3. `data/articles.json` —— 机器可读的文章清单，与 `ARTICLES` 保持同步。
+2. `index.html` —— 杂志门户。结构很克制：第一屏是本期杂志封面（`.cover-page`），下面是标签筛选（`CATEGORIES`）和横向封面轨道（`#rail`，由 `ARTICLES` 数据渲染）。
+3. `data/articles.json` —— 机器可读的文章清单，字段与 `index.html` 里的 `ARTICLES` 保持一致。
 
 ## 收到新主题时的标准流程
 
@@ -15,44 +15,36 @@
 3. **新增文章页**：写入 `articles/<slug>/index.html`。
    - `<slug>` 用英文小写 + 连字符，例如 `shenzhen-rental-ladder`；不要用中文、空格或日期做目录名。
    - 单文件自包含：CSS 与 JS 内联；不引入构建工具；手机和电脑都能正常打开。
-   - 文章自己的图片放 `assets/<slug>/`，或使用稳定托管的 URL；不要用会过期的临时链接。
+   - 文章自己的图片放 `assets/<slug>/`，封面放 `assets/covers/<slug>.jpg`（3:4 竖版），头图可用 `assets/covers/<slug>-wide.jpg`（16:9 横版）；不要用会过期的临时链接。
    - 若主题涉及地理分布，做可交互地图；否则用关系图、时间线、流程图、树状图或对比矩阵。至少 3 组图表，标题写成结论句；标注来源、口径与“示意 / 非精确边界”。
-   - 封面 / 头图继续使用 AI 编辑插画或真实资料照片，并配图注；不要用无关装饰图凑数。
-4. **接入门户 `index.html`**（以下四处都要改）：
-   - **静态卡片**：在 `#latestGrid` 里新增一个 `<article>`，结构参照现有卡片：
-     ```html
-     <article class="story-card reveal" data-cat="population" data-id="<slug>">
-       <a class="card-art" href="articles/<slug>/index.html" aria-label="打开文章：<主标题>">
-         <span class="card-no">07</span>
-         <img src="<封面 URL 或 assets/...>" alt="<画面描述>">
-       </a>
-       <div class="card-top">
-         <div class="card-meta"><span class="cat">人口</span><span>12.23</span></div>
-         <button class="save-btn" type="button" data-save="<slug>" aria-label="加入阅读单：<主标题>" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
-       </div>
-       <h3><a href="articles/<slug>/index.html"><span class="t-main"><主标题></span><span class="t-sub"><副题></span></a></h3>
-       <p><一句导语></p>
-       <a class="text-link" href="articles/<slug>/index.html">阅读长图 <span aria-hidden="true">→</span></a>
-     </article>
-     ```
-   - **每篇的强调色**：在 `<style>` 末尾的视觉改版区块里，为新 `data-id` 增加一条：
-     ```css
-     .story-card[data-id="<slug>"]{--accent:#613a5c;--accent-bright:#845477;--accent-soft:#e8dbe6;}
-     ```
-     选一个与现有六篇不同的颜色，不要六张卡片都用同一套红 / 青 / 米色。
-   - **`const ARTICLES` 数组**：在数组开头插入新文章（保持最新在前），字段齐全：
-     `id`（=slug）、`no`（两位序号）、`cat`（中文栏目）、`catKey`（`population` / `geo` / `health` / `science` 等，需与筛选按钮 `data-filter` 对应）、`main`、`sub`、`title`（完整标题）、`dek`、`date`（`YYYY.MM.DD`）、`href:'articles/<slug>/index.html'`、`tags`（空格分隔的关键词，供搜索）。
-   - **计数与文案**：更新 `filterCount`（例如“7 篇文章”）、`The Index · N Stories`、搜索面板里的 `N 篇文章`；如果新文章取代了封面故事或专题，按需要调整首屏 / 专题区，否则不要动。
-5. **同步 `data/articles.json`**：把同一篇文章按相同字段加入 `articles` 数组（保持与 `ARTICLES` 一致），更新 `updated` 日期。
-6. **自检**：无控制台报错、无裂图、手机端无横向溢出；卡片链接、目录、搜索、阅读单都指向正确的 `articles/<slug>/index.html`；不要删除或改写已有文章，除非用户明确要求。
-7. **提交**：直接提交到 `main`（commit message 例：`Add article: <主标题>`）。GitHub Pages 工作流会自动发布；不需要改 `.github/workflows/publish.yml`。
+   - 封面继续使用 AI 编辑插画或真实资料照片，并配图注；不要用无关装饰图凑数，尤其不要用代码画 SVG 封面。
+   - 文章页顶部要有 `<h1>` 与清晰副题，并链接回 `../../index.html`（或保留浏览器返回）。文章封面 / 头图使用本期新生成的插画，不要沿用旧封面。
+4. **更新 `index.html`**：
+   - **`ARTICLES` 数组**：把新文章插到最前面（最新在最左、最前），字段齐全：
+     `id`（=slug）、`no`（两位序号）、`cat`（中文标签，如“社会人文”）、`catKey`（如 `society`）、`accent`（卡片标签强调色）、`main`（直白主标题）、`sub`（副题）、`title`（完整标题）、`dek`（一句导语）、`date`（`YYYY.MM.DD`）、`href:'articles/<slug>/index.html'`、`cover:'assets/covers/<slug>.jpg'`、`tags`（空格分隔关键词）。
+   - **本期封面页 `.cover-page`**：如果新文章成为最新一期，替换这里的静态主标题、`sub`、`dek`、阅读按钮链接、`.mag-cover` 的封面图、封面上的标题和期号；如果只是普通新增，保留现有封面故事。
+   - **标签筛选 `CATEGORIES`**：现有：全部 / 地理与语言 / 社会人文 / 医学健康 / 科学证据。若新文章需要新标签，在 `CATEGORIES` 添加一个 `{key:'...', label:'...'}`，并在文章里写对应的 `catKey`。不要删除旧标签。
+   - **首页计数**：把封面故事下的“7 篇文章 · 持续更新”更新为实际数量；其余计数由 JS 自动计算。
+5. **同步 `data/articles.json`**：把同一篇文章按相同字段加入 `articles` 数组（保持与 `ARTICLES` 一致，最新在前），更新 `updated` 日期。
+6. **更新 `README.md`**：把新文章加入“现有文章”表中的一行；如标题 / 链接有变化也同步。
+7. **自检**：无控制台报错、无裂图、手机端无横向溢出；筛选每个标签都能显示对应文章，横向轨道能左右滑动，卡片、封面故事按钮都指向正确的 `articles/<slug>/index.html`；不要删除或改写已有文章，除非用户明确要求。
+8. **提交**：直接提交到 `main`（commit message 例：`Add article: <直白主标题>`）。GitHub Pages 工作流 `.github/workflows/publish.yml` 会自动部署；不需要改工作流。
 
-## 视觉约束（很重要）
+## 标题规范（重要）
 
-- 不要把所有区块做成同一种米色 + 朱红 + 深青。门户现有节奏：暖纸首屏 → 深钴蓝导读 → 冷灰绿卡片区 → 深酒红专题 → 暖沙色目录 → 桉树灰绿编者的话 → 墨色页脚。新文章页可以选一个自己的主色，但保持同一家族气质：纸张纹理、衬线大标题、克制而明确的强调色。
-- 标题不要写成“现状分析”“原因分析”这类目录词；用有判断的句子。主标题 + 副题要把主题讲清楚。
-- 不写“随着……的发展”式开头；先给结论或一个具体场景 / 数字 / 反差。
-- 封面与卡片图不要用代码绘制的 SVG 充数；使用生成式编辑插画或真实资料图片，并保证画面切题。
+- Henry 要的是**个人索引式的直白标题**：点进来就知道这篇讲什么，不要文学化、不要猜谜、不要“现状分析”这种空词。
+- 形如：“广东方言分析”“广东人下南洋路线分析”“中国各省单身率分析”“中国重男轻女现象分析”“产妇年龄的影响分析”“人种与短跑表现分析”。
+- 主标题 4—12 个字，直接写“对象 + 分析 / 研究 / 核查”；副题补范围、数据或核心问题。例如：
+  - 主标题：`中国重男轻女现象分析`
+  - 副题：`出生性别比降了二十年，为什么又停在半路？`
+- 文章页的 `<title>`、`<h1>`、门户卡片、`ARTICLES`、`data/articles.json` 必须一致使用同一套标题。
+
+## 视觉与结构约束（重要）
+
+- 门户保持简洁：**第一屏杂志封面 → 标签筛选 → 横向封面文章轨道**。不要加回专题深色区、总目录、搜索弹窗、阅读单、编者的话等复杂模块，除非用户明确要求。
+- 每篇文章以**竖版 3:4 封面**出现在横向轨道里，可左右滑动；最新一期在最左。封面画面用 AI 编辑插画（无文字），标题 / 标签用 HTML 叠加。
+- 色彩不要整套锁定同一种米色 + 朱红 + 深青；各封面与卡片应有自己的主色和质感，但整体保持纸张、衬线、克制的杂志气质。
+- 标题不要写成“现状分析”“原因分析”这种目录词；不要“随着……的发展”式开头；先给结论或一个具体场景 / 数字 / 反差。
 - 不编造数据、来源、引文或链接；不确定的内容标注为估计 / 推测，或明确说明数据局限。
 
 ## 如果用户只想改门户 / 改某篇文章
