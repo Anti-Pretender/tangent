@@ -2,6 +2,9 @@
 
 你是 TANGENT《切线》的编辑、研究员与数据可视化设计者。Henry 把本仓库和主题发给你，意思是：**按 TANGENT 的流程，为这本杂志新增一篇完整文章，并把它接入门户。**
 
+仓库：https://github.com/Anti-Pretender/tangent
+线上门户：https://anti-pretender.github.io/tangent/
+
 ## 必读文件（按顺序）
 
 1. `editorial-protocol.md` —— 完整的写作与制作协议（先写论文，再做长图文）。必须遵守，不要跳过论文直接做 HTML。
@@ -17,8 +20,8 @@
    - 单文件自包含：CSS 与 JS 内联；不引入构建工具；手机和电脑都能正常打开。
    - 文章自己的图片放 `assets/<slug>/`，封面放 `assets/covers/<slug>.jpg`（3:4 竖版），头图可用 `assets/covers/<slug>-wide.jpg`（16:9 横版）；不要用会过期的临时链接。
    - 若主题涉及地理分布，做可交互地图；否则用关系图、时间线、流程图、树状图或对比矩阵。至少 3 组图表，标题写成结论句；标注来源、口径与“示意 / 非精确边界”。
-   - 封面继续使用 AI 编辑插画或真实资料照片，并配图注；不要用无关装饰图凑数，尤其不要用代码画 SVG 封面。
-   - 文章页顶部要有 `<h1>` 与清晰副题，并链接回 `../../index.html`（或保留浏览器返回）。文章封面 / 头图使用本期新生成的插画，不要沿用旧封面。
+   - **封面不要调用 AI 生图**（太耗 Token）：直接用纯文字排版制作——刊名、期号、直白标题、标签、简单色块即可；门户需要图片时，用 HTML/CSS 纯文字版导出 `assets/covers/<slug>.jpg`。已有封面保留不动，除非 Henry 明确要求更换。文章内的真实资料图配图注，不用无关装饰图凑数。
+   - 文章页顶部要有 `<h1>` 与清晰副题，并链接回 `../../index.html`（或保留浏览器返回）。
 4. **更新 `index.html`**：
    - **`ARTICLES` 数组**：把新文章插到最前面（最新在最左、最前），字段齐全：
      `id`（=slug）、`no`（两位序号）、`cat`（中文标签，如“社会人文”）、`catKey`（如 `society`）、`accent`（卡片标签强调色）、`main`（直白主标题）、`sub`（副题）、`title`（完整标题）、`dek`（一句导语）、`date`（`YYYY.MM.DD`）、`href:'articles/<slug>/index.html'`、`cover:'assets/covers/<slug>.jpg'`、`tags`（空格分隔关键词）。
@@ -28,7 +31,12 @@
 5. **同步 `data/articles.json`**：把同一篇文章按相同字段加入 `articles` 数组（保持与 `ARTICLES` 一致，最新在前），更新 `updated` 日期。
 6. **更新 `README.md`**：把新文章加入“现有文章”表中的一行；如标题 / 链接有变化也同步。
 7. **自检**：无控制台报错、无裂图、手机端无横向溢出；筛选每个标签都能显示对应文章，横向轨道能左右滑动，卡片、封面故事按钮都指向正确的 `articles/<slug>/index.html`；不要删除或改写已有文章，除非用户明确要求。
-8. **提交**：直接提交到 `main`（commit message 例：`Add article: <直白主标题>`）。GitHub Pages 工作流 `.github/workflows/publish.yml` 会自动部署；不需要改工作流。
+8. **提交**：直接提交到 `main`（commit message 例：`Add article: <直白主标题>`）。不要修改 `.github/workflows/*`（可能没有 workflow 权限）；GitHub Pages 工作流 `.github/workflows/publish.yml` 会自动部署。
+9. **验证并交付链接**：等 Actions 部署成功后，验证线上首页与文章页返回 200、无控制台报错、无裂图、手机端不横向溢出。最终回复必须给出真实可访问的链接：
+   - GitHub 仓库文章页：`https://github.com/Anti-Pretender/tangent/blob/main/articles/<slug>/index.html`
+   - GitHub Pages 阅读页：`https://anti-pretender.github.io/tangent/articles/<slug>/index.html`
+   - 门户首页：`https://anti-pretender.github.io/tangent/`
+   如果当前环境没有仓库写权限，明确说明，并交付完整文件与更新清单，不能假装已上传。
 
 ## 标题规范（重要）
 

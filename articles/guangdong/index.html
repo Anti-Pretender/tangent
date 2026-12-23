@@ -183,7 +183,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 .legend-btn.active{border-color:var(--ink);background:#FBF8F1}
 .legend-btn.dim{opacity:.4}
 .legend-btn i{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
-.legend-btn span{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend-btn span{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums} .legend-note{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--rule);font-size:11px;line-height:1.6;color:var(--muted)} .legend-note .dash{display:inline-block;width:22px;border-top:2px dashed #1F1D1A;flex:0 0 auto} .mix-pill{display:inline-block;margin-left:6px;padding:1px 7px;border:1px dashed #1F1D1A;border-radius:2px;font-size:10px;letter-spacing:.04em;color:#1F1D1A;vertical-align:1px}
 .panel{margin-top:12px;background:var(--paper-2);border:1px solid var(--rule);padding:18px 20px;min-height:148px}
 .panel-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
 .panel h3{font-family:var(--serif);font-size:23px;font-weight:900;margin:4px 0 8px}
@@ -341,7 +341,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
     <h2>先看地图：广东的方言碎片</h2>
   </div>
 
-  <p>下图按县级单元着色，颜色代表该县区的<b>主要方言</b>。默认看三大方言；切换到「分片」，会看到粤语五种颜色、客家五支、闽语三块。点击任意县区，下方会显示它的主要方言，以及县内交错分布的其他方言。</p>
+  <p>下图按县级单元着色，颜色代表该县区的<b>主要方言</b>。默认看三大方言；切换到「分片」，会看到粤语五种颜色、客家五支、闽语三块。点击任意县区，下方会显示它的主要方言，以及县内交错分布的其他方言。打开「显示混居县」，虚线标出的是县内多方言并存的地方——它不是方言岛。</p>
 
   <div class="map-box reveal">
     <div class="map-toolbar">
@@ -350,6 +350,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
         <button id="modeSub" type="button">分片</button>
       </div>
       <label class="switch"><input type="checkbox" id="showPoints" checked>显示方言点</label>
+      <label class="switch"><input type="checkbox" id="showMixed">显示混居县</label>
     </div>
 
     <div class="map-wrap">
@@ -361,11 +362,11 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
     <div class="panel" id="panel"></div>
 
-    <p class="map-foot">底图：DataV 行政区划 GeoJSON（2024）。分类依据：《中国语言地图集》（1987）B13、熊正辉《广东方言的分区》、《广东省志·方言志》、《汕尾市人民政府·人口语言》。着色为「主要方言」，不代表县内没有其他方言；东莞、中山为地级市辖区合并显示。</p>
+    <p class="map-foot">底图：DataV 行政区划 GeoJSON（2024）。分类依据：《中国语言地图集》（1987）B13、熊正辉《广东方言的分区》、《广东省志·方言志》、《汕尾市人民政府·人口语言》。着色为「主要方言」，不代表县内没有其他方言；虚线边界表示资料中明确存在两种以上方言并存/混居的县区；东莞、中山为地级市辖区合并显示。</p>
 
     <div class="map-tip">
       <div>💡</div>
-      <div><b>地图读法：</b>颜色是主色，不是全部。广东很多县是双方言区，甚至三方言区——备注里写着另一层。把鼠标停在色块上，或点击它，就能看到。</div>
+      <div><b>地图读法：</b>颜色是主色，不是全部。广东很多县是双方言区，甚至三方言区——备注里写着另一层。打开「显示混居县」，虚线边界表示县内两三种话日常并行；这和「方言岛」（被包围的一小块飞地，菱形标记）不是一回事。</div>
     </div>
   </div>
 
@@ -602,6 +603,32 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
   <p>粤北还叠加着其他语言：乳源、连南的瑶语，连山的壮语，连南、连州的客家话粤北片，连州、阳山的勾漏片粤语，以及乐昌、仁化的韶州土话点。一个县里，可能同时存在三四种话。</p>
 
+  <div class="quote reveal">
+    「方言岛是海里的岛；<br>混居是同一块地上，两套话一起过日子。」
+    <small>——地图能画方言岛，却很难画清混居</small>
+  </div>
+
+  <p>把粤北只写成「客家话粤北片 + 几个方言岛」，会漏掉更要紧的一层：<b>混居</b>。方言岛是被另一种方言包围的一小块飞地，比如电白电城的军话、海丰赤石的占米话；混居则是同一县、同一镇里两三种话同时通行，往往按城区与乡村、平原与山地、圩镇与村寨分层。它不是地图上的一个点，而是一整片地方的日常状态。</p>
+
+  <p>韶关就是典型：城区通行粤语白话，周边农村多讲客家话；曲江城区白话与农村客家交错，是客粤双方言区；乐昌以客家话为主，城区通行白话，北部还有韶州土话；连州以勾漏片粤语为主，韶州土话分布很广，另有客家话；阳山、英德、佛冈是粤语与客家交错；乳源、连南的客家话与瑶语并存；连山的粤语与壮语并存。一个县里，谁占「主色」取决于统计口径，不代表另一种话不存在。</p>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>地方</th><th>并存的几种话</th><th>怎么交错</th></tr></thead>
+      <tbody>
+        <tr><td>韶关城区（武江、浈江）</td><td>粤语白话 + 客家话</td><td>城区通行白话，周边农村多讲客家</td></tr>
+        <tr><td>曲江</td><td>粤语白话 + 客家话</td><td>城区白话、农村客家，属客粤双方言区</td></tr>
+        <tr><td>乐昌</td><td>客家话 + 粤语白话 + 韶州土话</td><td>客家话为主，城区通行白话，北部有土话点</td></tr>
+        <tr><td>连州</td><td>勾漏片粤语 + 韶州土话 + 客家话</td><td>粤语为主，土话分布广，另有客家话</td></tr>
+        <tr><td>英德 / 阳山 / 佛冈</td><td>粤语 + 客家话</td><td>广府或勾漏片与客家交错，东部、北部尤其明显</td></tr>
+        <tr><td>乳源 / 连南</td><td>客家话 + 瑶语</td><td>客家话粤北片与瑶族聚居区瑶语并存</td></tr>
+        <tr><td>连山</td><td>勾漏片粤语 + 壮语</td><td>粤语为主，壮族聚居区通行壮语</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>为什么地图上不能直接画出来？因为这张图以县为最小单元，一个县只能填一个主色；现有公开资料也大多只记录「主要方言 + 其他方言点」。要画出混居，至少需要乡镇或行政村一级的语言使用数据，并区分「会讲」和「日常主要使用」。在没有这种数据时，用虚线标出多方言县，比伪造一条精确边界更诚实。</p>
+
   <div class="card-grid reveal">
     <div class="card"><span class="tag">争议一</span><h4>惠州话</h4><p>《中国语言地图集》归客家话惠州片；另有粤语说、独立说。位于粤客接触带，语音兼有两边特征。</p></div>
     <div class="card"><span class="tag">争议二</span><h4>韶州土话</h4><p>与湘南土话关系待研究；内部差异大，难以用单一标准归入粤、客、闽。</p></div>
@@ -622,7 +649,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
   <div class="principles reveal">
     <div class="principle"><div class="n">1</div><div><h4>看主色，也看备注</h4><p>地图上的颜色只是「主要方言」。广东很多县是双方言区，甚至三方言区；一个县里两种话并行，是常态。</p></div></div>
-    <div class="principle"><div class="n">2</div><div><h4>看连片，也看方言岛</h4><p>广东的方言岛特别多：珠三角的客家和闽语点、粤东的军话和占米话、粤西的涯话、粤北的土话。它们记录的是迁徙、卫所、商贸和垦殖。</p></div></div>
+    <div class="principle"><div class="n">2</div><div><h4>看连片、方言岛，也看混居</h4><p>广东的方言岛特别多：珠三角的客家和闽语点、粤东的军话和占米话、粤西的涯话、粤北的土话。但更多地方不是岛，而是同一县、同一镇里两三种话并行——韶关城区白话与周边客家，连州粤语、土话与客家，都是混居。</p></div></div>
     <div class="principle"><div class="n">3</div><div><h4>看语言，也看人</h4><p>方言不是博物馆里的标本。汕尾年轻人能讲白话，湛江市区白话占优，深圳一代移民讲普通话——语言地图一直在变。</p></div></div>
   </div>
 
@@ -709,12 +736,16 @@ try {
   console.error('GeoJSON parse error', e);
 }
 
+function isMixedCounty(note) {
+  return /交错|另有|双方言|并存|通行瑶语|通行壮语|通行客家|有客家|客家方言点|客家、闽语|客家点|闽语点|闽语雷州话|有涯话|海僚话|占米话|军话|韶州土话|土话|城区.*(白话|潮汕|客家)|周边.*客家|北部.*客家|为主；/.test(note || '');
+}
 const MAP_DATA = (GEO ? GEO.features : []).map(f => {
   const p = f.properties;
-  return {name:p.name, value:1, sub:p.sub, city:p.city, note:p.note};
+  return {name:p.name, value:1, sub:p.sub, city:p.city, note:p.note, mixed:isMixedCounty(p.note)};
 });
+const MIXED_COUNT = MAP_DATA.filter(d=>d.mixed).length;
 
-const state = {mode:'family', active:null, showPoints:true};
+const state = {mode:'family', active:null, showPoints:true, mixOnly:false};
 const isMobile = window.innerWidth < 640;
 const MOBILE_ANCHORS = ['广州','台山','阳江','梅州','惠州','廉江','汕头','雷州'];
 const COUNTS = {};
@@ -747,6 +778,7 @@ function renderLegend(){
       html += '</div>';
     });
   }
+  if(state.mixOnly) html += '<div class="legend-note"><span class="dash"></span>虚线边界＝县内两种以上方言并存（混居，不是方言岛）</div>';
   legendEl.innerHTML = html;
   legendEl.querySelectorAll('[data-fam]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -776,7 +808,7 @@ function showOverview(){
   panelEl.innerHTML = `
     <div class="panel-kicker">点击任意县区</div>
     <div class="overview-big">124 个县级单元：<span>粤语 ${yue}</span> · <span style="color:#2F6690">客家 ${ke}</span> · <span style="color:#6A4C93">闽语 ${min}</span></div>
-    <p>这是按「主要方言」统计的县区数，不是人口比例。广东很多县是双方言区，点开任意色块，可以看到县内交错分布的其他方言。</p>
+    <p>这是按「主要方言」统计的县区数，不是人口比例。广东很多县是双方言区；其中 <b>${MIXED_COUNT} 个县区</b>在资料中明确存在两种以上方言并存/混居，打开「显示混居县」可看虚线边界。</p>
     <p style="color:#8E887C;font-size:12px">提示：地图可缩放、拖动；切换「分片」查看 13 个方言片。</p>`;
 }
 function showCounty(d){
@@ -784,7 +816,8 @@ function showCounty(d){
   panelEl.innerHTML = `
     <div class="panel-kicker">${escapeHtml(d.city)}</div>
     <h3>${escapeHtml(d.name)}</h3>
-    <div class="panel-tag"><i style="background:${sub.color}"></i>${sub.name} <em>· ${FAM[sub.fam].name}</em></div>
+    <div class="panel-tag"><i style="background:${sub.color}"></i>${sub.name} <em>· ${FAM[sub.fam].name}</em>${d.mixed?'<span class="mix-pill">多方言并存</span>':''}</div>
+    ${d.mixed?'<p style="font-size:11.5px;color:#8E887C;margin-top:4px">虚线标记：县内两种以上方言并存 / 混居，不等于方言岛。</p>':''}
     <p>${escapeHtml(d.note)}</p>`;
 }
 function showPoint(name, color, desc){
@@ -806,14 +839,16 @@ function applyData(){
   return MAP_DATA.map(d => {
     let base = computeColor(d);
     let on = true;
-    if(state.active){
+    if(state.mixOnly) on = d.mixed;
+    if(on && state.active){
       if(state.active.type === 'fam') on = SUB[d.sub].fam === state.active.key;
       else on = d.sub === state.active.key;
     }
+    const highlight = state.mixOnly && d.mixed;
     return {
       ...d,
-      itemStyle:{color: on ? base : '#E3DCCE', opacity: on ? 1 : 0.55, borderColor:'#F7F3EA', borderWidth:0.9},
-      emphasis:{itemStyle:{areaColor: on ? base : '#E3DCCE', borderColor:'#1F1D1A', borderWidth:1.6}},
+      itemStyle:{color: on ? base : '#E3DCCE', opacity: on ? 1 : 0.42, borderColor: highlight ? '#1F1D1A' : '#F7F3EA', borderWidth: highlight ? 1.7 : 0.9, borderType: highlight ? 'dashed' : 'solid'},
+      emphasis:{itemStyle:{areaColor: on ? base : '#E3DCCE', borderColor:'#1F1D1A', borderWidth:1.6, borderType: highlight ? 'dashed' : 'solid'}},
       label:{show:false}
     };
   });
@@ -827,8 +862,8 @@ function refresh(){
     chart.setOption({
       geo:{regions: seriesData.map(d=>({
         name:d.name,
-        itemStyle:{areaColor:d.itemStyle.color, opacity:d.itemStyle.opacity, borderColor:d.itemStyle.borderColor, borderWidth:d.itemStyle.borderWidth},
-        emphasis:{itemStyle:{areaColor:d.emphasis.itemStyle.areaColor, borderColor:'#1F1D1A', borderWidth:1.6}}
+        itemStyle:{areaColor:d.itemStyle.color, opacity:d.itemStyle.opacity, borderColor:d.itemStyle.borderColor, borderWidth:d.itemStyle.borderWidth, borderType:d.itemStyle.borderType},
+        emphasis:{itemStyle:{areaColor:d.emphasis.itemStyle.areaColor, borderColor:'#1F1D1A', borderWidth:1.6, borderType:d.emphasis.itemStyle.borderType}}
       }))},
       series:[
         {data: state.showPoints ? ANCHORS.filter(a=>!isMobile || MOBILE_ANCHORS.includes(a[0])).map(a=>({
@@ -865,6 +900,7 @@ function initMap(){
           return `<div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;margin-bottom:3px">${d.name}</div>
             <div style="color:#D8CDB8;font-size:11px;margin-bottom:6px">${d.city}</div>
             <div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${sub.color};margin-right:6px"></span>${sub.name} · ${FAM[sub.fam].name}</div>
+            ${d.mixed?'<div style="color:#F1D9A9;font-size:11px;margin-top:6px">◆ 县内多方言并存 / 混居</div>':''}
             <div style="color:#CFC5B2;font-size:11px;line-height:1.7;margin-top:6px;max-width:240px">${d.note || ''}</div>`;
         }
         const d = p.data || {};
@@ -970,6 +1006,12 @@ document.getElementById('modeSub').addEventListener('click', ()=>setMode('sub'))
 document.getElementById('showPoints').addEventListener('change', function(e){
   state.showPoints = e.target.checked;
   refresh();
+});
+document.getElementById('showMixed').addEventListener('change', function(e){
+  state.mixOnly = e.target.checked;
+  state.active = null;
+  refresh();
+  showOverview();
 });
 
 /* ================== 初始化 & 动效 ================== */

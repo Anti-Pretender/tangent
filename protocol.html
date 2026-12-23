@@ -158,7 +158,7 @@ body{background:#e8eee9;background-image:radial-gradient(circle at 10% 4%,rgba(2
       <span class="prompt-meta">Master brief · 两阶段流程 · 经济学人文风</span>
     </div>
     <div class="prompt-card">
-      <div class="prompt-label"><span>TANGENT / Writing Standard</span><span>v1.0 · 2026.12</span></div>
+      <div class="prompt-label"><span>TANGENT / Writing Standard</span><span>v1.1 · 2026.12</span></div>
       <div class="prompt-text" id="promptText">你是一位《经济学人》级别的资深主笔、研究员和数据可视化编辑。请围绕「{{研究主题}}」完成一个两阶段任务：先写出一篇完整的研究论文，再基于这篇论文制作公众号式高质量长图文 HTML。
 
 【总体文风：经济学人式】
@@ -211,6 +211,20 @@ body{background:#e8eee9;background-image:radial-gradient(circle at 10% 4%,rgba(2
 2. 再开始图文创作，并明确标注“第二阶段：基于论文的图文 HTML”。
 3. 不要跳过论文直接做 HTML；如果信息不足，先问最关键的 1—3 个问题，或在合理假设下推进并标注假设。
 
+【发布到 TANGENT 仓库】
+目标仓库：https://github.com/Anti-Pretender/tangent （公开，默认分支 main）
+1. 开工前先读仓库里的 `AGENTS.md` 和 `editorial-protocol.md`，按最新规范执行。
+2. 新增文章页：`articles/&lt;slug&gt;/index.html`（slug 用英文小写 + 连字符）。
+3. 同步更新：`index.html`（`ARTICLES` 数组，最新文章放最前；需要时在 `CATEGORIES` 加新标签；若成为最新一期，替换 `.cover-page` 与首页计数）、`data/articles.json`、`README.md`。不要删除或改动其他文章。
+4. 封面：不要再调用 AI 生图（太耗 Token），直接用纯文字排版——刊名、期号、直白标题、标签即可；已有封面保留不动。门户若需要封面图，用 HTML/CSS 纯文字版导出 `assets/covers/&lt;slug&gt;.jpg`，不要用 AI 生图。
+5. 提交到 `main` 分支，不要修改 `.github/workflows/*`；等待 GitHub Actions 的 Pages 部署完成。
+6. 自检：线上页面无控制台报错、无裂图、手机端无横向溢出、地图/图表能切换与点击；文章链接可打开。
+7. 交付：上传成功后，最终回复必须给出真实可访问的链接，不能只说“已完成”：
+   - GitHub 仓库文章页：https://github.com/Anti-Pretender/tangent/blob/main/articles/&lt;slug&gt;/index.html
+   - GitHub Pages 阅读页：https://anti-pretender.github.io/tangent/articles/&lt;slug&gt;/index.html
+   - 门户首页：https://anti-pretender.github.io/tangent/
+   如果当前环境没有仓库写权限，明确说明，并交付完整文件与更新清单，不能假装已上传。
+
 【本次输入】
 研究主题：{{主题}}
 研究范围：{{时间 / 地域 / 人群 / 学科范围，可不填}}
@@ -231,7 +245,7 @@ body{background:#e8eee9;background-image:radial-gradient(circle at 10% 4%,rgba(2
 <footer class="page-footer">
   <div class="wrap">
     <div class="footer-word">TANGENT<i aria-hidden="true"></i></div>
-    <p>Editorial Protocol · v1.0<br>Maintained by Henry · Shenzhen · 2026</p>
+    <p>Editorial Protocol · v1.1<br>Maintained by Henry · Shenzhen · 2026</p>
   </div>
 </footer>
 <div class="copied" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>

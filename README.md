@@ -22,7 +22,8 @@ AI 会按下面的流程工作：
 2. 按撰稿协议先完成研究论文，标注“第一阶段：论文完成”；
 3. 把定稿转译成单文件长图文 HTML，放到 `articles/<slug>/index.html`，封面放到 `assets/covers/`；
 4. 更新 `index.html` 的 `ARTICLES`、标签筛选、本期封面与计数，以及 `data/articles.json`；
-5. 提交到 `main` 分支，GitHub Pages 自动发布。
+5. 提交到 `main` 分支，GitHub Pages 自动发布；
+6. 给出 GitHub 文章页、GitHub Pages 阅读页和门户首页的直接链接。
 
 详细操作规范见 [`AGENTS.md`](AGENTS.md)；完整提示词见 [`editorial-protocol.md`](editorial-protocol.md) 或网页版 [`protocol.html`](protocol.html)。
 
@@ -53,7 +54,6 @@ assets/covers/<slug>-wide.jpg  # 16:9 文章头图
 | 05 | 社会人文 | 中国重男轻女现象分析：出生性别比为何降了二十年又停在半路 | [打开](articles/birth/index.html) |
 | 06 | 医学健康 | 产妇年龄的影响分析：对母亲、孩子与生育机会意味着什么 | [打开](articles/maternal-age/index.html) |
 | 07 | 科学证据 | 人种与短跑表现分析：基因、血统与训练的证据审查 | [打开](articles/race-sprint/index.html) |
-| 08 | 社会人文 | 中国奇异食物分析：怪味的边界，26 个案例与 13 个省级行政区 | [打开](articles/weird-food/index.html) |
 
 ## 本地预览
 
@@ -67,7 +67,7 @@ python3 -m http.server 8000
 ## 设计与写作原则
 
 - 标题要直白：像个人索引，点进来就知道这篇讲什么；主标题写“对象 + 分析 / 研究 / 核查”，副题补范围与问题。
-- 封面用 AI 编辑插画（无文字），标题与标签用 HTML 叠加；不用代码画 SVG 封面。
+- 封面直接用纯文字排版（标题、期号、标签、色块），不调用 AI 生图，省 Token；已有封面保留不动。
 - 门户保持简单：封面 → 标签筛选 → 横向封面文章轨道；不加专题、目录、搜索等复杂模块。
 - 每篇文章使用自己的强调色与质感，不把全站锁在同一套米色 + 朱红 + 深青。
 - 数据必须可核查，文末列来源；地图与图表注明口径与“示意 / 非精确边界”。

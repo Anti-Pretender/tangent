@@ -55,6 +55,20 @@
 2. 再开始图文创作，并明确标注“第二阶段：基于论文的图文 HTML”。
 3. 不要跳过论文直接做 HTML；如果信息不足，先问最关键的 1—3 个问题，或在合理假设下推进并标注假设。
 
+【发布到 TANGENT 仓库】
+目标仓库：https://github.com/Anti-Pretender/tangent （公开，默认分支 main）
+1. 开工前先读仓库里的 `AGENTS.md` 和 `editorial-protocol.md`，按最新规范执行。
+2. 新增文章页：`articles/<slug>/index.html`（slug 用英文小写 + 连字符）。
+3. 同步更新：`index.html`（`ARTICLES` 数组，最新文章放最前；需要时在 `CATEGORIES` 加新标签；若成为最新一期，替换 `.cover-page` 与首页计数）、`data/articles.json`、`README.md`。不要删除或改动其他文章。
+4. 封面：不要再调用 AI 生图（太耗 Token），直接用纯文字排版——刊名、期号、直白标题、标签即可；已有封面保留不动。门户若需要封面图，用 HTML/CSS 纯文字版导出 `assets/covers/<slug>.jpg`，不要用 AI 生图。
+5. 提交到 `main` 分支，不要修改 `.github/workflows/*`；等待 GitHub Actions 的 Pages 部署完成。
+6. 自检：线上页面无控制台报错、无裂图、手机端无横向溢出、地图/图表能切换与点击；文章链接可打开。
+7. 交付：上传成功后，最终回复必须给出真实可访问的链接，不能只说“已完成”：
+   - GitHub 仓库文章页：https://github.com/Anti-Pretender/tangent/blob/main/articles/<slug>/index.html
+   - GitHub Pages 阅读页：https://anti-pretender.github.io/tangent/articles/<slug>/index.html
+   - 门户首页：https://anti-pretender.github.io/tangent/
+   如果当前环境没有仓库写权限，明确说明，并交付完整文件与更新清单，不能假装已上传。
+
 【本次输入】
 研究主题：{{主题}}
 研究范围：{{时间 / 地域 / 人群 / 学科范围，可不填}}
