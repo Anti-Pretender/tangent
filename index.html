@@ -263,26 +263,26 @@ button{font:inherit;color:inherit;}
   <!-- ===== 第一屏：杂志封面页 ===== -->
   <section class="cover-page" aria-label="本期杂志封面">
     <div class="cover-copy">
-      <div class="eyebrow">第 01 期 · 本期封面 · 2026.12.23</div>
-      <h1>中国奇异<br><em>食物分析</em></h1>
-      <p class="sub">复核后 355 种地方奇食、188 个地市：一张能点开看图、每条写明“奇异点”的谱系地图</p>
-      <p class="dek">从东阳童子蛋、榕江牛瘪到广东龙虱、鳄鱼肉、沙田禾虫与潮汕鱼露：736 条逐省搜来、复核保留 355 条，每条配参考图、原报道与“奇异点”说明；臭豆腐不是粪水泡的，牛瘪不是牛屎，三吱儿是编的。</p>
+      <div class="eyebrow">第 02 期 · 本期封面 · 2026.12.25</div>
+      <h1>中国下跪<br><em>文化分析</em></h1>
+      <p class="sub">The Bending Knee — Hierarchy, written into the body</p>
+      <p class="dek">1793 年马戛尔尼拒绝磕头，十二岁男孩在日记里划掉一句话。皇帝没了，膝盖还在：祠堂、婚礼、讨薪、直播——一个姿势如何比帝国活得更久。</p>
       <div class="cover-actions">
-        <a class="read-btn" href="articles/weird-food/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
-        <span class="issue-note">Vol. I · No. 01<br>8 篇文章 · 持续更新</span>
+        <a class="read-btn" href="articles/bending-knee/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
+        <span class="issue-note">Vol. I · No. 02<br>9 篇文章 · 持续更新</span>
       </div>
     </div>
 
-    <a class="mag-cover" href="articles/weird-food/index.html" aria-label="打开本期封面故事：中国奇异食物分析">
-      <div class="type-bg" aria-hidden="true" style="--cover-a:#2c5f4f;--cover-b:#12100d"><span>味</span></div>
+    <a class="mag-cover" href="articles/bending-knee/index.html" aria-label="打开本期封面故事：中国下跪文化分析">
+      <div class="type-bg" aria-hidden="true" style="--cover-a:#a6192e;--cover-b:#1a1712"><span>跪</span></div>
       <div class="mag-top">
         <span>TANGENT</span>
-        <small>VOL. I · NO. 01<br>DEC 2026</small>
+        <small>VOL. I · NO. 02<br>DEC 2026</small>
       </div>
       <div class="mag-bottom">
         <span class="mag-kicker">封面故事 · 社会人文</span>
-        <strong>中国奇异食物分析</strong>
-        <span>355 种奇食 · 33 个省级行政区 · 188 个地市</span>
+        <strong>The Bending Knee</strong>
+        <span>中国下跪文化分析 · Hierarchy, written into the body</span>
       </div>
     </a>
   </section>
@@ -322,6 +322,15 @@ button{font:inherit;color:inherit;}
 
 <script>
 const ARTICLES = [
+  {
+    id:'bending-knee', no:'09', cat:'社会人文', catKey:'society', accent:'#a6192e',
+    main:'中国下跪文化分析', sub:'The Bending Knee — Hierarchy, written into the body',
+    title:'中国下跪文化分析｜The Bending Knee',
+    dek:'1793 年马戛尔尼拒绝磕头，十二岁男孩划掉日记里的一句话。皇帝没了，膝盖还在。',
+    date:'2026.12.25', href:'articles/bending-knee/index.html', cover:'',
+    typeGlyph:'跪', coverFrom:'#a6192e', coverTo:'#1a1712',
+    tags:'下跪 磕头 kowtow 马戛尔尼 乾隆 礼仪 奴性 鲁迅 祠堂 讨薪 婚礼 心理学 历史'
+  },
   {
     id:'weird-food', no:'08', cat:'社会人文', catKey:'society', accent:'#8a3b2a',
     main:'中国奇异食物分析', sub:'复核后 355 种地方奇食、188 个地市：一张能点开看图、每条写明“奇异点”的谱系地图',

@@ -1,8 +1,26 @@
 {
   "journal": "TANGENT",
-  "issue": "Vol. I · No. 01",
-  "updated": "2026-12-23",
+  "issue": "Vol. I · No. 02",
+  "updated": "2026-12-25",
   "articles": [
+    {
+      "id": "bending-knee",
+      "no": "09",
+      "cat": "社会人文",
+      "catKey": "society",
+      "accent": "#a6192e",
+      "main": "中国下跪文化分析",
+      "sub": "The Bending Knee — Hierarchy, written into the body",
+      "title": "中国下跪文化分析｜The Bending Knee",
+      "dek": "1793 年马戛尔尼拒绝磕头，十二岁男孩划掉日记里的一句话。皇帝没了，膝盖还在。",
+      "date": "2026.12.25",
+      "href": "articles/bending-knee/index.html",
+      "cover": "",
+      "typeGlyph": "跪",
+      "coverFrom": "#a6192e",
+      "coverTo": "#1a1712",
+      "tags": "下跪 磕头 kowtow 马戛尔尼 乾隆 礼仪 奴性 鲁迅 祠堂 讨薪 婚礼 心理学 历史"
+    },
     {
       "id": "weird-food",
       "no": "08",
