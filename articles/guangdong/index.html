@@ -259,6 +259,69 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 .footer .mark{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:.18em;color:var(--ink)}
 .footer p{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.8}
 
+
+/* ===== 历史滚动地图 ===== */
+.page{overflow:clip}
+.hm-story{margin:36px 0 6px;padding:18px 0 8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.hm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hm-kicker{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.hm-head h3{margin:4px 0 0;font-size:22px;line-height:1.35}
+.hm-badge{border:1px solid var(--ink);background:var(--ink);color:#FBF6EA;font-family:var(--sans);font-size:11.5px;line-height:1;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.2s}
+.hm-badge:hover{background:#3A342B}
+.hm-badge.playing{background:var(--accent);border-color:var(--accent)}
+.hm-grid{display:grid;grid-template-columns:272px 1fr;gap:16px;align-items:start}
+.hm-narr{display:grid;gap:8px}
+.hm-step{padding:12px 13px 11px;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid transparent;cursor:pointer;opacity:.58;transition:opacity .2s,border-color .2s,box-shadow .2s,transform .2s}
+.hm-step:hover{opacity:.85}
+.hm-step.active{opacity:1;border-left-color:var(--accent);box-shadow:0 5px 18px rgba(60,45,25,.08);transform:translateX(2px)}
+.hm-step .hm-yr{font-size:10px;letter-spacing:.1em;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.hm-step h4{font-family:var(--serif);font-size:15px;margin:3px 0 0;line-height:1.4}
+.hm-step p{font-size:12px;line-height:1.72;color:var(--muted);margin:5px 0 0}
+.hm-visual{position:sticky;top:12px;z-index:6}
+.hm-canvas-box{position:relative;border:1px solid var(--rule);background:#F1E9DA;overflow:hidden}
+#hmChart{width:100%;height:378px}
+.hm-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.08em;color:var(--muted);background:rgba(241,233,218,.85);transition:opacity .35s;pointer-events:none}
+.hm-loading.hide{opacity:0}
+.hm-key{position:absolute;left:10px;top:10px;display:flex;gap:9px;flex-wrap:wrap;background:rgba(251,248,241,.86);border:1px solid rgba(221,212,195,.8);padding:5px 7px;font-size:9.5px;color:#4F473A;line-height:1.2;z-index:4}
+.hm-key span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hm-key i{display:inline-block;width:7px;height:7px;border-radius:50%}
+.hm-cap{background:var(--paper-2);border:1px solid var(--rule);border-top:0;padding:11px 13px 12px;min-height:108px}
+.hm-cap-year{font-size:10px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.hm-cap b{display:block;font-family:var(--serif);font-size:16px;margin-top:2px;line-height:1.4}
+.hm-cap p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.hm-timeline{margin-top:10px}
+.hm-track{position:relative;height:18px}
+.hm-bar{position:absolute;left:0;right:0;top:8px;height:2px;background:#DED4C0}
+.hm-fill{position:absolute;left:0;top:8px;height:2px;background:var(--accent);width:0;transition:width .12s linear}
+.hm-dots{position:relative;display:flex;justify-content:space-between;align-items:center;height:18px}
+.hm-dot{appearance:none;border:1px solid #CBBFA8;background:var(--paper);width:8px;height:8px;border-radius:50%;padding:0;cursor:pointer;position:relative;transition:.2s}
+.hm-dot:hover{border-color:var(--ink);transform:scale(1.25)}
+.hm-dot.active{background:var(--accent);border-color:var(--accent);width:10px;height:10px;box-shadow:0 0 0 3px rgba(176,58,46,.14)}
+.hm-dot span{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:8.5px;color:#8D8474;white-space:nowrap;letter-spacing:0}
+.hm-dot.active span{color:var(--ink);font-weight:700}
+.hm-controls{display:flex;align-items:center;gap:6px;margin-top:18px}
+.hm-controls button{appearance:none;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink-2);font-family:var(--sans);font-size:12px;line-height:1;padding:5px 8px;border-radius:2px;cursor:pointer}
+.hm-controls button:hover{border-color:var(--ink);color:var(--ink)}
+.hm-controls span#hmCount{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:3px}
+.hm-hint{margin-left:auto!important;font-size:10px!important;color:#A19888!important}
+.hm-note{font-size:10.5px;line-height:1.7;color:#938A7A;margin:10px 0 0}
+@media (max-width:640px){
+  .hm-story{margin:30px -2px 4px;padding-top:14px}
+  .hm-head h3{font-size:19px}
+  .hm-badge{font-size:10.5px;padding:7px 9px}
+  .hm-grid{grid-template-columns:1fr;gap:10px}
+  .hm-visual{order:-1;top:0;background:var(--paper);padding:4px 0 0;box-shadow:0 10px 14px -12px rgba(40,30,15,.35)}
+  #hmChart{height:245px}
+  .hm-cap{min-height:96px;padding:9px 11px 10px}
+  .hm-cap b{font-size:15px}
+  .hm-cap p{font-size:12px;line-height:1.65}
+  .hm-key{left:7px;top:7px;font-size:9px;gap:7px}
+  .hm-narr{gap:7px}
+  .hm-step{padding:11px 12px 10px}
+  .hm-step p{font-size:11.5px}
+  .hm-hint{display:none}
+}
+
 /* 进入动画 */
 .reveal{opacity:1;transform:none}
 .reveal.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
@@ -352,8 +415,7 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
     <li><a href="#s07"><span>07</span>涯话：客家话藏在粤西山里</a></li>
     <li><a href="#s08"><span>08</span>湛江：四层叠加，不是「不纯的粤语」</a></li>
     <li><a href="#s09"><span>09</span>粤北：地图上最难上色的地方</a></li>
-    <li><a href="#s10"><span>10</span>历史：广东方言格局怎样形成</a></li>
-    <li><a href="#s11"><span>11</span>所以，广东到底有几种话？</a></li>
+    <li><a href="#s10"><span>10</span>所以，广东到底有几种话？</a></li>
   </ol>
 </nav>
 
@@ -428,6 +490,69 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
   </div>
 
   <p>所以，学术上描述广东方言，通常采用「系属分类」：先看它属于哪个大方言区，再看「片」「小片」，最后落到具体方言点。行政区划只能帮助定位，不能直接当作分类依据。</p>
+  <p>不过，民系和方言都不是自古如此。把时间拉长，今天这张图是地理底盘加上几轮移民、战争和行政中心移动，一层层叠出来的：粤、客、闽的大位置在唐宋已经站住，县与县之间的碎片则多是明清到近现代留下的。</p>
+
+  <p>先看地势：东边莲花山隔开潮汕闽语与梅州、惠州客家；中部青云山分北江客家与东江「本地话」；西边云开大山、云雾山、天露山盛着粤西客家；北边罗壳山分开勾漏片与广府片。人沿河谷、山口和港口走，走不过去的山，后来就成了方言边界。</p>
+
+  <div class="hm-story reveal" id="hmStory">
+    <div class="hm-head">
+      <div>
+        <div class="hm-kicker">历史地图 · 方言版图七步</div>
+        <h3>五次重排，叠成今天这张图</h3>
+      </div>
+      <button class="hm-badge" id="hmPlay" type="button" aria-label="自动播放历史地图">▶ 自动播放</button>
+    </div>
+    <div class="hm-grid">
+      <div class="hm-narr">
+        <article class="hm-step active" data-step="0" data-year="700 年以前" data-title="山海底盘" data-cap="莲花山分闽客，青云山分南北，云开大山盛客，罗壳山分勾漏与广府。河谷、山口和港口，是后来所有移民的通道。">
+          <div class="hm-yr">700 年以前</div><h4>山海底盘</h4><p>大山先划界：莲花山、青云山、云开大山、罗壳山，把广东切成几条走廊。</p>
+        </article>
+        <article class="hm-step" data-step="1" data-year="716—1276" data-title="北人越岭，粤语成型" data-cap="716 年开大庾岭路；唐宋移民沿北江入珠三角，珠玑巷南迁围垦立族。粤语在唐宋之间定型。">
+          <div class="hm-yr">716—1276</div><h4>北人越岭，粤语成型</h4><p>大庾岭路一通，北方移民顺北江入珠三角；珠玑巷南迁，围堤立村。</p>
+        </article>
+        <article class="hm-step" data-step="2" data-year="1500—1800" data-title="客家出山，大分散" data-cap="闽粤赣山区人口增长，清初迁海复界、山区租佃，把客家人推向粤中、粤北、粤西和广西。">
+          <div class="hm-yr">1500—1800</div><h4>客家出山，大分散</h4><p>人口压力加山区租佃，客家人从闽粤赣山区向粤中、粤北、粤西扩散。</p>
+        </article>
+        <article class="hm-step" data-step="3" data-year="1854—1867" data-title="土客大械斗" data-cap="咸丰四年到同治六年，13 年、17 州县卷入；战后设赤溪厅安置客民，大量客民继续西迁、南下广西和海南。">
+          <div class="hm-yr">1854—1867</div><h4>土客大械斗</h4><p>13 年、17 州县卷入；战后设赤溪厅，客家分布被打成更碎的岛。</p>
+        </article>
+        <article class="hm-step" data-step="4" data-year="唐宋—清" data-title="闽语跳海，岛链分布" data-cap="福建莆田、泉州、漳州移民沿海路南下，潮汕—海陆丰—惠博—雷州—海南，形成被粤客切开的海岸岛链。">
+          <div class="hm-yr">唐宋—清</div><h4>闽语跳海，岛链分布</h4><p>福建移民沿海路一站站南下：潮汕、海陆丰、惠博、雷州、海南。</p>
+        </article>
+        <article class="hm-step" data-step="5" data-year="1939" data-title="战时省府北迁" data-cap="1938 年广州沦陷，广东省政府先迁翁源、连县，1939 年迁韶关；战时省会带来城区粤语。不是古代广州府搬家。">
+          <div class="hm-yr">1939</div><h4>战时省府北迁</h4><p>广州沦陷后省府迁韶关，机关、商人和难民把粤语带进城区。</p>
+        </article>
+        <article class="hm-step" data-step="6" data-year="今天" data-title="七次沉积叠成此图" data-cap="珠三角红、粤北蓝加土话斜线、雷州紫、粤西蓝斑、韶关城区红点——每一块异色，都有时间。">
+          <div class="hm-yr">今天</div><h4>七次沉积叠成此图</h4><p>红、蓝、紫互相嵌套；城区是点，农村是面，移民与战争都在上面留了痕。</p>
+        </article>
+      </div>
+      <div class="hm-visual">
+        <div class="hm-canvas-box">
+          <div id="hmChart"></div>
+          <div class="hm-key"><span><i style="background:#C8553D"></i>粤语</span><span><i style="background:#2F6690"></i>客家</span><span><i style="background:#6A4C93"></i>闽语</span><span><i style="background:#8E8473"></i>其他</span></div>
+          <div class="hm-loading" id="hmLoading">加载历史地图…</div>
+        </div>
+        <div class="hm-cap" id="hmCap" aria-live="polite">
+          <div class="hm-cap-year" id="hmCapYear">700 年以前</div>
+          <b id="hmCapTitle">山海底盘</b>
+          <p id="hmCapText">莲花山分闽客，青云山分南北，云开大山盛客，罗壳山分勾漏与广府。河谷、山口和港口，是后来所有移民的通道。</p>
+        </div>
+        <div class="hm-timeline">
+          <div class="hm-track">
+            <div class="hm-bar"></div><div class="hm-fill" id="hmFill"></div>
+            <div class="hm-dots" id="hmDots"></div>
+          </div>
+          <div class="hm-controls">
+            <button id="hmPrev" type="button" aria-label="上一步">←</button>
+            <button id="hmNext" type="button" aria-label="下一步">→</button>
+            <span id="hmCount">1 / 7</span>
+            <span class="hm-hint">点年份或卡片跳转</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hm-note">动态地图为示意：路线按移民方向与主要通道简化，不是精确到村镇的边界。资料据张双庆、庄初升，刘平，广东省情网及雷州市政府等。</p>
+  </div>
 </section>
 
 <!-- ================= 03 粤语 ================= -->
@@ -461,6 +586,14 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
     <figcaption>开平自力村碉楼与稻田。四邑片分布在潭江流域，台山、开平、恩平、新会口音与广州话差别很大。<span>图 / 公开图库</span></figcaption>
   </figure>
 
+  <h3>粤语不是突然出现的</h3>
+  <p>秦汉设郡、南越国建都番禺，北方汉语先沿三江和交通线进入岭南。唐宋才是关键：716 年张九龄开大庾岭路，北江—珠玑巷—梅关成为中原入岭南的主通道；安史之乱、靖康之变又把北方移民一波波推过南岭。</p>
+  <p>到北宋元丰年间，粤语已分布在广、英、封、端、新、康、南恩、高、化等州；宋元时期，南雄珠玑巷一带的移民向南迁入珠三角，围堤造田、立族开村。语言学界一般把粤语独立成大方言的时间放在唐宋之间，和这轮移民大致对得上。今天许多珠三角宗族把祖先追溯到珠玑巷，讲的就是这段记忆——其中有真实迁徙，也有后世宗族建构的成分。</p>
+
+  <h3>广州话为什么成了代表音</h3>
+  <p>不是因为广州话最古老，而是因为广州长期是岭南的政治、商业和文化中心：秦汉南海郡治、南越国都、历代广州府治都在这里；清代一口通商，十三行把广州变成全国外贸口岸；近代粤剧、粤语报刊、电影和香港影视又把广州话辐射到整个粤语区。</p>
+  <p>标准音是权力、商业和媒体一起选出来的。台山话、阳江话、封开话、吴川话都属粤语，彼此未必能通话；把「粤语」等同于「广州话」，会漏掉另外四片。</p>
+
   <p>所以，粤语不是一个「广州话加口音」的体系，而是<b>五个并列的片</b>。把「粤语」等同于「广州话」，就像把「闽语」等同于「厦门话」——能听懂一部分，但会漏掉太多。</p>
 </section>
 
@@ -490,6 +623,17 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
   </div>
 
   <p>惠州话是其中最典型的争议点。《中国语言地图集》把它独立为客家话「惠州片」，但学界也有主张它更接近粤语、或应当独立处理的意见。这类争议不是「分错了」，而是方言接触地带本来就难划出一条干净的线。</p>
+
+  <h3>为什么客家分布这么广</h3>
+  <p>靠的不是一次大迁徙，而是持续数百年的移民链。闽粤赣交界的山区在宋元明形成客家民系后，人口不断增长；清初「迁海复界」、山区开放和租佃市场，又把客家人从嘉应州、惠州、赣南、闽西推向粤中、粤北、粤西和广西。</p>
+  <p>他们往往不去争已经开发好的平原，而是租山、垦山、种蓝靛、造纸、烧炭、开炉。平坝已有广府人或福佬人，客家人就沿山谷和丘陵找生计。这种「大分散、小集中」不是自然散开，而是移民链、租佃关系和山区生态位一起塑出来的。</p>
+  <p>所以地图上梅州、河源是连片蓝，韶关、惠州大片偏蓝，到了珠三角、粤西就变成一个个点、一块块斑。粤西涯话是同一过程的后半段：客民从粤东、粤北迁来，在粤语、闽语夹缝里落脚，和广西客家区连成一片，却带上各自的当地口音。</p>
+
+  <h3>咸同土客大械斗：把客家地图打碎的一战</h3>
+  <p>客家分布之所以碎，还有一个更剧烈的原因：咸丰同治年间的广东土客大械斗。清初以来大量客民迁入广州府、肇庆府中西部，和本地广府人争租田、争水源、争圩市；宗族、语言、风俗的隔阂在日常摩擦中越积越深。咸丰四年（1854）洪兵起义爆发，客勇应募助官镇压，借机报复；广府土民则指为「客人挟官铲土」，组织武力反制，械斗迅速扩大。</p>
+  <p>据刘平研究，械斗起于咸丰四年，止于同治六年（1867），前后 13 年；从鹤山、恩平、开平、高要起火，蔓延到高明、新兴、新宁、阳春、阳江，并波及新会、四会、罗定、东安、西宁、电白、信宜、茂名，共 17 个州县。地方志「死亡百万」有夸大，但村庄被焚、人口流散、田园荒废是实打实的。</p>
+  <p>同治六年，清政府在赤溪划定土客界线，割新宁南部设赤溪厅安置客民——这就是今天台山赤溪客家话区。大量客民被就地安插或迁往粤西、广西、海南，成为罗香林所说客家「第五次迁徙」的触发点之一。它没有消灭客家话，却把珠三角中西部的客家分布打成更碎的岛，也把一部分客民推向更远的山区。</p>
+  <p>需要说清楚：土客矛盾不是「天生仇怨」，械斗也不能解释所有客家分布。它更像一场把长期积压的土地、租佃、团练和官绅矛盾一次性引爆的战争；但在方言地图上，它确实留下一道很难抹平的断裂带。</p>
 </section>
 
 <!-- ================= 05 闽语 ================= -->
@@ -515,6 +659,11 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
   <p>1987 年版《中国语言地图集》把海丰、陆丰也放在「潮汕片」里。但后来的研究——比如洪惟仁——把粤东闽南语分成东片「潮汕话片」和西片「福佬话片」，海陆丰属西片「陆海小片」，与潮汕东片并列；惠东、博罗的闽语点则属「惠博小片」。这说明：<b>分类本身也有版本差异</b>，不是只有一套标准答案。</p>
 
   <p>雷州片的标准音是雷城话（今雷州市）。它有 -m / -p、-ŋ / -k 韵尾，没有鼻化韵，没有喉塞音韵尾；古非、敷、奉三母字文读 b- 或 h-，白读 p- 或 pʰ-。这些特征让它和潮汕话、海陆丰话区别开来。</p>
+
+  <h3>闽语为什么跳到雷州半岛</h3>
+  <p>很多人以为闽语只在潮汕，其实雷州半岛才是广东闽语的另一大块。唐宋以前，雷州半岛还是「僮瑶杂处」；唐宋以后，福建兴化（今莆田）、泉州、漳州和潮州移民陆续经海路进入，先在徐闻、海康（今雷州）、遂溪沿海落脚，再向周边扩展。苏辙在绍圣四年（1097）贬居海康时就写过：「余居海康……其耕者多闽人也。」</p>
+  <p>海路比翻山便宜。雷州半岛是从福建南下海南的中转站，闽语就沿这条海岸航线一路跳过来：潮汕—海陆丰—惠东、博罗—雷州—海南。它不是连续不断的陆地色带，而是一串被港口、盐场和渔村串起来的「岛链」；粤语和客家话占住河谷和山区，把它切成一段一段。</p>
+  <p>所以湛江的闽语不止雷州话：吴川兰石、王村港、覃巴和坡头麻斜有「东话」，电白沿海有海话、黎话，廉江有黎话；中山沙溪、大涌、三乡一带还有一块被粤语包围的中山闽语。今天湛江市区讲白话，是明代以后广府商人和行政移民覆盖在城镇上的一层「上层语言」，不能倒过来说整个雷州半岛是粤语区。</p>
 </section>
 
 <!-- ================= 06 汕尾 ================= -->
@@ -575,6 +724,10 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
 
   <p>为什么容易被忽略？因为它不在梅州那一片蓝色里，而是散落在粤西的粤语、闽语之间，像一块块被包围的「客家方言岛」。但它和梅州客家话同源、能通话，只是长期受粤语和雷州话影响，音韵、词汇都有自己的特点。</p>
 
+  <h3>粤西的「客家岛」是怎么来的</h3>
+  <p>涯话人大多是明清从粤东、粤北西迁的客民后裔。他们沿着西江、鉴江和云雾山、云开大山的山谷找地，租山垦种，在粤语和闽语已经占住的平原之间落脚。山高路远，人口又不断分流，于是形成今天信宜、廉江、电白、阳春等地一块块看似孤立的蓝斑。</p>
+  <p>咸同土客大械斗之后，又有一批客民被安插或继续西迁，进一步把这些蓝斑推向粤西、广西和海南。所以涯话不是「第四种话」，也不只是地理偶然：它和梅州客家话同源，是同一轮移民链甩在粤西山谷里的尾端。</p>
+
   <p>所以，下次听到「涯话」，不用把它当成第四种大方言——它只是客家话在粤西山区长出来的另一副面孔。</p>
 </section>
 
@@ -593,6 +746,9 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
   <p>「湛江话好像也算粤语，但又不纯。」这句话只对了一半。</p>
 
   <p>雷州半岛的汉语方言至少有四类：<b>雷州话</b>（闽语雷州片，分布在徐闻、雷州、遂溪三县市全部，以及湛江郊区、廉江、吴川、电白部分）、<b>白话</b>（粤语，主要通行于吴川、湛江市区、廉江县城关等城镇）、<b>涯话</b>（客家话，廉江、电白北部山区）、<b>海话</b>（廉江沿海的「海僚话」接近粤语；电白沿海的「海话」属闽语，同名但系属不同）。此外，电白电城还有官话方言岛「旧时正话」，使用人口约 3 万。</p>
+
+  <p>这四层不是同时出现的。主体层最早：唐宋以前雷州半岛还是「僮瑶杂处」，唐宋以后莆田、泉州、漳州移民从海路进入，先在徐闻、雷州、遂溪沿海落脚，雷州话在宋代定型。苏辙贬居海康时已经感叹「其耕者多闽人也」——说明北宋时闽语人口在半岛已经成规模。</p>
+  <p>城镇层晚得多：明代中叶以后，新会、恩平、开平商人进入湛江商埠，广府白话覆盖在城镇上；山区层则是明清客民从粤东、粤北向西迁徙的结果。先有海路的闽语底色，再有明代商埠的白话上层，最后是山区客民和官话方言岛——四层时间叠在一起，才有今天的地图。</p>
 
   <div class="layers reveal">
     <div class="layer" style="--c:#B65B8B"><div class="tag">主体层</div><div><h4>雷州话 · 闽语雷州片</h4><p>徐闻、雷州、遂溪及湛江郊区；以雷城话为标准音，又称雷话、黎话、海话。</p></div></div>
@@ -651,6 +807,12 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
     </table>
   </div>
 
+  <h3>韶关城区白话从哪来</h3>
+  <p>常听到一个说法：韶关白话是「广州府临时北迁」带来的。这句话容易误导。历史上并没有一次古代广州府治所整体迁到韶关；真正「北迁」的是抗日战争时期的广东省政府：1938 年 10 月广州沦陷，省府先撤到翁源、连县，1939 年迁到韶关，直到 1945 年才回迁广州。韶关成为战时省会，人口从数万骤增至十二万，战时高峰接近三十万，机关、商人、学校和广州难民把粤语带进城区。</p>
+  <p>但抗战不是唯一一层。更早的明清，北江—大庾岭驿道是南北贸易主干，广府商人沿北江上到韶州、南雄、乐昌，设广州会馆；清乾隆一口通商时期，韶关是北江重要的榷税关城。到了民国，粤汉铁路广韶段、株韶段又把广州和韶关拉进同一条铁路线。商路、铁路、战时省会三层叠在一起，才让韶关城区从客家话、韶州土话的底色上，长出一块粤语白话区。</p>
+  <p>这也解释了地图上的反差：韶关、曲江、乐昌的城区是一个个红色小点，周边农村却大片是客家蓝；连县还因为省府迁驻、珠三角民众北迁，一度被称为「小广州」。<b>城区是点，农村是面；点可以后来换色，面却要慢得多。</b></p>
+
+
   <p><b>潮汕内部也有「潮客双语县」。</b>揭西县属于揭阳市，但县城河婆讲客家话。揭西县人民政府的资料写得很清楚：操客家话的有河婆、上砂、五云、良田、坪上、龙潭、南山、灰寨、京溪园、五经富 10 个乡镇（街道），占全县人口 <b>57%</b>；操潮汕话的有棉湖、钱坑、金和、凤江、大溪、塔头、东园 7 个镇，占 <b>43%</b>；交界村庄的人长期毗邻而居，很多人两种都会讲。所以本图把揭西的主色改为客家话（粤台片），再用斜线标出次要的潮汕话——它不是一个被包围的客家方言岛，而是县域一分为二的双方言县。</p>
 
   <div class="table-wrap reveal">
@@ -678,74 +840,10 @@ td:first-child{font-family:var(--serif);font-weight:700;white-space:nowrap;color
   </div>
 </section>
 
-<!-- ================= 10 历史 ================= -->
+<!-- ================= 10 结语 ================= -->
 <section class="sec" id="s10">
   <div class="sec-head reveal">
-    <div class="sec-num">10 / 历史</div>
-    <h2>历史：广东方言格局是怎样形成的</h2>
-  </div>
-
-  <p class="lead">今天这张地图不是自古如此。粤、客、闽三大方言的大位置，在唐宋已经大致站定；但县与县之间那些斜线、圆点和城区里的红点，多半是明清到近现代一次次移民、战争、商贸和行政中心移动留下的。</p>
-
-  <h3>一、山海先划出四条线</h3>
-  <p>广东的语言地理，先被地形切过一刀。东边，莲花山脉把潮汕沿海的闽语区和梅州、惠州的客家山区隔开；中部，青云山脉分开北江流域的客家话和东江流域的「本地话」；西边，云开大山、云雾山、天露山是粤西客家话的主要分布地，也把高阳片、勾漏片粤语隔在两边；北边，罗壳山则成了怀集、广宁一带勾漏片粤语与清新、英德一带广府片粤语的分界。</p>
-  <p>再加上珠江水系的河网、北江—大庾岭驿道和漫长海岸线，广东不是一块「平原加山区」的简单棋盘，而是河谷、山口、港口和台地拼起来的走廊。人沿着能走的路进来，方言也沿着路扩张；走不过去的山，后来就成了两种话之间的边界。</p>
-
-  <h3>二、唐宋：三大方言各占一片生态位</h3>
-  <p>秦汉设郡、南越国建都番禺，北方汉语开始进入岭南，但人数有限，先在三江沿岸和交通线上落脚。真正改变格局的是唐宋：张九龄在开元四年（716）开凿大庾岭路，北江—珠玑巷—梅关成为中原入岭南的主通道；安史之乱、靖康之变又把一波波北方移民推过南岭。</p>
-  <p>据张双庆、庄初升的梳理，到北宋元丰年间，粤语已分布在广、英、封、端、新、康、南恩、高、化等州，客家话在南雄、循、梅、惠等州，闽语在潮、雷二州，粤北土话在韶、连二州——几大方言的大位置已经基本形成。换句话说，<b>不是先有广东人再分成三种话，而是不同时间、不同路线进来的人，在不同地形里定居，各自长成了后来的粤、客、闽。</b></p>
-  <p>其中，珠三角的粤语在宋元进一步定型：南雄珠玑巷一带的移民向南迁入珠江三角洲，围堤造田、立族开村。今天珠江三角洲许多宗族把祖先追溯到珠玑巷，讲的正是这轮宋元南迁。语言学上，一般把粤语独立成大方言的时间放在唐宋之间，和移民史的时间表大致对得上。</p>
-
-  <h3>三、明清客家：为什么分布最广</h3>
-  <p>客家话今天分布在广东除汕头外的 20 个地级市，靠的不是一次大迁徙，而是持续数百年的移民链。闽粤赣交界的山区在宋元明形成客家民系后，人口不断增长；清初「迁海复界」、山区开放和租佃市场，又把客家人从嘉应州、惠州、赣南、闽西推向粤中、粤北、粤西和广西。</p>
-  <p>他们往往不是去占已经开发好的平原，而是去租山、垦山、种蓝靛、造纸、烧炭、开炉。平坝已有广府人或福佬人，客家人就沿着山谷和丘陵找生计。这种「大分散、小集中」的分布，不是自然散开，而是移民链、租佃关系和山区生态位一起塑出来的。</p>
-  <p>所以你看地图：梅州、河源是连片的蓝；韶关、惠州大片偏蓝；到了珠三角、粤西，蓝色就变成一个个点、一块块斑。粤西的涯话也是同一过程的后半段：廉江、化州、信宜、电白、阳春等地的客民从粤东、粤北迁来，在粤语和闽语的夹缝里落脚，和广西的客家区连成一片，却因为长期接触而带上各自的当地口音。</p>
-
-  <h3>四、咸同土客大械斗：一场把方言地图打散的战争</h3>
-  <p>客家分布之所以碎，还有一个更剧烈的原因：咸丰同治年间的广东土客大械斗。清初以来，大量客民迁入广州府、肇庆府中西部，和本地广府人争租田、争水源、争圩市；宗族、语言、风俗的隔阂又在日常摩擦中越积越深。咸丰四年（1854）洪兵起义爆发，客勇应募助官镇压，借机报复；广府土民则指为「客人挟官铲土」，组织武力反制，械斗迅速扩大。</p>
-  <p>据刘平的研究，这场械斗起于咸丰四年，止于同治六年（1867），前后 13 年；从鹤山、恩平、开平、高要起火，蔓延到高明、新兴、新宁、阳春、阳江，并波及新会、四会、罗定、东安、西宁、电白、信宜、茂名，共 17 个州县。地方志里「死亡百万」的说法有夸大成分，但村庄被焚、人口流散、田园荒废是实打实的。</p>
-  <p>同治六年，清政府在赤溪一带划定土客界线，割新宁南部设赤溪厅安置客民——这就是今天台山赤溪客家话区。大量客民被就地安插或迁往粤西、广西、海南，成为罗香林所说客家「第五次迁徙」的触发点之一。它没有消灭客家话，却把珠三角中西部的客家分布打成了更碎的岛，也把一部分客民推向了更远的山区。</p>
-  <p>需要说清楚：土客矛盾不是「天生仇怨」，械斗也不能解释所有客家分布。它更像一场把长期积压的土地、租佃、团练和官绅矛盾一次性引爆的战争；但在方言地图上，它确实留下了一道很难抹平的断裂带。</p>
-
-  <h3>五、闽语为什么跳到湛江：海路、莆田移民和雷州半岛</h3>
-  <p>很多人以为闽语只在潮汕，其实雷州半岛才是广东闽语的另一大块。唐宋以前，雷州半岛还是「僮瑶杂处」；唐宋以后，福建兴化（今莆田）、泉州、漳州和广东潮州的移民陆续经海路进入，先在徐闻、海康（今雷州）、遂溪沿海落脚，再向周边扩展。苏辙在绍圣四年（1097）贬居海康时就写过：「余居海康……其耕者多闽人也。」</p>
-  <p>海路比翻山便宜。雷州半岛是从福建南下海南的中转站，闽语就沿着这条海岸航线一路跳过来：潮汕—海陆丰—惠东、博罗—雷州—海南。它不是一条连续不断的陆地色带，而是一串被港口、盐场和渔村串起来的「岛链」；粤语和客家话占住河谷与山区，把它切成一段一段。</p>
-  <p>所以湛江的闽语不止雷州话：吴川兰石、王村港、覃巴和坡头麻斜有「东话」，电白沿海有海话、黎话，廉江有黎话；中山沙溪、大涌、三乡一带还有一块被粤语包围的中山闽语。今天湛江市区讲白话，是明代以后广府商人和行政移民覆盖在城镇上的一层「上层语言」，不能倒过来说整个雷州半岛是粤语区。</p>
-
-  <h3>六、韶关城区粤语：不是「广州府北迁」，而是近代三层叠加</h3>
-  <p>关于韶关，常听到一个说法：韶关的白话是「广州府临时北迁」带来的。这句话容易误导。历史上并没有一次古代广州府治所整体迁到韶关；<b>真正「北迁」的是抗日战争时期的广东省政府</b>：1938 年 10 月广州沦陷，省府先撤到翁源、连县，1939 年迁到韶关，直到 1945 年才回迁广州。韶关成为战时省会，人口从数万骤增至十二万，战时高峰接近三十万，机关、商人、学校和广州难民把粤语带进城区。</p>
-  <p>但抗战不是唯一一层。更早的明清，北江—大庾岭驿道是南北贸易主干，广府商人沿北江上到韶州、南雄、乐昌，设广州会馆；清乾隆一口通商时期，韶关是北江重要的榷税关城。到了民国，粤汉铁路广韶段、株韶段又把广州和韶关拉进同一条铁路线。商路、铁路、战时省会三层叠在一起，才让韶关城区从客家话、韶州土话的底色上，长出一块粤语白话区。</p>
-  <p>这也解释了地图上的反差：韶关、曲江、乐昌的城区是一个个红色小点，周边农村却大片是客家蓝；连县还因为省府迁驻、珠三角民众北迁，一度被称为「小广州」。<b>城区是点，农村是面；点可以后来换色，面却要慢得多。</b></p>
-
-  <h3>七、广州话为什么成了「粤语代表音」</h3>
-  <p>粤语有五片，为什么大家一提粤语就想到广州话？不是因为广州话最古老，而是因为广州长期是岭南的政治、商业和文化中心：秦汉南海郡治、南越国都、历代广州府治都在这里；清代一口通商，十三行把广州变成全国外贸口岸；近代粤剧、粤语报刊、电影和香港影视又把广州话辐射到整个粤语区。</p>
-  <p>标准音是权力、商业和媒体一起选出来的。台山话、阳江话、封开话、吴川话都属粤语，但彼此未必能通话；把「粤语」等同于「广州话」，就像把「闽语」等同于「厦门话」——能听懂一部分，却会漏掉另外四片。</p>
-
-  <h3>八、把历史放回地图</h3>
-  <div class="table-wrap reveal">
-    <table>
-      <thead><tr><th>地图上看到的</th><th>背后的历史机制</th></tr></thead>
-      <tbody>
-        <tr><td>珠三角大片红，客家蓝点散落</td><td>宋元珠玑巷移民奠定粤语主体；明清客民垦山迁入；咸同土客械斗后进一步碎裂</td></tr>
-        <tr><td>粤北城区红点、农村蓝面、土话斜线</td><td>韶州土话是更早的土著层；明清北江商路、粤汉铁路与抗战省会带来城区白话；客家从赣南、闽西、粤东进入</td></tr>
-        <tr><td>雷州半岛大片紫，湛江市区一块红</td><td>唐宋闽人经海路入雷州，雷州话定型；明代以后广府商人、行政移民覆盖城镇</td></tr>
-        <tr><td>粤西沿海一块块蓝，夹在红、紫之间</td><td>明清客家西迁；土客械斗后安插与再迁徙；山地租佃让涯话在粤语、闽语之间落脚</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="quote reveal">
-    方言地图不是族谱，<br>是移民、战争和口岸一层层留下的地层。
-    <small>——所以，地图上的每一块异色，都有时间</small>
-  </div>
-
-  <p>当然，历史解释也有边界：珠玑巷叙事有宗族建构的成分，「死亡百万」是当时人的惊骇之词，方言边界也不等于族群边界。我们能确定的是，广东今天的方言格局不是某一个事件造成的，而是<b>地理底盘、长期移民、几次战争和近现代行政商业中心</b>叠加的结果。地图上每一块颜色，都是这段时间表上的一次沉积。</p>
-</section>
-
-<!-- ================= 11 结语 ================= -->
-<section class="sec" id="s11">
-  <div class="sec-head reveal">
-    <div class="sec-num">11 / 结语</div>
+    <div class="sec-num">10 / 结语</div>
     <h2>所以，广东到底有几种话？</h2>
   </div>
 
@@ -1335,5 +1433,292 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 <a href="../../index.html" aria-label="返回 TANGENT 首页" style="position:fixed;left:16px;bottom:16px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;background:#1c1a16;color:#f2ecdf;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:.08em;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.22);">← TANGENT</a>
+
+<script>
+/* ================= 历史地图：路线 + 时间轴 ================= */
+(function(){
+  const chartEl=document.getElementById('hmChart');
+  if(!chartEl || !window.echarts) return;
+  let mapInfo=echarts.getMap('gd');
+  if(!mapInfo || !mapInfo.geoJSON){
+    try{
+      const geoEl=document.getElementById('geo-data');
+      const geo=JSON.parse(geoEl.textContent);
+      echarts.registerMap('gd',geo);
+      mapInfo={geoJSON:geo};
+    }catch(e){}
+  }
+  if(!mapInfo || !mapInfo.geoJSON){ document.getElementById('hmLoading').textContent='地图资源加载失败'; return; }
+  const features=mapInfo.geoJSON.features;
+  const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const P={
+    '大庾岭':[114.28,25.32],'南雄':[114.35,25.12],'韶关':[113.60,24.81],
+    '广州':[113.26,23.13],'清远':[113.05,23.70],'肇庆':[112.47,23.05],'江门':[113.08,22.58],
+    '梅州':[116.12,24.30],'河源':[114.70,23.74],'惠州':[114.40,23.10],'鹤山':[112.96,22.77],
+    '阳江':[111.98,21.86],'高州':[110.85,21.92],'信宜':[110.95,22.35],'廉江':[110.28,21.60],'桂东':[110.25,22.55],
+    '恩平':[112.30,22.18],'开平':[112.68,22.38],'高要':[112.46,23.03],'高明':[112.89,22.90],
+    '新兴':[112.23,22.70],'台山':[112.79,22.25],'阳春':[111.79,22.17],'新会':[113.03,22.52],
+    '四会':[112.73,23.33],'罗定':[111.57,22.77],'云浮':[112.04,22.93],'郁南':[111.53,23.23],
+    '电白':[111.00,21.50],'茂名':[110.92,21.66],'赤溪':[112.98,22.02],
+    '潮州':[116.62,23.66],'汕头':[116.68,23.35],'揭阳':[116.37,23.55],'惠来':[116.30,23.02],
+    '汕尾':[115.38,22.79],'海丰':[115.30,22.95],'陆丰':[115.65,22.95],'惠东':[114.72,22.98],
+    '博罗':[114.29,23.17],'徐闻':[110.20,20.33],'雷州':[110.10,20.91],'遂溪':[110.25,21.38],
+    '麻斜':[110.43,21.20],'吴川':[110.78,21.44],'中山':[113.39,22.52],
+    '翁源':[114.13,24.35],'连州':[112.38,24.78]
+  };
+  const YEARS=['700前','唐宋','明清','1854','闽海','1939','今天'];
+  const STEPS=Array.from(document.querySelectorAll('.hm-step'));
+  const N=STEPS.length;
+
+  const subColor={gf:'#C8553D',sy:'#E38B55',gy:'#E5B04A',gl:'#A98432',wh:'#8E4B32',yt:'#2F6690',yz:'#3A7CA5',hz:'#4C8DAE',yb:'#5B9BB8',ya:'#2F6690',cs:'#6A4C93',fl:'#8D6AB8',lz:'#B65B8B'};
+  function modernRegions(){
+    return features.map(f=>({name:f.properties.name,itemStyle:{areaColor:subColor[f.properties.sub]||'#8E8473'}}));
+  }
+  const WAR_NAMES=['鹤山市','恩平市','开平市','高要区','高明区','新兴县','台山市','江城区','阳东区','阳西县','阳春市','新会区','四会市','罗定市','云城区','云安区','郁南县','电白区','信宜市','茂南区'];
+  const SHAO_NAMES=['武江区','浈江区','曲江区'];
+
+  function pin(name,xy,size,label,color,pos){
+    return {name:name,value:[xy[0],xy[1],size||8],itemStyle:{color:color||'#B03A2E',borderColor:'#FBF8F1',borderWidth:1.2},
+      label:{show:!!label,formatter:name,position:pos||'right',fontSize:9,color:'#2B261E',backgroundColor:'rgba(251,248,241,.82)',padding:[1,3],borderRadius:2,lineHeight:12}};
+  }
+  function line(name,coords,color,width,dashed,curve){
+    return {name:name,coords:coords,lineStyle:{color:color||'#B03A2E',width:width||2.2,type:dashed?'dashed':'solid',opacity:.88,curveness:curve===undefined?.18:curve}};
+  }
+  function warRegions(){
+    return WAR_NAMES.map(n=>({name:n,itemStyle:{areaColor:'#EBC3AA',borderColor:'#C88E6E'}}));
+  }
+  function shaoRegions(){
+    return SHAO_NAMES.map(n=>({name:n,itemStyle:{areaColor:'#E9B49C',borderColor:'#C56B51'}}))
+      .concat(['翁源县','连州市'].map(n=>({name:n,itemStyle:{areaColor:'#F0D9B8',borderColor:'#C9A25E'}})));
+  }
+
+  const CONFIG=[
+    function(){ return {
+      color:'#8A6F4D',
+      hills:[['莲花山',[115.65,23.75]],['青云山',[113.95,24.25]],['云开大山',[111.35,22.55]],['罗壳山',[112.35,23.95]],['大庾岭',[114.28,25.30]]]
+    };},
+    function(){ return {
+      color:'#C8553D',
+      lines:[
+        line('大庾岭—南雄—韶关—广州',[P['大庾岭'],P['南雄'],P['韶关'],P['广州']],'#C8553D',2.8,false,.12),
+        line('韶关—肇庆',[P['韶关'],P['清远'],P['肇庆']],'#D06A4E',1.8,false,.22),
+        line('广州—江门',[P['广州'],P['江门']],'#D06A4E',1.7,false,.18)
+      ],
+      pins:[
+        pin('大庾岭',P['大庾岭'],8,true,'#8A6F4D','right'),
+        pin('南雄·珠玑巷',P['南雄'],10,true,'#C8553D','right'),
+        pin('韶关',P['韶关'],8,true,'#C8553D','right'),
+        pin('广州',P['广州'],10,true,'#C8553D','right'),
+        pin('肇庆',P['肇庆'],7,true,'#C8553D','right')
+      ]
+    };},
+    function(){ return {
+      color:'#2F6690',
+      lines:[
+        line('梅州→惠州',[P['梅州'],P['河源'],P['惠州']],'#2F6690',2.6,false,.16),
+        line('梅州→韶关',[P['梅州'],P['韶关']],'#2F6690',2.0,false,.22),
+        line('赣南→韶关',[[114.92,25.30],P['韶关']],'#3B7FA8',2.0,false,.12),
+        line('惠州→鹤山',[P['惠州'],P['广州'],P['鹤山']],'#3B7FA8',1.8,false,.2),
+        line('鹤山→阳江→信宜',[P['鹤山'],P['开平'],P['阳江'],P['高州'],P['信宜']],'#2F6690',2.0,false,.14),
+        line('惠州→廉江→桂东',[P['惠州'],P['广州'],P['阳江'],P['高州'],P['廉江'],P['桂东']],'#3B7FA8',1.8,false,.17)
+      ],
+      pins:[
+        pin('梅州',P['梅州'],11,true,'#2F6690','right'),
+        pin('河源',P['河源'],8,true,'#2F6690','right'),
+        pin('惠州',P['惠州'],9,true,'#2F6690','right'),
+        pin('韶关',P['韶关'],8,true,'#2F6690','right'),
+        pin('鹤山',P['鹤山'],7,true,'#3B7FA8','right'),
+        pin('信宜',P['信宜'],7,true,'#2F6690','right'),
+        pin('廉江',P['廉江'],7,true,'#2F6690','right')
+      ]
+    };},
+    function(){
+      const pts=[['鹤山',P['鹤山'],9,true],['恩平',P['恩平'],7,false],['开平',P['开平'],7,false],['高要',P['高要'],7,false],['高明',P['高明'],7,false],['新兴',P['新兴'],7,false],['台山',P['台山'],7,false],['阳江',P['阳江'],7,false],['阳春',P['阳春'],7,false],['新会',P['新会'],7,false],['四会',P['四会'],7,false],['罗定',P['罗定'],7,false],['云浮',P['云浮'],7,false],['郁南',P['郁南'],7,false],['电白',P['电白'],7,true],['信宜',P['信宜'],7,true],['茂名',P['茂名'],7,false]];
+      return {
+        color:'#B84A32',
+        regions:warRegions(),
+        lines:[
+          line('鹤山→开平→恩平→阳江',[P['鹤山'],P['开平'],P['恩平'],P['阳江']],'#B84A32',2.2,false,.14),
+          line('鹤山→高要→云浮→罗定→郁南',[P['鹤山'],P['高要'],P['云浮'],P['罗定'],P['郁南']],'#B84A32',2.0,false,.16),
+          line('鹤山→高明→新兴→电白',[P['鹤山'],P['高明'],P['新兴'],P['电白']],'#B84A32',2.0,false,.18),
+          line('开平→新会→台山→赤溪',[P['开平'],P['新会'],P['台山'],P['赤溪']],'#B84A32',1.8,false,.13),
+          line('罗定→信宜→茂名',[P['罗定'],P['信宜'],P['茂名']],'#B84A32',1.8,false,.15)
+        ],
+        star:pin('赤溪厅',P['赤溪'],15,true,'#E2A33A','bottom'),
+        ripple:pts.map(([n,xy,sz,lb])=>pin(n,xy,sz,lb,'#C8553D'))
+      };
+    },
+    function(){
+      const purple='#6A4C93', pink='#B65B8B';
+      return {
+        color:purple,
+        lines:[
+          line('福建→潮汕',[[117.06,23.68],P['汕头']],purple,2.2,false,.12),
+          line('汕头→揭阳',[P['汕头'],P['揭阳']],purple,1.7,false,.1),
+          line('汕头→惠来→汕尾',[P['汕头'],P['惠来'],P['汕尾']],purple,2.4,false,.12),
+          line('汕尾→海丰→惠东',[P['汕尾'],P['海丰'],P['惠东']],purple,2.4,false,.13),
+          line('惠东→博罗',[P['惠东'],P['博罗']],purple,2.4,false,.08),
+          line('博罗→中山',[P['博罗'],P['中山']],purple,2.1,false,.1),
+          line('中山→阳江',[P['中山'],P['阳江']],purple,2.4,false,.1),
+          line('阳江→茂名',[P['阳江'],P['茂名']],purple,2.4,false,.08),
+          line('茂名→雷州',[P['茂名'],P['麻斜'],P['雷州']],purple,2.4,false,.1),
+          line('雷州→徐闻',[P['雷州'],P['徐闻']],purple,2.2,false,.06)
+        ],
+        pins:[
+          pin('潮汕',P['汕头'],10,true,purple,'right'),
+          pin('海陆丰',P['海丰'],9,true,purple,'right'),
+          pin('惠博',P['博罗'],9,true,purple,'right'),
+          pin('雷州',P['雷州'],10,true,pink,'right'),
+          pin('徐闻',P['徐闻'],8,true,pink,'right'),
+          pin('中山闽语',P['中山'],8,true,purple,'right'),
+          pin('吴川',P['吴川'],5,false,purple),
+          pin('电白',P['电白'],5,false,purple),
+          pin('湛江麻斜',P['麻斜'],6,false,pink),
+          pin('遂溪',P['遂溪'],5,false,pink),
+          pin('惠东',P['惠东'],5,false,purple),
+          pin('陆丰',P['陆丰'],5,false,purple),
+          pin('揭阳',P['揭阳'],5,false,purple)
+        ]
+      };
+    },
+    function(){ return {
+      color:'#C8553D',
+      regions:shaoRegions(),
+      lines:[
+        line('1938 西撤：广州→翁源→连县',[P['广州'],P['翁源'],P['连州']],'#8B6B4A',2.0,true,.18),
+        line('1939 迁韶关',[P['连州'],P['韶关']],'#C8553D',2.8,false,.18),
+        line('北江商路 / 粤汉铁路',[P['广州'],P['清远'],P['韶关']],'#A39780',1.6,true,.08)
+      ],
+      pins:[
+        pin('广州',P['广州'],9,true,'#8B6B4A','right'),
+        pin('翁源',P['翁源'],7,true,'#8B6B4A','right'),
+        pin('连县（小广州）',P['连州'],8,true,'#C9A25E','left'),
+        pin('韶关·战时省会',P['韶关'],11,true,'#C8553D','right')
+      ]
+    };},
+    function(){ return { color:'#B03A2E', regions:modernRegions() }; }
+  ];
+
+  const baseGeo={
+    map:'gd', roam:false, silent:true, aspectScale:0.78,
+    layoutCenter:['50%','50%'], layoutSize:'106%',
+    itemStyle:{areaColor:'#F1E9DA',borderColor:'#CDBFA8',borderWidth:.55},
+    emphasis:{disabled:true}, select:{disabled:true}, regions:[]
+  };
+
+  function buildOption(i){
+    const cfg=CONFIG[i]();
+    return {
+      animationDuration:650, animationDurationUpdate:450, tooltip:{show:false},
+      geo:Object.assign({},baseGeo,{regions:cfg.regions||[]}),
+      series:[
+        {id:'hmHills',type:'scatter',coordinateSystem:'geo',zlevel:3,symbol:'triangle',symbolSize:11,
+          itemStyle:{color:'#8A6F4D',opacity:.9},
+          label:{show:true,position:'bottom',formatter:function(p){return p.name;},fontSize:9,color:'#6B5640',backgroundColor:'rgba(241,233,218,.82)',padding:[1,3],borderRadius:2},
+          data:(cfg.hills||[]).map(function(h){return {name:h[0],value:h[1]};})},
+        {id:'hmLines',type:'lines',coordinateSystem:'geo',zlevel:4,
+          effect:{show:!reduceMotion,period:3.2,trailLength:.35,symbol:'arrow',symbolSize:6,color:cfg.color||'#B03A2E'},
+          lineStyle:{width:2.2,opacity:.88,curveness:.18},
+          data:cfg.lines||[]},
+        {id:'hmPins',type:'scatter',coordinateSystem:'geo',zlevel:5,symbol:'circle',
+          symbolSize:function(v){return v[2]||8;},data:cfg.pins||[]},
+        {id:'hmStar',type:'scatter',coordinateSystem:'geo',zlevel:9,symbol:'diamond',symbolSize:15,
+          itemStyle:{color:'#E2A33A',borderColor:'#FBF8F1',borderWidth:1.2},
+          label:{show:true,position:'bottom',formatter:'赤溪厅',fontSize:9,color:'#2B261E',backgroundColor:'rgba(251,248,241,.86)',padding:[1,3],borderRadius:2},
+          data:cfg.star?[cfg.star]:[]},
+        {id:'hmRipple',type:'effectScatter',coordinateSystem:'geo',zlevel:6,showEffectOn:'render',
+          rippleEffect:{scale:3.2,brushType:'stroke'},symbolSize:function(v){return v[2]||8;},data:cfg.ripple||[]}
+      ]
+    };
+  }
+
+  let chart,cur=-1,playing=false,raf=0,stepStart=0,autoStarted=false,userPaused=false;
+  const playBtn=document.getElementById('hmPlay');
+  const fill=document.getElementById('hmFill');
+  const dots=document.getElementById('hmDots');
+  const count=document.getElementById('hmCount');
+  const capYear=document.getElementById('hmCapYear');
+  const capTitle=document.getElementById('hmCapTitle');
+  const capText=document.getElementById('hmCapText');
+  const loading=document.getElementById('hmLoading');
+  const STEP_MS=4200;
+
+  chart=echarts.init(chartEl,null,{renderer:'canvas'});
+  STEPS.forEach(function(card,i){
+    const b=document.createElement('button');
+    b.type='button'; b.className='hm-dot'; b.title=card.dataset.title;
+    b.setAttribute('aria-label','跳到 '+card.dataset.title);
+    b.innerHTML='<span>'+YEARS[i]+'</span>';
+    b.addEventListener('click',function(){ pause(false); setStep(i); });
+    dots.appendChild(b);
+  });
+  const dotEls=Array.from(dots.children);
+
+  function applyStep(i){
+    const card=STEPS[i];
+    STEPS.forEach(function(c,j){ c.classList.toggle('active',j===i); });
+    dotEls.forEach(function(d,j){ d.classList.toggle('active',j===i); });
+    capYear.textContent=card.dataset.year;
+    capTitle.textContent=card.dataset.title;
+    capText.textContent=card.dataset.cap;
+    count.textContent=(i+1)+' / '+N;
+    chart.setOption(buildOption(i),true);
+  }
+  function setStep(i,fromPlay){
+    cur=(i+N)%N;
+    applyStep(cur);
+    if(!fromPlay) stepStart=performance.now();
+  }
+  function tick(t){
+    if(!playing) return;
+    if(!stepStart) stepStart=t;
+    const frac=(t-stepStart)/STEP_MS;
+    fill.style.width=Math.min(100,((cur+Math.min(frac,1))/N)*100)+'%';
+    if(frac>=1){
+      setStep(cur+1,true);
+      stepStart=t;
+      fill.style.width=((cur)/N*100)+'%';
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  function startPlay(){
+    if(playing) return;
+    playing=true; userPaused=false; stepStart=0;
+    playBtn.textContent='⏸ 暂停'; playBtn.classList.add('playing');
+    raf=requestAnimationFrame(tick);
+  }
+  function pause(byScroll){
+    if(!playing) return;
+    playing=false; cancelAnimationFrame(raf);
+    playBtn.textContent='▶ 自动播放'; playBtn.classList.remove('playing');
+    if(!byScroll) userPaused=true;
+  }
+
+  playBtn.addEventListener('click',function(){ if(playing){ pause(false); } else { userPaused=false; startPlay(); } });
+  document.getElementById('hmPrev').addEventListener('click',function(){ pause(false); setStep(cur-1); });
+  document.getElementById('hmNext').addEventListener('click',function(){ pause(false); setStep(cur+1); });
+  STEPS.forEach(function(card,i){ card.addEventListener('click',function(){ pause(false); setStep(i); }); });
+
+  setStep(0);
+  loading.classList.add('hide');
+  window.addEventListener('resize',function(){ if(chart) chart.resize(); });
+
+  const story=document.getElementById('hmStory');
+  if(story && 'IntersectionObserver' in window){
+    const vio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          if(!reduceMotion && !userPaused && !playing && ( !autoStarted || true )){
+            autoStarted=true;
+            setTimeout(function(){ if(!userPaused && !playing) startPlay(); },700);
+          }
+        } else if(playing){ pause(true); }
+      });
+    },{threshold:0.35});
+    vio.observe(story);
+  }
+})();
+</script>
 </body>
 </html>
