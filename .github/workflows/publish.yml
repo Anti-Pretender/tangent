@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 with the v9 article and refreshed portal card.
+# Redeployed 2026-12-26 with the v10 article and taste-geography chapter.
