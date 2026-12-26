@@ -43,10 +43,11 @@ assets/covers/<slug>-wide.jpg  # 16:9 文章头图
 .github/workflows/publish.yml  # GitHub Pages 自动部署
 ```
 
-## 现有文章（第 02 期 · 2026-12-25）
+## 现有文章（第 03 期 · 2026-12-26）
 
 | # | 标签 | 标题 | 链接 |
 | --- | --- | --- | --- |
+| 10 | 历史地理 | 中国南北政治命运分析：为什么统一总由北方发起？ | [打开](articles/north-south-politics/index.html) |
 | 09 | 社会人文 | 中国下跪文化分析｜The Bending Knee | [阅读](https://anti-pretender.github.io/tangent/articles/bending-knee/index.html) |
 | 01 | 地理与语言 | 广东方言分析：粤语、客家话、潮汕话与 124 个县级方言区 | [打开](articles/guangdong/index.html) |
 | 02 | 地理与语言 | 广东人下南洋路线分析：广府、客家、闽南的三条出海路线 | [打开](articles/down-south/index.html) |
