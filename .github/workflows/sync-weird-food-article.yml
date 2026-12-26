@@ -21,15 +21,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch updated weird-food article
         run: |
-          curl -fsSL --retry 3 -o articles/weird-food/index.html "https://aka.doubaocdn.com/s/Fnx9t78fLM"
+          curl -fsSL --retry 3 -o articles/weird-food/index.html "https://aka.doubaocdn.com/s/F2hY6xtSy5"
           test -s articles/weird-food/index.html
           wc -c articles/weird-food/index.html
-          grep -q '锚点第 1 名' articles/weird-food/index.html
+          grep -q '入口之前，先承认恶心' articles/weird-food/index.html
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add articles/weird-food/index.html
           git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "chore: update weird-food article (v8 calibrated ranking)"
+          git commit -m "chore: update weird-food longform (v9 article rewrite)"
           git push
