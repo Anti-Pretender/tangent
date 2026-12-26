@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 with weird-food v11 final, 12 unique real photographs, no AI illustrations.
+# Redeployed 2026-12-26 with weird-food v11.1 self-review: 35 negative-contrast lines rewritten, tourist leak removed.
