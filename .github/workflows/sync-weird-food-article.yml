@@ -21,17 +21,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch updated weird-food article
         run: |
-          curl -fsSL --retry 3 -o articles/weird-food/index.html "https://aka.doubaocdn.com/s/eR8gME3lqC"
+          curl -fsSL --retry 3 -o articles/weird-food/index.html "https://aka.doubaocdn.com/s/hw1ZbRN2oE"
           test -s articles/weird-food/index.html
           wc -c articles/weird-food/index.html
           grep -q '为什么偏偏在这里：盐、酸、海与码头' articles/weird-food/index.html
           grep -q 'v11 全篇重写版' articles/weird-food/index.html
+          grep -q '六个现场' articles/weird-food/index.html
       - name: Commit article
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add articles/weird-food/index.html
-          git diff --cached --quiet && echo "no article change" || git commit -m "chore: update weird-food longform (v11 full rewrite)"
+          git diff --cached --quiet && echo "no article change" || git commit -m "chore: update weird-food longform (v11 final photo set)"
       - name: Refresh portal card
         run: |
           python3 -c 'from pathlib import Path; p=Path("index.html"); s=p.read_text(encoding="utf-8"); s=s.replace("754 种地方奇食：从尿、胃内容物、生血到发酵、胚胎与虫形；新增盐、码头、牧区与迁徙如何塑造地方口味","754 种地方奇食：从尿锅、牛瘪到酸汤、卤煮，一本入口前的生理账"); s=s.replace("中国奇异食物分析｜754 种地方奇食的恶心解剖与口味地理","中国奇异食物分析｜754 种地方奇食的味觉边界"); s=s.replace("童子尿蛋就是尿煮蛋，牛瘪是瘤胃内容物，三吱儿虽无实据却排到全国第 1。754 条逐一标出系数，也追问盐价、山水、码头与迁徙怎样把一种口味留在某个地方。","永春的尿锅、东阳的尿蛋、黔东南的牛瘪；臭豆腐、臭鳜鱼、螺蛳粉；卤煮、火锅与码头。754 条逐一标出系数，也追问盐、山水、迁徙与生计怎样把一种口味留在某个地方。"); p.write_text(s, encoding="utf-8")'
