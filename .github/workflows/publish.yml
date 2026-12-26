@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 after the calibrated weird-food article sync.
+# Redeployed 2026-12-26 after the v9 weird-food article rewrite.
