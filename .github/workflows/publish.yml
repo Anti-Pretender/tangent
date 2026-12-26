@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 with the v10 article and taste-geography chapter.
+# Redeployed 2026-12-26 with the v11 full rewrite, new photo essay and 6 real photographs.
