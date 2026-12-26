@@ -1,8 +1,26 @@
 {
   "journal": "TANGENT",
-  "issue": "Vol. I · No. 02",
-  "updated": "2026-12-25",
+  "issue": "Vol. I · No. 03",
+  "updated": "2026-12-26",
   "articles": [
+    {
+      "id": "north-south-politics",
+      "no": "10",
+      "cat": "历史地理",
+      "catKey": "history",
+      "accent": "#3d6685",
+      "main": "中国南北政治命运分析",
+      "sub": "为什么统一总由北方发起？65 个政权、九次统一与七个文明的比较",
+      "title": "中国南北政治命运分析｜为什么统一总由北方发起？",
+      "dek": "前 221 年，秦军从关中出发。此后两千一百年，九次大统一有八次自北向南；南方政权却并不短命。真正决定方向的，不是“南方人不能打”，而是核心区、单向威胁与一套锁定两千年的统一模板。",
+      "date": "2026.12.26",
+      "href": "articles/north-south-politics/index.html",
+      "cover": "",
+      "typeGlyph": "势",
+      "coverFrom": "#27455c",
+      "coverTo": "#0c1721",
+      "tags": "南北 统一 历史地理 大一统 战争 国家形成 秦岭淮河 北方 南方 核心区 草原 政治 历史"
+    },
     {
       "id": "bending-knee",
       "no": "09",
