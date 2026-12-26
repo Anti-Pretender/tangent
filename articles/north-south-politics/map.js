@@ -19,7 +19,7 @@
   // 若加载失败，则同源复用站内《广东人下南洋路线分析》中已内嵌的底图数据。
   async function loadGeos(){
     try{
-      var r=await fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json',{cache:'force-cache'});
+      var r=await fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json',{cache:'force-cache',referrerPolicy:'no-referrer'});
       if(!r.ok) throw new Error('map data HTTP '+r.status);
       var fc=await r.json(), fs=fc.features||[];
       var mainFs=fs.filter(function(f){return f.properties&&f.properties.name;});
