@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 with the v11 full rewrite, new photo essay and 6 real photographs.
+# Redeployed 2026-12-26 with weird-food v11 final, 12 unique real photographs, no AI illustrations.
