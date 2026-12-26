@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 after the v9 weird-food article rewrite.
+# Redeployed 2026-12-26 with the v9 article and refreshed portal card.
