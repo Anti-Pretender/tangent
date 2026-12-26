@@ -76,4 +76,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# Redeployed 2026-12-26 with weird-food v11.2: 苦肠水/撒撇 family re-audited; 撒撇 25→92, 苦撒 80→94.
+# Redeployed 2026-12-26 with weird-food v12 full rewrite: new longform prose, no score narration, no negative-contrast tics.
