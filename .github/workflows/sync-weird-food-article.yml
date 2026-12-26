@@ -25,11 +25,16 @@ jobs:
           test -s articles/weird-food/index.html
           wc -c articles/weird-food/index.html
           grep -q '入口之前，先承认恶心' articles/weird-food/index.html
-      - name: Commit
+      - name: Commit article
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add articles/weird-food/index.html
-          git diff --cached --quiet && echo "no change" && exit 0
-          git commit -m "chore: update weird-food longform (v9 article rewrite)"
-          git push
+          git diff --cached --quiet && echo "no article change" || git commit -m "chore: update weird-food longform (v9 article rewrite)"
+      - name: Refresh portal card
+        run: |
+          python3 -c 'from pathlib import Path; p=Path("index.html"); s=p.read_text(encoding="utf-8"); s=s.replace("754 种地方奇食、198 个地市：从臭、酸、生、虫、下水五条线索，看懂中国胃口的边界","754 种地方奇食：从尿、胃内容物、生血到发酵、胚胎与虫形，拆开恶心从哪来，以及人为什么还是照吃"); s=s.replace("中国奇异食物分析｜754 种地方奇食与五条味觉路线","中国奇异食物分析｜754 种地方奇食的恶心解剖"); s=s.replace("臭豆腐不是粪水泡的，牛瘪不是牛屎，三吱儿是编的。754 条里，南方为何在臭、酸、生上更密？广东为何总背“什么都吃”的锅？","童子尿蛋就是尿煮蛋，牛瘪是瘤胃内容物，三吱儿虽无实据却排到全国第 1。754 条逐一标出系数，解释原料、气味、形态与名声怎样越过边界。"); s=s.replace("date:\x272026.12.23\x27, href:\x27articles/weird-food/index.html\x27","date:\x272026.12.26\x27, href:\x27articles/weird-food/index.html\x27"); p.write_text(s, encoding="utf-8")'
+          git add index.html
+          git diff --cached --quiet && echo "no portal change" || git commit -m "chore: update weird-food card on portal"
+      - name: Push changes
+        run: git push
