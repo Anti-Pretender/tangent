@@ -1,8 +1,26 @@
 {
   "journal": "TANGENT",
-  "issue": "Vol. I · No. 03",
+  "issue": "Vol. I · No. 04",
   "updated": "2026-12-26",
   "articles": [
+    {
+      "id": "autism-asd",
+      "no": "11",
+      "cat": "医学健康",
+      "catKey": "health",
+      "accent": "#5e3d91",
+      "main": "自闭症谱系障碍分析",
+      "sub": "从 1/150 到 1/31：为什么「被看见」不等于「大流行」？",
+      "title": "自闭症谱系障碍分析｜从 1/150 到 1/31，为什么「被看见」不等于「大流行」",
+      "dek": "每 31 个美国 8 岁儿童就有 1 个被诊断为自闭症谱系障碍。遗传度 80.8%、疫苗已被排除、预期寿命短 13.8 年、就业率 31%——先把「看见更多」与「病得更多」分开，再谈干预与支持。",
+      "date": "2026.12.26",
+      "href": "articles/autism-asd/index.html",
+      "cover": "",
+      "typeGlyph": "谱",
+      "coverFrom": "#33265f",
+      "coverTo": "#0c0d1e",
+      "tags": "自闭症 孤独症 ASD 神经发育 谱系 遗传度 流行病学 疫苗 共病 神经多样性 医学 健康 证据"
+    },
     {
       "id": "north-south-politics",
       "no": "10",

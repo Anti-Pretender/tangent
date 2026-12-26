@@ -43,10 +43,11 @@ assets/covers/<slug>-wide.jpg  # 16:9 文章头图
 .github/workflows/publish.yml  # GitHub Pages 自动部署
 ```
 
-## 现有文章（第 03 期 · 2026-12-26）
+## 现有文章（第 04 期 · 2026-12-26）
 
 | # | 标签 | 标题 | 链接 |
 | --- | --- | --- | --- |
+| 11 | 医学健康 | 自闭症谱系障碍分析：从 1/150 到 1/31，为什么「被看见」不等于「大流行」？ | [打开](articles/autism-asd/index.html) |
 | 10 | 历史地理 | 中国南北政治命运分析：为什么统一总由北方发起？ | [打开](articles/north-south-politics/index.html) |
 | 09 | 社会人文 | 中国下跪文化分析｜The Bending Knee | [阅读](https://anti-pretender.github.io/tangent/articles/bending-knee/index.html) |
 | 01 | 地理与语言 | 广东方言分析：粤语、客家话、潮汕话与 124 个县级方言区 | [打开](articles/guangdong/index.html) |
