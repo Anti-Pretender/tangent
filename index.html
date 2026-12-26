@@ -73,6 +73,7 @@ button{font:inherit;color:inherit;}
   line-height:.98;letter-spacing:-.05em;
 }
 .cover-copy h1 em{font-style:normal;color:var(--red);}
+.cover-copy h1.long-title{font-size:clamp(46px,6.1vw,86px);line-height:1.04;letter-spacing:-.045em;}
 .cover-copy .sub{
   margin:0 0 18px;font-size:clamp(19px,1.9vw,25px);font-weight:600;
   line-height:1.45;letter-spacing:-.015em;max-width:22em;
@@ -229,6 +230,7 @@ button{font:inherit;color:inherit;}
   .masthead nav{gap:10px;font-size:10.5px;}
   .cover-page{padding:28px 18px 56px;}
   .cover-copy h1{font-size:clamp(52px,16vw,74px);}
+  .cover-copy h1.long-title{font-size:clamp(40px,13vw,58px);}
   .cover-copy .sub{font-size:19px;}
   .cover-copy .dek{font-size:15px;}
   .mag-bottom{padding:18px 18px 20px;}
@@ -263,26 +265,26 @@ button{font:inherit;color:inherit;}
   <!-- ===== 第一屏：杂志封面页 ===== -->
   <section class="cover-page" aria-label="本期杂志封面">
     <div class="cover-copy">
-      <div class="eyebrow">第 02 期 · 本期封面 · 2026.12.25</div>
-      <h1>中国下跪<br><em>文化分析</em></h1>
-      <p class="sub">The Bending Knee — Hierarchy, written into the body</p>
-      <p class="dek">1793 年马戛尔尼拒绝磕头，十二岁男孩在日记里划掉一句话。皇帝没了，膝盖还在：祠堂、婚礼、讨薪、直播——一个姿势如何比帝国活得更久。</p>
+      <div class="eyebrow">第 03 期 · 本期封面 · 2026.12.26</div>
+      <h1 class="long-title">中国南北<br><em>政治命运分析</em></h1>
+      <p class="sub">为什么统一总由北方发起？65 个政权、九次统一与七个文明的比较</p>
+      <p class="dek">前 221 年，秦军从关中出发。此后两千一百年，九次大统一有八次自北向南；南方政权却并不短命。真正决定方向的，不是“南方人不能打”，而是核心区、单向威胁与一套锁定两千年的统一模板。</p>
       <div class="cover-actions">
-        <a class="read-btn" href="articles/bending-knee/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
-        <span class="issue-note">Vol. I · No. 02<br>9 篇文章 · 持续更新</span>
+        <a class="read-btn" href="articles/north-south-politics/index.html">阅读本期封面故事 <span aria-hidden="true">→</span></a>
+        <span class="issue-note">Vol. I · No. 03<br>10 篇文章 · 持续更新</span>
       </div>
     </div>
 
-    <a class="mag-cover" href="articles/bending-knee/index.html" aria-label="打开本期封面故事：中国下跪文化分析">
-      <img src="assets/covers/bending-knee.jpg" alt="封面插画：不同时代的人跪在同一张红色网格上，从清代官员、民国西装到工人与机器人">
+    <a class="mag-cover" href="articles/north-south-politics/index.html" aria-label="打开本期封面故事：中国南北政治命运分析">
+      <div class="type-bg" aria-hidden="true" style="--cover-a:#27455c;--cover-b:#0c1721"><span>势</span></div>
       <div class="mag-top">
         <span>TANGENT</span>
-        <small>VOL. I · NO. 02<br>DEC 2026</small>
+        <small>VOL. I · NO. 03<br>DEC 2026</small>
       </div>
       <div class="mag-bottom">
-        <span class="mag-kicker">封面故事 · 社会人文</span>
-        <strong>The Bending Knee</strong>
-        <span>中国下跪文化分析 · Hierarchy, written into the body</span>
+        <span class="mag-kicker">封面故事 · 历史地理</span>
+        <strong>North &amp; South</strong>
+        <span>中国南北政治命运分析 · 65 个政权、九次统一与七个文明的比较</span>
       </div>
     </a>
   </section>
@@ -295,7 +297,7 @@ button{font:inherit;color:inherit;}
         <h2 id="sectionTitle">全部文章</h2>
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
-        <span class="library-count" id="libraryCount">08 篇</span>
+        <span class="library-count" id="libraryCount">10 篇</span>
         <div class="rail-controls" aria-label="横向滚动控制">
           <button class="rail-arrow" id="railPrev" type="button" aria-label="向左滑动">←</button>
           <button class="rail-arrow" id="railNext" type="button" aria-label="向右滑动">→</button>
@@ -322,6 +324,15 @@ button{font:inherit;color:inherit;}
 
 <script>
 const ARTICLES = [
+  {
+    id:'north-south-politics', no:'10', cat:'历史地理', catKey:'history', accent:'#3d6685',
+    main:'中国南北政治命运分析', sub:'为什么统一总由北方发起？65 个政权、九次统一与七个文明的比较',
+    title:'中国南北政治命运分析｜为什么统一总由北方发起？',
+    dek:'前 221 年，秦军从关中出发。此后两千一百年，九次大统一有八次自北向南；南方政权却并不短命。真正决定方向的，不是“南方人不能打”，而是核心区、单向威胁与一套锁定两千年的统一模板。',
+    date:'2026.12.26', href:'articles/north-south-politics/index.html', cover:'',
+    typeGlyph:'势', coverFrom:'#27455c', coverTo:'#0c1721',
+    tags:'南北 统一 历史地理 大一统 战争 国家形成 秦岭淮河 北方 南方 核心区 草原 政治 历史'
+  },
   {
     id:'bending-knee', no:'09', cat:'社会人文', catKey:'society', accent:'#a6192e',
     main:'中国下跪文化分析', sub:'The Bending Knee — Hierarchy, written into the body',
@@ -400,6 +411,7 @@ const ARTICLES = [
 
 const CATEGORIES = [
   { key:'all', label:'全部' },
+  { key:'history', label:'历史地理' },
   { key:'geo', label:'地理与语言' },
   { key:'society', label:'社会人文' },
   { key:'health', label:'医学健康' },
